@@ -5,7 +5,7 @@
 - **Date:** 2026-12-07
 - **Status:** Draft for P00 Review
 - **Primary RQs:** `RQ-01`, `RQ-04`, `RQ-06`
-- **Linked File:** [`docs/foundations/latent_representations.md`](../docs/foundations/latent_representations.md) · [`research/mathematical_models/formal_definitions.md`](../research/mathematical_models/formal_definitions.md)
+- **Linked File:** [`docs/foundations/latent_representations.md`](../docs/foundations/latent_representations.md) · [`research/mathematical_models/formal_definitions.md`](../research/mathematical_models/formal_definitions.md) · [`docs/specifications/p00_metric_operationalization.md`](../docs/specifications/p00_metric_operationalization.md)
 
 ---
 

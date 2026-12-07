@@ -38,3 +38,4 @@
 | [`RQ-06 - Uncertainty Contradiction and Staleness Detection/`](RQ-06%20-%20Uncertainty%20Contradiction%20and%20Staleness%20Detection/README.md) | **Tier 2 (Stretch)** | Theory + `E00.3` Initial Controlled Probe | `P00` Literature & Protocol Drafted |
 | [`RQ-07 - State Evolution vs Context Retrieval/`](RQ-07%20-%20State%20Evolution%20vs%20Context%20Retrieval/README.md) | **Tier 3 (Synthesis)** | Literature + Baseline Comparison (`BL-03`, `BL-04`) | `P00` Framing Established |
 | [`RQ-08 - Computational and Representational Trade-offs/`](RQ-08%20-%20Computational%20and%20Representational%20Trade-offs/README.md) | **Tier 3 (Synthesis)** | Cross-Experiment Telemetry Ledger | `P00` Metrics Defined |
+| [`RQ-09 - Three-Form Learning Separation/`](RQ-09%20-%20Three-Form%20Learning%20Separation/README.md) | **Tier 2 / Foundational (`ADR-006`)** | Formal Distinction + Overlap Analysis | `P00` Formulated |

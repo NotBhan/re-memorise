@@ -52,6 +52,14 @@ RE:Memorise strictly distinguishes three computational mechanisms that must be e
 
 Equating a sequence hidden state with continual learning, or equating short-term test-time weight updates with long-term consolidation, is explicitly rejected.
 
+### Three Distinct Forms of Learning (`ADR-006`)
+In addition to separating representation, adaptation, and inference, RE:Memorise distinguishes three forms of learning across timescales:
+1. **State-Level Adaptation (Fast Timescale):** Updating the current internal representation $z_t$ from incoming observations.
+2. **Memory-Level Consolidation (Intermediate Timescale):** Integrating information into persistent representations $M_t$ that survive individual processing episodes.
+3. **Structural Learning (Long Timescale):** Modifying the system's underlying representational or computational capabilities ($\theta, \phi, \psi$ or structural capacity).
+
+Updating hidden state does not automatically constitute learning new knowledge, and updating memory parameters does not automatically improve a system's underlying ability to learn. This separation is tracked explicitly in `RQ-09`.
+
 ---
 
 ## 5. Research Scope

@@ -1,13 +1,18 @@
-# `RQ-01` Child Note — Experiment Design `E00.1` (Persistence Across Sessions)
+# `E00.1` Protocol — Persistence Across Independent Processing Sessions
 
-- **Tests Hypothesis:** `H1` (*Cross-session retention*) & `H6` (*Incomplete query generalization*)
-- **Synthetic Environment Concept:**
-  - Session $\mathcal{S}_1$: Present sparse relational bindings / entity attributes $(e_i, a_j, v_k)$ sequentially.
-  - **Hard Session Boundary:** Clear all transient activation caches, input buffers, and attention windows; preserve **only** persistent latent state $(z_t, M_t)$.
-  - Gap Sessions $\mathcal{S}_2 \dots \mathcal{S}_{G}$: Inject $G \in \{0, 5, 20, 50\}$ uninformative or orthogonal distractor observations.
-  - Probe Session $\mathcal{S}_{G+1}$: Query $\mathcal{S}_1$ facts + incomplete partial cues without re-presenting $\mathcal{S}_1$ inputs.
-- **Baselines (`BL-01`, `BL-02`, `BL-03`):**
-  - `BL-01`: Stateless control (must remain at random chance after boundary).
-  - `BL-02`: GRU / Selective-SSM recurrent state carried across sessions (parameter & byte matched).
-  - `BL-03`: External key-value episodic buffer matched on persistent state byte footprint.
-- **Falsification Criterion:** If latent state accuracy on $\mathcal{S}_1$ probes decays to `BL-01` baseline levels under moderate distractor gaps $G$, `H1` is falsified for that state architecture.
+1. **Research Objective:** Isolate **State Persistence** (`ADR-003`) across hard session boundaries where transient working activations are wiped and distractor episodes intervene.
+2. **Hypothesis Mapping:** Tests **`H1`** (Cross-session persistence) and **`H6`** (Incomplete-cue generalization); informs **`RQ-01`**, **`RQ-07`**.
+3. **Synthetic Task Specification:** Deterministic entity-attribute world with $E=32$ entities, $A=4$ attributes, $V=16$ values. Session $\mathcal{S}_1$ presents $N_{\text{facts}} \in \{8, 16, 24\}$ triples $(e_i, a_j, v_k)$. Probe session $\mathcal{S}_{\text{probe}}$ queries $(e_i, a_j, ?)$ and incomplete/noisy cues $(\tilde{e}_i, a_j, ?)$.
+4. **Data Generation Procedure:** Seeded synthetic sampler generates conflict-free triples per episode; inserts $G \in \{0, 5, 20, 50\}$ distractor sessions containing orthogonal random-entity observations from a disjoint symbol pool $\mathcal{E}_{\text{dist}}$.
+5. **Training & Evaluation Separation:**
+   - Outer transition parameters $(\theta, \phi, \psi)$ are meta-trained/calibrated on **Training Worlds** (`world_ids 0–99`).
+   - Evaluation runs strictly on **Held-Out Worlds** (`world_ids 100–149`) with zero shared entities or attribute mappings.
+   - **Hard Boundary Rule:** Between $\mathcal{S}_1$, distractors, and $\mathcal{S}_{\text{probe}}$, all input buffers and non-persistent activations are zeroed; only $(z_t, M_t)$ carries forward.
+6. **Baselines:** `BL-01` (Stateless), `BL-02` (GRU / Selective-SSM recurrent state), `BL-03` (External KV slot bank matched in persistent float32 bytes).
+7. **Negative Controls:**
+   - **State-Scramble Control:** Randomly permute $(z_t, M_t)$ at session boundary to confirm gains require structured state rather than capacity/bias leakage.
+   - **Distractor-Only Control:** Omit $\mathcal{S}_1$ entirely to confirm $\mathcal{S}_{\text{probe}}$ cannot be guessed from distractor statistics.
+8. **Random Seeds:** Pilot calibration `seeds 0–4`; confirmatory evaluation `seeds 5–14` ($N=10$ confirmatory seeds).
+9. **Metrics:** $\Delta_{\text{persist}}(G)$, State Consistency $C_{\text{state}}(G)$, State Efficiency (bits/KB), Predictive Accuracy on incomplete cues (`p00_metric_operationalization.md`).
+10. **Falsification Criteria:** `H1` is falsified if $\Delta_{\text{persist}}(G) \le \delta_{\text{persist}}$ for $G \ge 20$ (collapsing to `BL-01` or state-scramble control). `H6` is falsified if incomplete-cue accuracy fails to beat `BL-01`.
+11. **Reproducibility Requirements:** Deterministic seed manifest, frozen config JSON, exact parameter & persistent-byte counts, CPU wall-clock, and raw per-seed JSON logged in `experiments/results/`.

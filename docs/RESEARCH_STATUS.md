@@ -1,51 +1,58 @@
-# RE:Memorise — Research Status & P00 Completion Gate
+# RE:Memorise — Research Status, Traceability & P00 Completion Gate
 
-> **Last Updated:** 2026-12-07 (Day 000 of 200)  
-> **Active Phase:** `P00 — Scientific Foundation`  
-> **Active Milestone:** `P00.0` Complete (Initial Intake & Foundation Establishment) → `P00.1`–`P00.6` Drafted for Scientific Review & Freeze
+> **Last Updated:** 2026-12-07 (`Day 000` Stabilization Pass)  
+> **Active Phase:** `P00 — Scientific Foundation` (`P00.0` Established; `P00.1`–`P00.6` Under Stabilization & Verification)  
+> **P00 Gate:** **UNACCEPTED (Pending Project-Owner Authorization)**  
+> **Implementation Scope:** **FROZEN (`src/` and `tests/` intentionally empty; no neural architectures or training code)**
 
 ---
 
 ## 1. Work Package Progress (`P00.0` – `P00.6`)
 
-| Work Package | Objective | Primary Outputs | Status |
-| :--- | :--- | :--- | :--- |
-| **P00.0** | Research intake, literature inventory, compute constraints, provenance & decision log | `RPT-000`, `LITERATURE_INDEX.md`, `DECISIONS.md`, `p00_compute_feasibility.md` | **Established (v1.0)** |
-| **P00.1** | Computational paradigm analysis (token-centric vs. state-centric; tripartite separation) | `docs/foundations/computational_paradigms.md`, `RPT-001` | **Drafted for Review** |
-| **P00.2** | Continual learning foundations (learning, forgetting & plasticity-loss taxonomy) | `docs/foundations/continual_learning.md`, `RPT-002` | **Drafted for Review** |
-| **P00.3** | Latent representation & predictive mathematical framework | `docs/foundations/latent_representations.md`, `predictive_learning.md`, `RPT-003` | **Drafted for Review** |
-| **P00.4** | Memory, state dynamics & associative transition taxonomy | `docs/foundations/neural_memory.md`, `state_dynamics.md`, `associative_memory.md`, `RPT-004` | **Drafted for Review** |
-| **P00.5** | Existing architecture comparative audit | `docs/literature/COMPARATIVE_MATRIX.md`, `docs/literature/papers/*`, `RPT-005` | **Drafted for Review** |
-| **P00.6** | Research gap validation, hypothesis operationalization & baseline/eval spec | `RESEARCH_GAPS.md`, `HYPOTHESES.md`, `p00_baseline_and_evaluation_spec.md`, `RPT-006` | **Drafted for Review** |
+| Work Package | Objective | Primary Outputs | Current Maturity |
+| :--- | :--- | :--- | :---: |
+| **`P00.0`** | Intake, literature inventory, compute constraints, provenance & ADRs | `RPT-000`, `LITERATURE_INDEX.md`, `DECISIONS.md`, `p00_compute_feasibility.md` | **Established (`v1.0`)** |
+| **`P00.1`** | Computational paradigm analysis & three-form learning / tripartite separation | `docs/foundations/computational_paradigms.md`, `RPT-001` | **Verified Draft** |
+| **`P00.2`** | Continual learning foundations (forgetting, A-GEM, plasticity loss) | `docs/foundations/continual_learning.md`, `RPT-002` | **Verified Draft** |
+| **`P00.3`** | Latent representation & predictive mathematical operationalization | `latent_representations.md`, `p00_metric_operationalization.md`, `RPT-003` | **Verified Draft** |
+| **`P00.4`** | Memory, DeltaNet, Titans App C, Hope CMS, predictive coding, Hopfield | `neural_memory.md`, `state_dynamics.md`, `associative_memory.md`, `RPT-004` | **Verified Draft** |
+| **`P00.5`** | Comparative architecture matrix (14 systems) & 3-way paper audits | `docs/literature/COMPARATIVE_MATRIX.md`, `docs/literature/papers/*`, `RPT-005` | **Verified Draft** |
+| **`P00.6`** | Gap validation, hypotheses, 11-part `E00.1`–`E00.6` protocols & calibration | `RESEARCH_GAPS.md`, `HYPOTHESES.md`, `Research Questions/RQ-*/E00_*.md`, `RPT-006` | **Verified Draft** |
 
 ---
 
 ## 2. P00 Completion Gate Checklist (12 Required Criteria)
 
-P00 is **NOT YET ACCEPTED** for P01 code execution until all 12 items below pass human/researcher review and sign-off:
+Maturity levels distinguish: **Drafted** → **Verified** → **Frozen** → **Accepted**.  
+Summary: **1 Accepted**, **10 Verified/Drafted (Pending Freeze/Owner Review)**, **1 Pending Final Acceptance**.
 
-| # | Gate Criterion | Artifact Location | Current State |
+| # | Gate Criterion | Artifact Location | Maturity |
 | :---: | :--- | :--- | :---: |
-| 1 | Research charter reviewed and frozen | [`CHARTER.md`](CHARTER.md) | `[~]` Drafted — Pending Review/Freeze |
-| 2 | Central research question formally defined | [`RESEARCH_QUESTIONS.md`](RESEARCH_QUESTIONS.md) & `Research Questions/CRQ...` | `[~]` Drafted — Pending Review |
-| 3 | Research hypotheses operationalized (`H1`–`H6`) | [`HYPOTHESES.md`](HYPOTHESES.md) & `research/hypotheses/` | `[~]` Drafted — Pending Review |
-| 4 | Literature review covers all seven major research areas | `docs/foundations/*` (7 files) & `docs/literature/*` | `[~]` Core Priority Literature Verified — Deep Secondary Expansion Scheduled |
-| 5 | Comparative architecture matrix completed | [`docs/literature/COMPARATIVE_MATRIX.md`](literature/COMPARATIVE_MATRIX.md) | `[~]` Completed for Priority Cohort — Pending Review |
-| 6 | Research gaps reviewed against existing literature | [`RESEARCH_GAPS.md`](RESEARCH_GAPS.md) & `RPT-006` | `[~]` Drafted — Pending Deeper Secondary Sweep |
-| 7 | Mathematical vocabulary and initial formulation documented | `docs/foundations/latent_representations.md` & `RPT-003` | `[~]` Drafted — Pending Formal Consistency Audit |
-| 8 | Baseline families identified | `docs/specifications/p00_baseline_and_evaluation_spec.md` | `[~]` Drafted — Pending Synthetic Task Match |
-| 9 | Evaluation metrics and protocols specified | `docs/specifications/p00_baseline_and_evaluation_spec.md` | `[~]` Drafted — Pending Pre-Registration Freeze |
-| 10 | Compute feasibility assessment completed | `docs/specifications/p00_compute_feasibility.md` | `[x]` Verified Against Local Hardware |
-| 11 | Research limitations and unresolved questions documented | `RPT-008` & `Research Questions/*/open_questions.md` | `[~]` Drafted — Ongoing |
-| 12 | P00 foundation report accepted | `RE:Memorise - Research Reports and Documents/RPT-008_P00_Completion_Gate_Assessment.md` | `[ ]` Not Yet Accepted (Gate Open) |
+| 1 | Research charter reviewed and frozen | [`CHARTER.md`](CHARTER.md) | **Verified — Pending Owner Freeze** |
+| 2 | Central research question formally defined | [`RESEARCH_QUESTIONS.md`](RESEARCH_QUESTIONS.md) & `Research Questions/CRQ...` | **Verified — Pending Owner Freeze** |
+| 3 | Research hypotheses operationalized (`H1`–`H6`) | [`HYPOTHESES.md`](HYPOTHESES.md) & `p00_metric_operationalization.md` | **Verified — Pending Pilot Calibration** |
+| 4 | Literature review covers all 7 major research areas | `docs/foundations/*` & `docs/literature/papers/*` (19 works indexed) | **Verified** |
+| 5 | Comparative architecture matrix completed | [`COMPARATIVE_MATRIX.md`](literature/COMPARATIVE_MATRIX.md) | **Verified** |
+| 6 | Research gaps reviewed against existing literature | [`RESEARCH_GAPS.md`](RESEARCH_GAPS.md) & `RPT-006` | **Verified — Pending Owner Review** |
+| 7 | Mathematical vocabulary & metric operationalization documented | `RPT-003` & [`p00_metric_operationalization.md`](specifications/p00_metric_operationalization.md) | **Verified — Pending Pilot Calibration** |
+| 8 | Baseline families identified (`BL-01`–`BL-05`) | [`p00_baseline_and_evaluation_spec.md`](specifications/p00_baseline_and_evaluation_spec.md) | **Verified** |
+| 9 | Evaluation metrics & 11-part `E00.1`–`E00.6` protocols specified | `Research Questions/RQ-*/E00_*.md` & `p00_metric_operationalization.md` | **Verified — Pending Owner Review** |
+| 10 | Compute feasibility assessment completed | [`p00_compute_feasibility.md`](specifications/p00_compute_feasibility.md) | **Accepted (`AMD Ryzen 7 5800H` verified)** |
+| 11 | Research limitations & unresolved questions documented | `RPT-008` & `Research Questions/*/open_questions.md` | **Verified** |
+| 12 | P00 foundation report accepted | [`RPT-008`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-008_P00_Completion_Gate_Assessment.md) | **Pending Acceptance (`P01` Locked)** |
 
 ---
 
-## 3. 200-Day Horizon Tracker (`2026-12-07` → `2027-06-25`)
+## 3. End-to-End Traceability Matrix
 
-- **Day Elapsed:** `Day 000 / 200`
-- **Target RQs Covered by Day 200:** Minimum **4 / 8 (50%)** (`RQ-01`, `RQ-02`, `RQ-04`, `RQ-05`), Stretch **6 / 8** (`+ RQ-03, RQ-06`).
-- **Immediate Next Research Actions (Days 001–020):**
-  1. Conduct deep reading and full-paper mathematical verification of `Titans`, `Nested Learning / Hope`, `Loss of Plasticity`, and `Yang et al. (2026) SLR`.
-  2. Freeze `CHARTER.md` and `E00.1`–`E00.6` synthetic task schemas (specifically defining synthetic domains that fit CPU compute budgets).
-  3. Complete P00 Gate Sign-Off (`RPT-008`) before unlocking `src/` for `P01`.
+| RQ | Hypothesis | Core Verified Literature | Experiment | Primary Operationalized Metrics | Falsification Criterion |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`RQ-01`** | `H1`, `H6` | `Mamba`, `RMT`, `Titans`, `DeltaNet`, `PSRs`, `I-JEPA` | `E00.1` | $\Delta_{\text{persist}}(G)$ vs. $\delta_{\text{persist}}$, $C_{\text{state}}(G)$, State Efficiency | $\Delta_{\text{persist}}(G) \le \delta_{\text{persist}}$ at $G \ge 20$ |
+| **`RQ-02`** | `H2` | `Titans` (App C), `DeltaNet`, `Fast Weights`, `Mamba` | `E00.2` | $A_T$, Early-Edge Retention, Transitive Acc, $\eta_{\text{upd}}$ | Requires `BL-04 Oracle` replay or super-linear update FLOPs |
+| **`RQ-03`** | `H3` | `Nested Learning / Hope` (§§7–8), `Fast Weights`, `Titans` | `E00.6` | Joint Acc, Fast/Medium/Slow Retention, $\eta_{\text{upd}}$ | No gain over Rate-Equalized Control or matched single-rate `BL-02` |
+| **`RQ-04`** | `H4`, `H6` | `I-JEPA`, `Modern Hopfield`, `Predictive Coding`, `PSRs` | `E00.4` | $\Delta_{\text{suff}}$ vs. $\epsilon_{\text{suff}}$, Multi-Hop Acc ($K_{\text{iter}}>1$), Inference FLOPs | $K_{\text{iter}}>1$ gives zero gain over width-matched $K_{\text{iter}}=1$ |
+| **`RQ-05`** | `H5` | `Dohare (2024)`, `Yang (2026)`, `EWC`, `A-GEM`, `Titans` | `E00.5` | $R_T$, $F_T$, $\text{BWT}$, $\text{FWT}$, $P_{\text{late}}$, $\Delta_{\text{plast}}$, Dead Units | Zero-sum: retention kills plasticity or plasticity kills retention |
+| **`RQ-06`** | `H5`, `H6` | `Titans`, `LeCun (2022)`, `Yang (2026)` | `E00.3` | Revised Acc, Uncontradicted Retention, $\text{AUROC}_{\text{contra}}$, $\text{ECE}$ | Fails revision, destroys unrelated facts, or $\text{AUROC}_{\text{contra}}$ at chance |
+| **`RQ-07`** | `H1`, `H2`, `H4` | `RMT`, `DNC`, `Titans`, `Hope` | `E00.1`–`E00.4` | State Efficiency (bits/KB), Accuracy vs. `BL-03`/`BL-04` | External slot/replay strictly dominates across all byte caps |
+| **`RQ-08`** | `H1`–`H6` | `Mamba`, `Titans`, `Yang (2026)` | `E00.1`–`E00.6` | $\eta_{\text{upd}}$, Inference FLOPs, CPU ms, $\text{ECE}$, State Efficiency | Quantified trade-off frontier (`ADR-004`) |
+| **`RQ-09`** | `H2`, `H3`, `H5` | `Hope` (§§7–8), `Dohare (2024)`, `Predictive Coding`, `DeltaNet` | `E00.2`, `E00.5`, `E00.6` | Stratum-isolated plasticity & retention (`ADR-006`) | Conflating fast state, memory consolidation, and structural learning |

@@ -40,7 +40,7 @@ Every experimental evaluation (`E00.1`–`E00.6`) must compare candidate native 
 
 ## 3. Unbundled Evaluation Metrics Framework (ADR-004)
 
-**Rule:** Never collapse these metrics into a single composite score. Always report per-metric distributions (mean $\pm$ std across $\ge 5$ seeds).
+**Rule:** Never collapse these metrics into a single composite score. Always report per-metric distributions (mean $\pm$ std across $\ge 5$ pilot seeds and $\ge 10$ confirmatory seeds). Full mathematical definitions, null-model behaviors, pilot-vs-confirmatory calibration rules (`ADR-007`), and falsification thresholds are specified in [`p00_metric_operationalization.md`](p00_metric_operationalization.md).
 
 | Metric | Symbol / Operational Definition | Target Capability |
 | :--- | :--- | :--- |

@@ -61,3 +61,21 @@
 - **Context:** Project target is to establish scientific foundations and rigorously cover at least half (≥ 4 of 8) of the Supporting Research Questions within 200 real-life days (`2026-12-07` → `2027-06-25`).
 - **Decision:** Designate **Tier 1 Core RQs** (`RQ-01`, `RQ-02`, `RQ-04`, `RQ-05`) for full P00–P03 theoretical + experimental coverage within the 200-day window (50% threshold guaranteed), **Tier 2 Stretch RQs** (`RQ-03`, `RQ-06`) for P00 theoretical grounding plus `E00.6`/`E00.3` initial probes, and **Tier 3 Synthesis RQs** (`RQ-07`, `RQ-08`) for continuous cross-experiment telemetry and comparative synthesis.
 - **Consequences:** Concentrates finite researcher + CPU compute time on the foundational dependency chain (`Persistence` → `Update` → `Latent Inference` → `Retention/Plasticity`) before attempting full consolidation or retrieval replacement claims.
+
+---
+
+## ADR-006: Separation of Three Forms of Learning & Addition of `RQ-09`
+- **Date:** 2026-12-07
+- **Status:** Accepted
+- **Context:** During P00 review, separating *State Persistence*, *Memory Adaptation*, and *Latent Inference* (`ADR-003`) proved insufficient on its own because "learning" itself spans three distinct timescales: fast state-level adaptation ($z_t$), intermediate memory-level consolidation ($M_t$), and long-timescale structural learning (updating underlying representational/computational operators $\theta, \phi, \psi$).
+- **Decision:** Add the three-form learning distinction to `CHARTER.md` and establish **`RQ-09`** (*How do state-level adaptation, memory-level consolidation, and structural learning separate and interact across timescales?*), after verifying it does not duplicate `RQ-02`, `RQ-03`, or `RQ-05`.
+- **Consequences:** Prevents conflating fast hidden-state tracking with memory consolidation or structural capability growth; `RQ-09` is tracked in `Research Questions/RQ-09 - Three-Form Learning Separation/`.
+
+---
+
+## ADR-007: Pilot-Calibrated Non-Arbitrary Thresholding
+- **Date:** 2026-12-07
+- **Status:** Accepted
+- **Context:** Assigning arbitrary constant values to $\delta_{\text{persist}}$ or $\epsilon_{\text{suff}}$ during `P00` documentation risks post-hoc bias or meaningless falsification tests.
+- **Decision:** Prohibit arbitrary threshold constants. All falsification thresholds must be computed from a pre-registered **Pilot Calibration Split** (`seeds 0–4`) using baseline variance $\hat{\sigma}_{\text{null}}$ and a Minimum Practically Meaningful Effect (`MPME`), frozen prior to running the **Confirmatory Evaluation Split** (`seeds 5–14`), as specified in `docs/specifications/p00_metric_operationalization.md`.
+- **Consequences:** Preserves statistical validity and prevents tuning thresholds against final evaluation outcomes.

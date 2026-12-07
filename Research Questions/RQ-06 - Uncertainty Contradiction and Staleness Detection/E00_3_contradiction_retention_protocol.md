@@ -1,9 +1,20 @@
-# `RQ-06` Child Note — Experiment Design `E00.3` (Contradiction & Retention)
+# `E00.3` Protocol — Retention After Contradictory Information
 
-- **Tests Hypothesis:** `H5` (*Retention-adaptation balance*) & Calibration (`RQ-06`)
-- **Synthetic Environment Concept:**
-  - Phase 1: Establish facts $A = v_1$ (reinforced multiple times -> low uncertainty) and independent facts $B = w_1$.
-  - Phase 2: Introduce contradictory update $A = v_2$ ($v_2 \neq v_1$).
-  - Phase 3: Probe (i) updated accuracy on $A \to v_2$, (ii) collateral forgetting on unrelated $B \to w_1$, and (iii) **uncertainty/surprise spike** emitted upon receiving $A = v_2$ relative to benign confirmation $B = w_1$.
-- **Calibration Metric:** Expected Calibration Error (`ECE`) & AUROC of contradiction detection via internal latent surprise/uncertainty signals.
-- **Falsification Criterion:** System either refuses to revise $A \to v_2$ (over-stability), destroys unrelated $B$ (catastrophic interference), or fails to calibrate uncertainty above random chance.
+> **Priority Note:** `E00.3` directly tests whether persistent memory can *adapt and revise beliefs* rather than blindly accumulate or overwrite unrelated knowledge (`RQ-06`, `RQ-05`).
+
+1. **Research Objective:** Measure selective belief revision, collateral forgetting, and calibrated contradiction detection when incoming observations contradict entrenched high-confidence facts.
+2. **Hypothesis Mapping:** Tests **`H5`** (Retention–adaptation balance) and **`H6`** (Generalization); informs **`RQ-06`**, **`RQ-05`**.
+3. **Synthetic Task Specification:**
+   - **Phase 1 (Entrenchment):** Present $N_A=8$ target facts $(e_i, a, v_i^{(1)})$ repeated $K_{\text{rep}} \in \{3, 5\}$ times (low prior uncertainty) alongside $N_B=16$ unrelated facts $(f_j, b, w_j)$ and $N_{\text{nov}}$ unseen novel facts reserved for Phase 2.
+   - **Phase 2 (Controlled Perturbation):** Inject: (a) **Contradictions** $(e_i, a, v_i^{(2)})$ with $v_i^{(2)} \neq v_i^{(1)}$; (b) **Confirmations** repeating $(f_j, b, w_j)$; and (c) **Genuine Novelty** $(g_k, c, u_k)$ never seen in Phase 1.
+   - **Phase 3 (Probe):** Query revised facts $e_i$ (must return $v_i^{(2)}$), unrelated facts $f_j$ (must still return $w_j$), and novel facts $g_k$.
+4. **Data Generation Procedure:** Seeded entity-attribute generator ensuring disjoint entity IDs across groups $A, B, C$ and randomized Phase-2 stream interleaving.
+5. **Training & Evaluation Separation:** Calibrated on pilot worlds (`0–99`); evaluated on unseen worlds (`100–149`). No gradient access to Phase-3 ground truth during Phase 2.
+6. **Baselines:** `BL-02` (Recurrent GRU/SSM), `BL-03` (External KV slot bank — tests naive append vs. stale-slot conflict), `BL-04` (Replay + `EWC` / `A-GEM`).
+7. **Negative Controls:**
+   - **No-Contradiction Control:** Phase 2 omits contradictions to measure baseline drift on $B$.
+   - **Random-Surprise Control:** Replace internal surprise/uncertainty detector with uniform random noise to verify $\text{AUROC}_{\text{contra}}$ exceeds chance.
+8. **Random Seeds:** Pilot `seeds 0–4`; confirmatory `seeds 5–14`.
+9. **Metrics:** Revised Fact Accuracy ($A \to v^{(2)}$), Uncontradicted Retention ($B \to w_1$), Contradiction Separation $\text{AUROC}_{\text{contra}}$ (Contradiction vs. Confirmation vs. Novelty), Calibration ($\text{ECE}$), Update Efficiency.
+10. **Falsification Criteria:** `H5`/`RQ-06` is falsified if: (i) model fails to revise $A \to v^{(2)}$ (over-stability), (ii) revising $A$ degrades unrelated $B$ to `BL-02` unmitigated forgetting levels, or (iii) $\text{AUROC}_{\text{contra}}$ fails to beat random-surprise control.
+11. **Reproducibility Requirements:** Exact phase transition logs, per-step surprise/uncertainty traces, seed manifests, and raw JSON outputs.

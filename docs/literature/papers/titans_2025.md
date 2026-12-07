@@ -20,6 +20,7 @@
 - **Author Claims / Framing:**
   - Frames attention as short-term memory and the test-time updated MLP as human-inspired long-term memory driven by surprise.
 - **RE:Memorise Interpretation & Limitations:**
+  - **Appendix C Equivalence (`LMM = Generalized Gated DeltaNet`):** In Appendix C, Behrouz et al. prove that for a linear matrix memory $\mathcal{M}_t = W_t$ under associative loss $\ell(\mathcal{M}; x_t) = \frac{1}{2}\|\mathcal{M}_t \mathbf{k}_t - \mathbf{v}_t\|_2^2$, setting surprise momentum $\eta_t = 0$ makes `LMM` mathematically equivalent to **Gated DeltaNet** (`Yang et al., 2024`). `LMM` generalizes Gated DeltaNet via (1) momentum ($\eta_t > 0$), (2) deep MLP memory, and (3) inter-chunk non-linear recurrence.
   - `MAC`, `MAG`, and `MAL` remain **attention-hybrid sequence architectures**, not pure non-token-centric latent inference machines.
-  - `LMM` standalone is the cleanest precedent for `GAP-01`, yet its memory loss is trained to memorize associative token projections along a single long context rather than evaluated across **disjoint continual sessions with explicit contradiction (`E00.3`), distribution shifts (`E00.5`), or non-autoregressive reasoning (`H4`)**.
-  - Crucially confirms **weight decay / forgetting ($\alpha_t$)** + **surprise momentum** are empirically vital for online memory management (`RQ-02`, `RQ-05`).
+  - `LMM` standalone is the closest precedent for `GAP-01`, yet its inner loss is still pairwise key-value regression along a single long context rather than evaluated across **disjoint continual sessions with explicit contradiction (`E00.3`), distribution shifts (`E00.5`), or non-autoregressive reasoning (`H4`)**.
+  - Confirms **weight decay / forgetting ($\alpha_t$)** + **surprise momentum** are empirically vital for online memory management (`RQ-02`, `RQ-05`).

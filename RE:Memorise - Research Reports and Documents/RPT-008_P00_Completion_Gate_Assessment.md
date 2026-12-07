@@ -1,33 +1,52 @@
-# `RPT-008`: P00 Foundation Completion Gate Assessment & Open Questions
+# `RPT-008`: P00 Foundation Completion Gate Assessment & Independent Audit
 
 - **Document ID:** `RPT-008`
-- **Date:** 2026-12-07 (`Day 000`)
-- **Gate Verdict:** **OPEN / NOT YET ACCEPTED** (Initial Foundation Established at `P00.0`; Requires Deep Secondary Literature Verification & Human Researcher Sign-Off Before `P01`)
+- **Date:** 2026-12-07 (`Day 000` Stabilization Audit)
+- **P00 Gate Verdict:** **UNACCEPTED (Pending Project-Owner Authorization)**
+- **Implementation Scope:** **FROZEN (`src/` and `tests/` intentionally empty; no neural code or training)**
 
 ---
 
-## 1. Honest Gate Readiness Audit (Charter Part III §3)
+## 1. Independent Audit Summary
 
-| # | Completion Gate Requirement | Current State | Gaps Remaining Before Gate Sign-Off |
+- **Accepted (`1 / 12`):** `#10` Compute Feasibility (`AMD Ryzen 7 5800H`, 16 threads, `14 GiB` RAM, Python `3.14.10`, CPU-only confirmed).
+- **Verified / Drafted Awaiting Freeze & Pilot Calibration (`10 / 12`):** Charter (updated with 3-form learning separation & `RQ-09`), CRQ, Hypotheses, Literature (19 works including Titans App C, Hope §§7–8, Predictive Coding, A-GEM, DeltaNet), 14-row Comparative Matrix, Gaps, Pilot-Calibrated Metric Operationalization (`ADR-007`), Baselines, 11-part `E00.1`–`E00.6` Protocols, and Limitations.
+- **Pending Final Acceptance (`1 / 12`):** `#12` Formal P00 Acceptance Decision.
+
+> **Audit Principle:** `P01` **must not** begin until the project owner reviews and freezes `CHARTER.md`, `RPT-008`, and the pre-registered `E00.1`–`E00.6` protocols.
+
+---
+
+## 2. Detailed 12-Criterion Gate Table
+
+| # | Completion Gate Requirement | Maturity | Verification Evidence & Remaining Dependencies |
 | :-: | :--- | :---: | :--- |
-| 1 | **Research charter reviewed and frozen** | Drafted ([`CHARTER.md`](../docs/CHARTER.md)) | Requires formal user/collaborator freeze sign-off. |
-| 2 | **Central research question formally defined** | Defined ([`CRQ`](../Research%20Questions/CRQ%20-%20Persistent%20Non-Autoregressive%20Computation/README.md)) | Complete conceptually; ready for freeze review. |
-| 3 | **Research hypotheses operationalized (`H1`–`H6`)** | Operationalized ([`HYPOTHESES.md`](../docs/HYPOTHESES.md)) | Quantitative numerical thresholds ($\delta_{\text{persist}}, \epsilon_{\text{suff}}$) must be bound to exact synthetic task metrics during `P00.6` Days 010–025. |
-| 4 | **Literature review covers all 7 major research areas** | Drafted across 7 `docs/foundations/` files + 8 audited priority papers | Expand secondary coverage (e.g., Predictive Coding / Rao-Ballard / Millidge, S4/RetNet/DeltaNet, modern Continual Learning replay & gradient-projection benchmarks like GEM/A-GEM) during Days 001–015. |
-| 5 | **Comparative architecture matrix completed** | Completed for 11 systems ([`COMPARATIVE_MATRIX.md`](../docs/literature/COMPARATIVE_MATRIX.md)) | Add `DeltaNet` / `TTT` / `Predictive Coding` rows in `P00.5` refinement pass. |
-| 6 | **Research gaps reviewed against existing literature** | Initial audit complete ([`RESEARCH_GAPS.md`](../docs/RESEARCH_GAPS.md)) | Re-verify novelty boundaries for `GAP-02` & `GAP-05` after reading full PDFs of `Hope` (`arXiv:2512.24695`) and `Titans` (`arXiv:2501.00663`) appendices. |
-| 7 | **Mathematical vocabulary & formulation documented** | Documented ([`RPT-003`](RPT-003_Mathematical_Foundations_of_Latent_State_Systems.md)) | Verify notation consistency across all `RQ-01`..`RQ-08` folders. |
-| 8 | **Baseline families identified** | All 5 families specified (`BL-01`..`BL-05`) | Specify exact toy architectural forms (parameter counts, state dims) for CPU parity. |
-| 9 | **Evaluation metrics and protocols specified** | All 11 metrics + `E00.1`–`E00.6` outlined | Write pre-registered mathematical input/output schemas for `E00.1`–`E00.6` before `P01`. |
-| 10 | **Compute feasibility assessment completed** | **Verified** ([`p00_compute_feasibility.md`](../docs/specifications/p00_compute_feasibility.md)) | Complete (Ryzen 7 5800H / 14 GiB RAM / CPU-only confirmed). |
-| 11 | **Research limitations & unresolved questions documented** | Documented per RQ & `RPT-000` | Ongoing living register. |
-| 12 | **P00 foundation report accepted** | **Pending** | Gate remains closed until items 1–11 are signed off around Day 025 (`2027-01-01`). |
+| 1 | **Research charter reviewed and frozen** | **Verified** | Updated with 3-form learning separation (`ADR-006`). Requires project-owner freeze sign-off. |
+| 2 | **Central research question formally defined** | **Verified** | `CRQ` + `RQ-01`..`RQ-09` mapped cleanly with overlap boundaries. |
+| 3 | **Research hypotheses operationalized (`H1`–`H6`)** | **Verified** | Linked to pilot-calibrated metrics (`ADR-007`); exact numeric constants intentionally deferred to `P01` pilot seeds `0–4`. |
+| 4 | **Literature review covers all 7 major areas** | **Verified** | Primary audits completed for Titans (incl. App C), Hope (incl. §§7–8), Dohare (2024), I-JEPA, Mamba, RMT, Modern Hopfield, Yang SLR (2026), A-GEM, DeltaNet, Predictive Coding, PSRs, Fast Weights, DNC, EWC. |
+| 5 | **Comparative architecture matrix completed** | **Verified** | 14 architectures/controls compared across all 10 Charter axes in `COMPARATIVE_MATRIX.md`. |
+| 6 | **Research gaps reviewed against literature** | **Verified** | `GAP-01`–`GAP-05` documented with explicit novelty caveat on `GAP-03` (`Hope` CMS). |
+| 7 | **Mathematical vocabulary & operationalization** | **Verified** | `RPT-003` + `p00_metric_operationalization.md` define all 8 required metrics, measurement procedures, and MPME rationale. |
+| 8 | **Baseline families identified** | **Verified** | `BL-01`–`BL-05` + `EWC`/`A-GEM`/`CBP` controls specified under parameter and byte parity. |
+| 9 | **Evaluation metrics & protocols specified** | **Verified** | All 6 `E00` protocols contain all 11 required components including negative controls and pilot/confirmatory split. |
+| 10 | **Compute feasibility assessment completed** | **Accepted** | Verified on local CPU workstation (`p00_compute_feasibility.md`). |
+| 11 | **Limitations & unresolved questions documented** | **Verified** | Tracked below and in `Research Questions/*/open_questions.md`. |
+| 12 | **P00 foundation report accepted** | **Pending** | **P01 remains LOCKED** awaiting explicit project-owner authorization. |
 
 ---
 
-## 2. Explicit Scientific Limitations & Unresolved Questions at `Day 000`
+## 3. Code-Restriction Verification
 
-1. **Synthetic-to-Real Gap:** Small non-linguistic synthetic tasks (`E00.1`–`E00.6`) isolate mechanisms cleanly, yet success on synthetic graphs or shifting regressions does not automatically generalize to natural sensory or high-entropy open worlds.
-2. **CPU vs. Hardware-Aware Kernels:** Without an NVIDIA GPU, testing exact hardware-aware Triton kernels (`Mamba`, chunkwise `Titans`) is infeasible; we must run faithful small-scale PyTorch/NumPy mathematical equivalents on CPU (`ADR-002`) and state this scope boundary explicitly in every trade-off comparison (`RQ-08`).
-3. **Contradiction vs. Distributional Drift Ambiguity (`RQ-06`):** Distinguishing genuine fact contradiction (high surprise under low prior uncertainty) from benign context shift or stochastic observation noise remains an open formal modeling challenge.
-4. **Consolidation Triggering Without Supervision (`RQ-03`):** Without task-boundary oracle signals, deciding *when* fast state $z_t$ should consolidate into slow memory $M_t$ without corrupting long-term structure remains unresolved.
+- Verified `src/` contains only `README.md` (zero `.py` model/training files).
+- Verified `tests/` contains only `README.md`.
+- Verified `experiments/` contains only frozen documentation `README.md` placeholders.
+
+---
+
+## 4. Outstanding Risk Register
+
+1. **Pilot-to-Confirmatory Leakage Risk:** Future `P01` agents must strictly keep `seeds 0–4` (pilot threshold calibration) isolated from `seeds 5–14` (confirmatory testing) (`ADR-007`).
+2. **Synthetic-to-Real External Validity:** Synthetic graphs and shifting regressions isolate mechanisms cleanly on CPU, yet results do not automatically generalize to noisy real-world sensory streams.
+3. **CPU-Only Kernel Gap:** Custom GPU SRAM scans (`Mamba`, chunkwise `DeltaNet`/`Titans`) cannot be benchmarked natively without an NVIDIA GPU; CPU operation counts + wall-clock timings must be reported honestly (`ADR-002`, `RQ-08`).
+4. **Three-Form Learning Conflation Risk (`RQ-09`):** Without freezing or isolating structural operators $(\theta, \phi, \psi)$ during `E00.1`–`E00.4`, structural meta-learning could mask or mimic memory-level consolidation.
