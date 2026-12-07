@@ -1,0 +1,25 @@
+.agents/
+.command-code/
+.claude/
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Obsidian workspace UI state (keep vault notes, bases, canvas, and core settings tracked)
+RE:Memorise - Obsidian Vault/**/.obsidian/workspace.json
+RE:Memorise - Obsidian Vault/**/.obsidian/workspace-mobile.json
+RE:Memorise - Obsidian Vault/**/.trash/

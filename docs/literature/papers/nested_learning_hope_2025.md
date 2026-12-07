@@ -1,0 +1,18 @@
+# Paper Audit — *Nested Learning: The Illusion of Deep Learning Architectures* (NeurIPS 2025)
+
+- **Citation:** Ali Behrouz, Meisam Razaviyayn, Peilin Zhong, Vahab Mirrokni. *Nested Learning: The Illusion of Deep Learning Architectures*. NeurIPS 2025 (DOI: `10.52202/085713-1565`; arXiv:2512.24695).
+- **Verified URLs:** [NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/4309616aaed8e848009bc4a7ef73b493-Abstract-Conference.html) · [arXiv:2512.24695](https://arxiv.org/abs/2512.24695)
+
+## 1. Core Contributions & Equations
+1. **Nested Optimization View:** Represents a learning system as nested/parallel optimization problems, each with its own context flow and update frequency, dissolving the rigid separation between "architecture" and "optimizer."
+2. **Expressive ("Deep") Optimizers:** Demonstrates standard optimizers (SGD+Momentum, Adam) act as associative memories compressing gradient histories; proposes richer gradient-memory update rules, e.g., $W_{t+1} = W_t(I - x_t x_t^\top) - \eta_{t+1}\nabla_{W_t} \mathcal{L}(W_t; x_t)$.
+3. **Continuum Memory System (CMS) & `Hope`:** Generalizes the binary short-term/long-term split into a distributed continuum of memory blocks operating across a spectrum of update periods $C^{(\ell)}$, paired with a self-modifying sequence module (`Hope`).
+
+## 2. Three-Way Evidence Audit
+- **Verified Published Results:**
+  - At 760M params / 30B tokens and 1.3B params / 100B tokens in the paper's benchmark tables, `HOPE` improves over `Transformer++`, `RetNet`, `DeltaNet`, `TTT`, `Samba`, and `Titans (LMM)` on language perplexity and zero-shot reasoning averages (e.g., 760M avg 52.26 vs. Titans LMM 51.56, Transformer++ 48.69).
+- **Author Claims / Framing:**
+  - Frames in-context learning as emergent multi-level context compression and argues continual learning requires nested multi-frequency optimization rather than static stacked layers.
+- **RE:Memorise Interpretation & Limitations:**
+  - Directly challenges any premature novelty claim on "multi-timescale memory" (`GAP-03`): CMS already formalizes frequency-stratified memory blocks.
+  - However, `Hope` is tested primarily on **large-scale autoregressive language modeling** (760M–1.3B parameters). Whether nested multi-timescale evolution solves **small-scale non-autoregressive latent inference (`H4`)**, prevents **Dohare-style long-horizon plasticity collapse (`RQ-05`)**, or handles **explicit contradictory belief revision (`E00.3`)** remains open and directly testable in `E00.6`.

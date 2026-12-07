@@ -1,0 +1,23 @@
+# `docs/` — Documentation Workflow & Authoritative File Index
+
+This directory holds the **authoritative governance documents, scientific foundations, verified literature records, and P00 specifications** for RE:Memorise.
+
+## Authoritative Ownership
+
+| File / Folder | Responsibility | Synchronized Counterpart |
+| :--- | :--- | :--- |
+| [`CHARTER.md`](CHARTER.md) | Frozen project identity, problem statement, CRQ, scope, success criteria | `RE:Memorise - Obsidian Vault/RE:Memorise/00 - Governance & Charter/Research Charter.md` |
+| [`RESEARCH_QUESTIONS.md`](RESEARCH_QUESTIONS.md) | Master RQ index & dependency overview | `Research Questions/README.md` |
+| [`HYPOTHESES.md`](HYPOTHESES.md) | H1–H6 falsifiable hypotheses & methodological rules | `research/hypotheses/H1_to_H6_registry.md` |
+| [`RESEARCH_GAPS.md`](RESEARCH_GAPS.md) | GAP-01–GAP-05 candidate gaps & novelty caveats | `RE:Memorise - Obsidian Vault/RE:Memorise/02 - Hypotheses & Gaps/` |
+| [`DECISIONS.md`](DECISIONS.md) | Append-only architectural & research decisions (ADR-000+) | `RE:Memorise - Obsidian Vault/RE:Memorise/00 - Governance & Charter/` |
+| [`RESEARCH_STATUS.md`](RESEARCH_STATUS.md) | Live P00 work-package status & 12-item P00 Completion Gate | `RE:Memorise - Research Reports and Documents/RPT-008_P00_Completion_Gate_Assessment.md` |
+| [`foundations/`](foundations/) | 7 domain synthesis modules (`P00.1`–`P00.4`) | `RE:Memorise - Research Reports and Documents/RPT-001`..`RPT-004` |
+| [`literature/`](literature/) | `LITERATURE_INDEX.md`, `COMPARATIVE_MATRIX.md`, `papers/` | `RE:Memorise - Obsidian Vault/RE:Memorise/04 - Literature/` |
+| [`specifications/`](specifications/) | P00 master spec, baseline/evaluation spec, compute feasibility | `RE:Memorise - Research Reports and Documents/RPT-006` |
+
+## Maintenance Rules
+
+1. Do not add unverified claims or unreviewed citations to `docs/literature/`.
+2. Update `RESEARCH_STATUS.md` whenever any P00.0–P00.6 deliverable or gate item changes state.
+3. Never edit historical ADRs silently; supersede them with a new ADR entry in `DECISIONS.md`.

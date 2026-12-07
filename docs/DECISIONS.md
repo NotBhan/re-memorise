@@ -1,0 +1,63 @@
+# RE:Memorise — Architectural & Research Decision Log (`DECISIONS.md`)
+
+> **Governance Rule:** Every significant methodological, architectural, scope, or experimental decision is recorded here as an append-only ADR. Historical ADRs are never silently overwritten; later revisions must supersede them explicitly with documented justification.
+
+---
+
+## ADR-000: Research-First Posture & P00 Code Freeze
+- **Date:** 2026-12-07
+- **Status:** Accepted
+- **Context:** Establishing RE:Memorise (`P00 — Scientific Foundation`) before any neural model selection or code implementation.
+- **Decision:** Keep `src/` and `tests/` intentionally empty of neural architectures, and forbid model training or premature architecture selection throughout `P00`. All work packages `P00.0`–`P00.6` and the 12-item P00 Completion Gate must be satisfied before `P01` begins.
+- **Consequences:** Prevents "solution-first" drift toward Transformers/LLMs or ad-hoc RNN prototypes without falsifiable hypotheses (`H1`–`H6`) and baseline controls.
+
+---
+
+## ADR-001: Dual-Layer Documentation & Living Obsidian Knowledge Graph
+- **Date:** 2026-12-07
+- **Status:** Accepted
+- **Context:** The project must maintain clean GitHub-renderable research artifacts (`docs/`, `RE:Memorise - Research Reports and Documents/`, `Research Questions/`) while actively using the Obsidian Vault (`RE:Memorise - Obsidian Vault/RE:Memorise/`) as a living knowledge base over a 200-day research horizon.
+- **Decision:**
+  1. Standard GitHub-Flavored Markdown (`docs/`, `RE:Memorise - Research Reports and Documents/`, `Research Questions/`) serves as the formal, portable, GitHub-native record using relative Markdown links.
+  2. `RE:Memorise - Obsidian Vault/RE:Memorise/` serves as the living interactive research graph using Obsidian-Flavored Markdown (`[[wikilinks]]`, YAML frontmatter properties, callouts, `.base` database views, `.canvas` visual architecture maps, and daily research journal notes).
+  3. Obsidian UI state files (`.obsidian/workspace.json`, `.obsidian/workspace-mobile.json`) are `.gitignore`d to keep Git history clean, while vault notes, bases, canvas, and core plugin configs remain versioned.
+- **Consequences:** Requires synchronized updates to both repository markdown and Obsidian vault notes after each milestone or session, enforced in `AGENTS.md`.
+
+---
+
+## ADR-002: CPU-First Synthetic Experimental Discipline
+- **Date:** 2026-12-07
+- **Status:** Accepted
+- **Context:** Verified hardware environment is an `AMD Ryzen 7 5800H` (8 cores / 16 threads, 14 GiB system RAM, Linux, Python 3.14.10) with **no discrete NVIDIA GPU**. Additionally, Charter Part II §6 explicitly warns against starting with large language datasets.
+- **Decision:** All `P01`–`P03` experimental probes (`E00.1`–`E00.6`) shall run on small, deterministic, synthetic non-linguistic or minimal symbolic environments designed for fast CPU reproducibility, strict seed logging, and fair parameter/compute parity across baselines.
+- **Consequences:** Eliminates hardware bottlenecks, removes confounding natural-language complexity, and enables rapid, reproducible falsification loops across the 200-day horizon.
+
+---
+
+## ADR-003: Tripartite Mechanism Separation (Persistence ≠ Adaptation ≠ Inference)
+- **Date:** 2026-12-07
+- **Status:** Accepted
+- **Context:** Literature frequently conflates sequence hidden states with continual learning, or test-time parameter updates with long-term consolidation.
+- **Decision:** Every architecture reviewed in `P00` and every prototype evaluated in `P01+` must be independently audited and tested along three orthogonal axes:
+  1. **State Persistence (Representation):** Cross-session survival of internal state.
+  2. **Memory Adaptation (Learning):** Replay-free incorporation of new experiences without destroying plasticity or prior knowledge.
+  3. **Latent Inference (Computation):** Multi-step reasoning/prediction performed internally over latent representations ($H_\psi(z_t, M_t, q_t)$).
+- **Consequences:** Ensures baseline comparisons (`Stateless`, `Recurrent`, `External Episodic`, `Replay`, `Latent Prediction`) expose exactly which of the three capabilities succeeds or fails.
+
+---
+
+## ADR-004: Unbundled Multi-Metric Evaluation (No Composite Score)
+- **Date:** 2026-12-07
+- **Status:** Accepted
+- **Context:** Charter Part II §7 requires tracking Retention, Plasticity, Forward Transfer, Backward Transfer, State Consistency, Predictive Accuracy, State Efficiency, Update Efficiency, and Calibration (plus Average Accuracy and Forgetting Measure).
+- **Decision:** Explicitly prohibit aggregating evaluation metrics into a single composite score. Every experiment report must present all applicable metrics independently so failure in one capability (e.g., catastrophic forgetting masked by high plasticity, or vice versa) cannot be concealed.
+- **Consequences:** Makes failure modes immediately transparent during `H1`–`H6` hypothesis testing.
+
+---
+
+## ADR-005: 200-Day Research Scope Prioritization (Minimum 4/8 RQs Covered)
+- **Date:** 2026-12-07
+- **Status:** Accepted
+- **Context:** Project target is to establish scientific foundations and rigorously cover at least half (≥ 4 of 8) of the Supporting Research Questions within 200 real-life days (`2026-12-07` → `2027-06-25`).
+- **Decision:** Designate **Tier 1 Core RQs** (`RQ-01`, `RQ-02`, `RQ-04`, `RQ-05`) for full P00–P03 theoretical + experimental coverage within the 200-day window (50% threshold guaranteed), **Tier 2 Stretch RQs** (`RQ-03`, `RQ-06`) for P00 theoretical grounding plus `E00.6`/`E00.3` initial probes, and **Tier 3 Synthesis RQs** (`RQ-07`, `RQ-08`) for continuous cross-experiment telemetry and comparative synthesis.
+- **Consequences:** Concentrates finite researcher + CPU compute time on the foundational dependency chain (`Persistence` → `Update` → `Latent Inference` → `Retention/Plasticity`) before attempting full consolidation or retrieval replacement claims.
