@@ -87,3 +87,19 @@
 - **Baseline & Null Behavior:** Prompt/replay re-encoding (`BL-04`) scales $O(T)$–$O(T^2)$ per step; fixed-state recurrent updates scale $O(1)$ per step.
 - **Calibration & Threshold Rationale:** Pilot profiling measures CPU timing noise variance across 100 warmup-excluded steps; scaling slopes are compared via log-log regression over $T$.
 - **Falsification Condition (`H2`, `RQ-08`):** Fails if update cost scales super-linearly with history length $T$ (indicating hidden full-history replay).
+
+
+---
+
+## 3. Proposed Pre-Registered Calibration Rules (`Pending Owner Freeze Sign-Off`)
+
+Under `ADR-007`, exact numeric thresholds are **not** hard-coded prior to running pilot seeds (`0–4`) on `P01` synthetic worlds. Instead, the following **deterministic calibration rules** (statistical separation factor $k_\alpha$ and Minimum Practically Meaningful Effect fraction $\gamma_{\text{MPME}}$) are proposed for owner freeze review prior to `P01`:
+
+| Experiment | Target Bound | Proposed Formula (Computed on Pilot `seeds 0–4`, Frozen Before Confirmatory `seeds 5–14`) | Confirmatory Pass Criterion |
+| :--- | :--- | :--- | :--- |
+| **`E00.1`** | $\delta_{\text{persist}}$ | $\delta_{\text{persist}} = \max\!\big(3.0 \cdot \hat{\sigma}_{\text{BL01}}/\sqrt{N},\; 0.25 \cdot (\hat{\mu}_{\text{oracle}} - \hat{\mu}_{\text{BL01}})\big)$ | $\Delta_{\text{persist}}(G \ge 20) > \delta_{\text{persist}}$ and beats state-scramble control ($p < 0.01$) |
+| **`E00.2`** | Replay-Free Margin | $\delta_{\text{bridge}} = \max\!\big(3.0 \cdot \hat{\sigma}_{\text{frozen}}/\sqrt{N},\; 0.20 \cdot (\hat{\mu}_{\text{BL04\_oracle}} - \hat{\mu}_{\text{frozen}})\big)$ | Early-late bridge accuracy exceeds frozen-update control by $> \delta_{\text{bridge}}$ with $O(1)$ update slope |
+| **`E00.3`** | Contradiction & Revision | $\gamma_{\text{MPME}} = 0.25$ on revised-fact accuracy above chance; $\text{AUROC}_{\text{contra}} > \max(0.5 + 3.0\hat{\sigma}_{\text{rand}}, 0.65)$ | Revises $A \to v^{(2)}$, retains unrelated $B$ within pilot no-contradiction drift, $\text{AUROC}_{\text{contra}}$ passes |
+| **`E00.4`** | $\epsilon_{\text{suff}}$ | $\epsilon_{\text{suff}} = \min\!\big(0.25 \cdot (\hat{\mu}_{\text{BL04\_oracle}} - \hat{\mu}_{\text{BL01}}) + 2.0\hat{\sigma}_{\text{oracle}},\; \text{pilot } K=1 \text{ gap}\big)$ | $\Delta_{\text{suff}} \le \epsilon_{\text{suff}}$ at $\kappa < 0.25$ and $K_{\text{iter}}>1$ beats width-matched $K_{\text{iter}}=1$ |
+| **`E00.5`** | Plasticity & Retention | $\Delta_{\text{plast}}$ remains within $\pm 3.0\hat{\sigma}_{\text{early}}$ of pilot early tasks; $F_T < F_T^{\text{BL02}} - \text{MPME}$ | Avoids both `BL-02`/`EWC` late plasticity collapse and `CBP`/reset forgetting collapse |
+| **`E00.6`** | Multi-Timescale Gain | $\delta_{\text{CMS}} = \max\!\big(3.0 \cdot \hat{\sigma}_{\text{rate\_eq}}/\sqrt{N},\; 0.15 \cdot (\hat{\mu}_{\text{bayes\_opt}} - \hat{\mu}_{\text{single}})\big)$ | Joint 3-band accuracy exceeds Rate-Equalized Control & best single-rate `BL-02` by $> \delta_{\text{CMS}}$ |

@@ -19,6 +19,7 @@
 | **`RPT-008`** | *P00 Foundation Completion Gate Assessment & Open Questions* | Gate Review | Open (Not Yet Accepted) | [RPT-008](RPT-008_P00_Completion_Gate_Assessment.md) |
 | **`RPT-009`** | *Literature Reconciliation & Alignment Audit (Output 03)* | Reconciliation | Draft for Owner Review | [RPT-009](RPT-009_Literature_Reconciliation_and_Alignment_Audit.md) |
 | **`RPT-010`** | *P00 Scientific Reconciliation (Output 04)* | Reconciliation | Draft for Owner Review | [RPT-010](RPT-010_P00_Scientific_Reconciliation.md) |
+| **`RPT-011`** | *Deep Reading Verification: Titans App C, Hope §§7–8, CL & PC* | Deep Reading | Verified (`P00`) | [RPT-011](RPT-011_Deep_Reading_Verification_Titans_Hope_CL_PC.md) |
 
 ---
 
