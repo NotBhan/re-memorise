@@ -13,6 +13,9 @@
 | **`DeepSeek-V4`** | MoE + Hybrid Compressed Attn (`CSA`/`HCA`) | ❌ KV cache only | ❌ | ❌ | ❌ | ❌ (AR tokens) | ❌ |
 | **`DeepSeek Engram`** | **Static Conditional Lookup** (*Negative Control*) | ❌ Table frozen post-train | ✅ $O(1)$ N-gram | ❌ | ❌ | ❌ (AR tokens) | ⚠️ Static hash table |
 | **`Universal Transformer`** | **Recurrent Depth Refinement** (*Inference Control*) | ❌ Resets per input | ❌ | ❌ | ✅ Tied depth steps | ⚠️ Token-slot refinement | ❌ |
+| **`GLM-5.4`** | **Looped Depth Transformer** (*Inference Control*) | ❌ Resets per prompt | ❌ | ❌ | ✅ 2-pass 28L loop | ⚠️ Gated per-token pass | ❌ |
+| **`LaCT` (Zhang et al., 2025)** | **Large-Chunk Test-Time Training** | ⚠️ Fast weights (per run) | ❌ | ✅ 2K–1M chunk Muon | ✅ Fast-weight recurrence | ⚠️ Multi-D / sequence | ❌ |
+| **`CogNGen` (Ororbia & Kelly)** | **Embodied Predictive + VSA Memory** | ✅ Episodic VSA + NGC | ❌ | ✅ Local NGC + single-trial | ✅ Hierarchical PC loops | ✅ Latent/VSA control | ⚠️ Holographic episodic |
 | **`RMT`** | Token-Carried Segment Recurrence | ⚠️ Segment tokens only | ❌ | ❌ | ✅ Segment carry | ❌ (AR tokens) | ❌ |
 | **`Mamba / S6`** | Selective State-Space Model | ⚠️ Within-sequence $h_t$ | ❌ | ❌ | ✅ Linear SSM | ⚠️ Sequence step | ❌ |
 | **`DeltaNet`** | Delta-Rule Fast-Weight Recurrence | ⚠️ Sequence matrix $\mathbf{S}_t$ | ❌ | ⚠️ Within-stream delta | ✅ Matrix recurrence | ⚠️ Matrix query | ❌ |
