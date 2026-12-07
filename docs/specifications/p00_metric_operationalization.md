@@ -91,9 +91,9 @@
 
 ---
 
-## 3. Proposed Pre-Registered Calibration Rules (`Pending Owner Freeze Sign-Off`)
+## 3. Pre-Registered Calibration Rules (`FROZEN v1.0 — 2026-12-07`, `ADR-007` / `ADR-009`)
 
-Under `ADR-007`, exact numeric thresholds are **not** hard-coded prior to running pilot seeds (`0–4`) on `P01` synthetic worlds. Instead, the following **deterministic calibration rules** (statistical separation factor $k_\alpha$ and Minimum Practically Meaningful Effect fraction $\gamma_{\text{MPME}}$) are proposed for owner freeze review prior to `P01`:
+Under `ADR-007`, exact numeric thresholds are **not** hard-coded prior to running pilot seeds (`0–4`) on `P01` synthetic worlds. Instead, the following **deterministic calibration rules** (statistical separation factor $k_\alpha$ and Minimum Practically Meaningful Effect fraction $\gamma_{\text{MPME}}$) are **FROZEN (`v1.0`)** prior to `P01`:
 
 | Experiment | Target Bound | Proposed Formula (Computed on Pilot `seeds 0–4`, Frozen Before Confirmatory `seeds 5–14`) | Confirmatory Pass Criterion |
 | :--- | :--- | :--- | :--- |

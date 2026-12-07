@@ -6,7 +6,7 @@
 > **Architecture Direction:** Native latent-state architecture (architecture-agnostic during P00)  
 > **Primary Objectives:** Continual learning + latent-state inference  
 > **Research Posture:** Experimental, hypothesis-driven, falsification-first  
-> **Charter Status:** Drafted in `P00.0` for freeze review at the P00 Gate (`2026-12-07`)
+> **Charter Status:** **FROZEN (`v1.0`, `2026-12-07` — Owner Approved per `ADR-009`; changes require explicit ADR justification)**
 
 ---
 

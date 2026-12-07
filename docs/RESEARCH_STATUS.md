@@ -28,18 +28,18 @@ Summary: **1 Accepted**, **10 Verified/Drafted (Pending Freeze/Owner Review)**, 
 
 | # | Gate Criterion | Artifact Location | Maturity |
 | :---: | :--- | :--- | :---: |
-| 1 | Research charter reviewed and frozen | [`CHARTER.md`](CHARTER.md) | **Verified — Pending Owner Freeze** |
-| 2 | Central research question formally defined | [`RESEARCH_QUESTIONS.md`](RESEARCH_QUESTIONS.md) & `Research Questions/CRQ...` | **Verified — Pending Owner Freeze** |
-| 3 | Research hypotheses operationalized (`H1`–`H6`) | [`HYPOTHESES.md`](HYPOTHESES.md) & `p00_metric_operationalization.md` | **Verified — Pending Pilot Calibration** |
-| 4 | Literature review covers all 7 major research areas | `docs/foundations/*` & `docs/literature/papers/*` (19 works indexed) | **Verified** |
-| 5 | Comparative architecture matrix completed | [`COMPARATIVE_MATRIX.md`](literature/COMPARATIVE_MATRIX.md) | **Verified** |
-| 6 | Research gaps reviewed against existing literature | [`RESEARCH_GAPS.md`](RESEARCH_GAPS.md) & `RPT-006` | **Verified — Pending Owner Review** |
-| 7 | Mathematical vocabulary & metric operationalization documented | `RPT-003` & [`p00_metric_operationalization.md`](specifications/p00_metric_operationalization.md) | **Verified — Pending Pilot Calibration** |
+| 1 | Research charter reviewed and frozen | [`CHARTER.md`](CHARTER.md) | **FROZEN (`v1.0`, `ADR-009`)** |
+| 2 | Central research question formally defined | [`RESEARCH_QUESTIONS.md`](RESEARCH_QUESTIONS.md) & `Research Questions/CRQ...` | **FROZEN (`v1.0`, `ADR-009`)** |
+| 3 | Research hypotheses operationalized (`H1`–`H6`) | [`HYPOTHESES.md`](HYPOTHESES.md) & `p00_metric_operationalization.md` | **Calibration Rules FROZEN (`v1.0`, `ADR-009`)** |
+| 4 | Literature review covers all 7 major research areas | `docs/foundations/*` & `docs/literature/papers/*` (27 primary works indexed) | **Verified (`RPT-011`)** |
+| 5 | Comparative architecture matrix completed | [`COMPARATIVE_MATRIX.md`](literature/COMPARATIVE_MATRIX.md) & [`ARCHITECTURE_CLASSIFICATION.md`](literature/ARCHITECTURE_CLASSIFICATION.md) | **Verified** |
+| 6 | Research gaps reviewed against existing literature | [`RESEARCH_GAPS.md`](RESEARCH_GAPS.md) & `RPT-006`, `RPT-009` | **Verified** |
+| 7 | Mathematical vocabulary & metric operationalization documented | `RPT-003` & [`p00_metric_operationalization.md`](specifications/p00_metric_operationalization.md) | **FROZEN (`v1.0`, `ADR-009`)** |
 | 8 | Baseline families identified (`BL-01`–`BL-05`) | [`p00_baseline_and_evaluation_spec.md`](specifications/p00_baseline_and_evaluation_spec.md) | **Verified** |
-| 9 | Evaluation metrics & 11-part `E00.1`–`E00.6` protocols specified | `Research Questions/RQ-*/E00_*.md` & `p00_metric_operationalization.md` | **Verified — Pending Owner Review** |
+| 9 | Evaluation metrics & 11-part `E00.1`–`E00.6` protocols specified | `Research Questions/RQ-*/E00_*.md` & `p00_metric_operationalization.md` | **Calibration Rules FROZEN (`v1.0`, `ADR-009`)** |
 | 10 | Compute feasibility assessment completed | [`p00_compute_feasibility.md`](specifications/p00_compute_feasibility.md) | **Accepted (`AMD Ryzen 7 5800H` verified)** |
-| 11 | Research limitations & unresolved questions documented | `RPT-008` & `Research Questions/*/open_questions.md` | **Verified** |
-| 12 | P00 foundation report accepted | [`RPT-008`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-008_P00_Completion_Gate_Assessment.md) | **Pending Acceptance (`P01` Locked)** |
+| 11 | Research limitations & unresolved questions documented | `RPT-008`, `RPT-010` & `Research Questions/*/open_questions.md` | **Verified** |
+| 12 | P00 foundation report accepted | [`RPT-008`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-008_P00_Completion_Gate_Assessment.md) | **Pending Final Review (`P01` Locked)** |
 
 ---
 

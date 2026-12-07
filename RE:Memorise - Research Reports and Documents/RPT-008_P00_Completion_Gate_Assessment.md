@@ -10,8 +10,9 @@
 ## 1. Independent Audit Summary
 
 - **Accepted (`1 / 12`):** `#10` Compute Feasibility (`AMD Ryzen 7 5800H`, 16 threads, `14 GiB` RAM, Python `3.14.10`, CPU-only confirmed).
-- **Verified & Ready for Owner Freeze Decision (`10 / 12`):** Charter (clean 3-form learning separation; `RQ-01`–`RQ-08` preserved per `ADR-008`), CRQ, Hypotheses, Literature (`27` primary works incl. Titans App C, Hope §§7–9, Predictive Coding, GEM/A-GEM/DER++/SI, DeltaNet, Engram, TTT-KV, DeepSeek-V3.2/V4, GLM-4.5/4.6, UT), 18-row Comparative Matrix + Architecture Classification, Gaps, Pilot-Calibrated Calibration Rules (`p00_metric_operationalization.md` §3, `ADR-007`), Baselines (`BL-01`–`BL-05`), 11-part `E00.1`–`E00.6` Protocols, and Limitations (`RPT-009`, `RPT-010`, `RPT-011`).
-- **Pending Owner Freeze & Acceptance (`1 / 12`):** `#12` Formal P00 Acceptance Decision (**NOT YET ACCEPTED — awaiting explicit project-owner freeze confirmation**).
+- **FROZEN (`5 / 12`, per `ADR-009`):** `#1` Research Charter, `#2` Central Research Question, `#3` Hypotheses Calibration Rules, `#7` Mathematical Vocabulary & Metric Operationalization, `#9` `E00.1`–`E00.6` Pre-Registered Calibration Rules.
+- **Verified (`5 / 12`, Ready for Final Gate Review):** `#4` Literature Coverage (`27` primary works incl. `RPT-011`), `#5` Comparative Matrix & Classification, `#6` Research Gaps, `#8` Baseline Families (`BL-01`–`BL-05`), `#11` Limitations & Unresolved Questions.
+- **Pending Final Acceptance (`1 / 12`):** `#12` Formal P00 Acceptance Decision (**P00 Gate remains UNACCEPTED; `src/` remains FROZEN for final owner review**).
 
 > **Audit Principle:** `P01` **must not** begin until the project owner reviews and freezes `CHARTER.md`, `RPT-008`, and the pre-registered `E00.1`–`E00.6` protocols.
 

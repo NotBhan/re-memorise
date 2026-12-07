@@ -5,7 +5,7 @@ tags:
   - governance
   - charter
   - phase/p00
-status: draft-for-freeze
+status: frozen-v1.0
 ---
 
 # Research Charter (`RE:Memorise`)

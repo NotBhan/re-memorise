@@ -91,3 +91,12 @@
   2. Retain the three-form learning conceptual distinction (`State-Level Adaptation`, `Memory-Level Consolidation`, `Structural Learning`) inside `CHARTER.md` and `RPT-009`, but mark `RQ-09` as **Deferred / Subsumed under `RQ-02`, `RQ-03`, and `RQ-05`** unless experimental evidence later proves `RQ-01`–`RQ-08` cannot capture structural learning.
   3. Require all future continual-adaptation evaluations to track the 5 independent properties (`State Persistence`, `Plasticity`, `Selective Revision`, `Interference Resistance`, `State Stability`).
 - **Consequences:** Prevents unnecessary programme expansion while preserving historical traceability (`ADR-006` archived without silent deletion).
+
+---
+
+## ADR-009: Charter & Pre-Registered Calibration Rules Freeze (P00 Gate Held Pending Final Review)
+- **Date:** 2026-12-07
+- **Status:** Accepted
+- **Context:** Deep reading verification (`RPT-011`) confirmed Titans Appendix C, Hope §§7–8, predictive coding, and secondary continual learning baselines (`GEM`, `DER++`, `SI`). Project-owner decision authorized freezing the Research Charter and deterministic `E00.1`–`E00.6` calibration rules (`ADR-007`), while keeping the overall P00 Completion Gate unaccepted pending final review.
+- **Decision:** Freeze `docs/CHARTER.md` (`v1.0`) and `docs/specifications/p00_metric_operationalization.md` §3 (`v1.0`), while keeping `P00 Gate: UNACCEPTED` and `Implementation Scope: FROZEN` (`src/`, `tests/`, `experiments/` remain without `.py` implementation code).
+- **Consequences:** Locks research scope, hypotheses, and non-arbitrary calibration rules ahead of any future `P01` execution without prematurely unlocking `src/`.
