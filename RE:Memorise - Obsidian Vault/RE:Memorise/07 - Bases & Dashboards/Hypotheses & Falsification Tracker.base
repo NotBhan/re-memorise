@@ -1,0 +1,28 @@
+filters:
+  and:
+    - file.inFolder("02 - Hypotheses & Gaps")
+    - file.hasTag("hypothesis")
+    - 'file.ext == "md"'
+
+formulas:
+  status_badge: 'if(status == "supported", "✅ Supported", if(status == "falsified", "❌ Falsified", "🧪 Untested (P00)"))'
+
+properties:
+  hyp_id:
+    displayName: "ID"
+  formula.status_badge:
+    displayName: "Verdict"
+  experiment:
+    displayName: "Experiment"
+  linked_rqs:
+    displayName: "Linked RQs"
+
+views:
+  - type: table
+    name: "Hypotheses & Falsification Matrix"
+    order:
+      - hyp_id
+      - file.name
+      - formula.status_badge
+      - experiment
+      - linked_rqs

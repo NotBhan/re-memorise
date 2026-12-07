@@ -1,0 +1,178 @@
+{
+  "nodes": [
+    {
+      "id": "crq-node",
+      "type": "file",
+      "file": "01 - Research Questions/CRQ - Persistent Non-Autoregressive Computation.md",
+      "x": 280,
+      "y": -280,
+      "width": 360,
+      "height": 180,
+      "color": "1"
+    },
+    {
+      "id": "tripartite-node",
+      "type": "file",
+      "file": "03 - Concepts & Math/Tripartite Mechanism Model.md",
+      "x": 280,
+      "y": -20,
+      "width": 360,
+      "height": 160,
+      "color": "5"
+    },
+    {
+      "id": "rq1-node",
+      "type": "file",
+      "file": "01 - Research Questions/RQ-01 Persistent Latent State.md",
+      "x": -220,
+      "y": 240,
+      "width": 280,
+      "height": 150,
+      "color": "4"
+    },
+    {
+      "id": "rq2-node",
+      "type": "file",
+      "file": "01 - Research Questions/RQ-02 Experience Incorporation.md",
+      "x": 120,
+      "y": 240,
+      "width": 280,
+      "height": 150,
+      "color": "4"
+    },
+    {
+      "id": "rq4-node",
+      "type": "file",
+      "file": "01 - Research Questions/RQ-04 Direct Latent Inference.md",
+      "x": 460,
+      "y": 240,
+      "width": 280,
+      "height": 150,
+      "color": "4"
+    },
+    {
+      "id": "rq5-node",
+      "type": "file",
+      "file": "01 - Research Questions/RQ-05 Stability-Plasticity Balance.md",
+      "x": 800,
+      "y": 240,
+      "width": 280,
+      "height": 150,
+      "color": "4"
+    },
+    {
+      "id": "rq3-node",
+      "type": "file",
+      "file": "01 - Research Questions/RQ-03 Multi-Timescale Consolidation.md",
+      "x": 120,
+      "y": 460,
+      "width": 280,
+      "height": 130,
+      "color": "3"
+    },
+    {
+      "id": "rq6-node",
+      "type": "file",
+      "file": "01 - Research Questions/RQ-06 Uncertainty and Contradiction.md",
+      "x": 800,
+      "y": 460,
+      "width": 280,
+      "height": 130,
+      "color": "3"
+    },
+    {
+      "id": "roadmap-node",
+      "type": "file",
+      "file": "00 - Governance & Charter/200-Day Research Plan.md",
+      "x": -220,
+      "y": -280,
+      "width": 360,
+      "height": 180,
+      "color": "2"
+    },
+    {
+      "id": "gate-node",
+      "type": "file",
+      "file": "00 - Governance & Charter/P00 Completion Gate.md",
+      "x": 760,
+      "y": -280,
+      "width": 340,
+      "height": 180,
+      "color": "6"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "fromNode": "crq-node",
+      "fromSide": "bottom",
+      "toNode": "tripartite-node",
+      "toSide": "top",
+      "label": "Decomposes via ADR-003"
+    },
+    {
+      "id": "e2",
+      "fromNode": "tripartite-node",
+      "fromSide": "bottom",
+      "toNode": "rq1-node",
+      "toSide": "top",
+      "label": "Persistence"
+    },
+    {
+      "id": "e3",
+      "fromNode": "tripartite-node",
+      "fromSide": "bottom",
+      "toNode": "rq2-node",
+      "toSide": "top",
+      "label": "Adaptation"
+    },
+    {
+      "id": "e4",
+      "fromNode": "tripartite-node",
+      "fromSide": "bottom",
+      "toNode": "rq4-node",
+      "toSide": "top",
+      "label": "Latent Inference"
+    },
+    {
+      "id": "e5",
+      "fromNode": "tripartite-node",
+      "fromSide": "bottom",
+      "toNode": "rq5-node",
+      "toSide": "top",
+      "label": "Stability-Plasticity"
+    },
+    {
+      "id": "e6",
+      "fromNode": "rq2-node",
+      "fromSide": "bottom",
+      "toNode": "rq3-node",
+      "toSide": "top",
+      "label": "Timescales"
+    },
+    {
+      "id": "e7",
+      "fromNode": "rq5-node",
+      "fromSide": "bottom",
+      "toNode": "rq6-node",
+      "toSide": "top",
+      "label": "Contradiction"
+    },
+    {
+      "id": "e8",
+      "fromNode": "roadmap-node",
+      "fromSide": "right",
+      "toNode": "crq-node",
+      "toSide": "left",
+      "label": "200-Day >= 50% Target"
+    },
+    {
+      "id": "e9",
+      "fromNode": "crq-node",
+      "fromSide": "right",
+      "toNode": "gate-node",
+      "toSide": "left",
+      "label": "P00 Freeze"
+    }
+  ]
+}

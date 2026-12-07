@@ -1,0 +1,35 @@
+filters:
+  and:
+    - file.inFolder("01 - Research Questions")
+    - file.hasTag("rq")
+    - 'file.ext == "md"'
+
+formulas:
+  tier_badge: 'if(tier == "Tier 1 (Core)", "🎯 Tier 1 (Core)", if(tier == "Tier 2 (Stretch)", "🔬 Tier 2 (Stretch)", if(tier == "Tier 3 (Synthesis)", "📊 Tier 3", "🧭 Umbrella")))'
+  goal_flag: 'if(target_200d, "✅ Yes", "⏳ Stretch/Synth")'
+
+properties:
+  rq_id:
+    displayName: "ID"
+  formula.tier_badge:
+    displayName: "200-Day Tier"
+  status:
+    displayName: "Status"
+  formula.goal_flag:
+    displayName: "Core 50% Target"
+  linked_experiments:
+    displayName: "Experiments"
+
+views:
+  - type: table
+    name: "Research Questions Overview"
+    order:
+      - rq_id
+      - file.name
+      - formula.tier_badge
+      - status
+      - formula.goal_flag
+      - linked_experiments
+    groupBy:
+      property: tier
+      direction: ASC

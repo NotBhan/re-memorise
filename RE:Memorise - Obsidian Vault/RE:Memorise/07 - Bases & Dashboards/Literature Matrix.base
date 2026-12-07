@@ -1,0 +1,40 @@
+filters:
+  and:
+    - file.inFolder("04 - Literature")
+    - file.hasTag("literature")
+    - 'file.ext == "md"'
+
+properties:
+  year:
+    displayName: "Year"
+  venue:
+    displayName: "Venue"
+  area:
+    displayName: "Research Area"
+  priority:
+    displayName: "Priority"
+  persistent_state:
+    displayName: "Persistence"
+  continual_updates:
+    displayName: "Continual Updates"
+  latent_inference:
+    displayName: "Latent Inference"
+  status:
+    displayName: "Audit"
+
+views:
+  - type: table
+    name: "Verified Literature Matrix"
+    order:
+      - file.name
+      - year
+      - venue
+      - area
+      - priority
+      - persistent_state
+      - continual_updates
+      - latent_inference
+      - status
+    groupBy:
+      property: priority
+      direction: ASC

@@ -1,0 +1,32 @@
+filters:
+  and:
+    - file.inFolder("05 - Experiments & Baselines")
+    - file.hasTag("experiment")
+    - 'file.ext == "md"'
+    - 'exp_id != ""'
+
+properties:
+  exp_id:
+    displayName: "Exp ID"
+  hypothesis:
+    displayName: "Hypothesis"
+  linked_rq:
+    displayName: "RQ"
+  target_phase:
+    displayName: "Target Phase"
+  status:
+    displayName: "Status"
+
+views:
+  - type: table
+    name: "Pre-Registered E00 Experiments"
+    order:
+      - exp_id
+      - file.name
+      - hypothesis
+      - linked_rq
+      - target_phase
+      - status
+    groupBy:
+      property: target_phase
+      direction: ASC
