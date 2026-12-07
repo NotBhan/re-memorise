@@ -17,6 +17,8 @@
 | **`RPT-006`** | *Research Gaps, Falsifiable Hypotheses & P00 Experimental Agenda* | `P00.6` | Draft for Review | [RPT-006](RPT-006_Research_Gaps_and_Experimental_Agenda.md) |
 | **`RPT-007`** | *200-Day Active Research Execution Roadmap (`2026-12-07` → `2027-06-25`)* | Governance | Active Plan (`v1.0`) | [RPT-007](RPT-007_200_Day_Research_Execution_Roadmap.md) |
 | **`RPT-008`** | *P00 Foundation Completion Gate Assessment & Open Questions* | Gate Review | Open (Not Yet Accepted) | [RPT-008](RPT-008_P00_Completion_Gate_Assessment.md) |
+| **`RPT-009`** | *Literature Reconciliation & Alignment Audit (Output 03)* | Reconciliation | Draft for Owner Review | [RPT-009](RPT-009_Literature_Reconciliation_and_Alignment_Audit.md) |
+| **`RPT-010`** | *P00 Scientific Reconciliation (Output 04)* | Reconciliation | Draft for Owner Review | [RPT-010](RPT-010_P00_Scientific_Reconciliation.md) |
 
 ---
 

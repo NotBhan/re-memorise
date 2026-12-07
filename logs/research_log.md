@@ -24,3 +24,17 @@
   - **Workstream C:** Upgraded all six protocols (`E00.1`–`E00.6`) to full 11-part pre-registered specifications including negative controls, train/eval world separation, and reproducibility manifests.
   - **Workstream D & E:** Added 3-form learning separation (`State-Level Adaptation`, `Memory-Level Consolidation`, `Structural Learning`) to `CHARTER.md`, established `RQ-09` + `ADR-006`/`ADR-007`, fixed gate terminology (`P00 Gate: UNACCEPTED` / `Implementation Scope: FROZEN`), added end-to-end traceability matrix in `RESEARCH_STATUS.md`, synced Obsidian Vault, and updated `RPT-008` (`1/12` Accepted, `10/12` Verified/Drafted, `1/12` Pending).
 - **Gate Status:** `P00` Gate remains **UNACCEPTED** (`P01` locked pending project-owner authorization).
+
+---
+
+## `2026-12-07` (`Day 000` — Controlled Literature Reconciliation) — External Report Audit & Four Outputs
+- **Phase / Milestone:** `P00 — Scientific Foundation` (Controlled Literature Reconciliation)
+- **Work Completed:**
+  - Reviewed and **rejected** external Deep Research report due to misattributed/fabricated citations, wrong RQ framing, and arbitrary thresholding (`>90%`), while preserving verified leads (`Engram arXiv:2601.07372`, `TTT-KV Binding arXiv:2602.21204`, `DeepSeek-V3.2 arXiv:2512.02556`, `DeepSeek-V4 arXiv:2606.19348`, `GLM-4.5/4.6`, `Universal Transformer arXiv:1807.03819`).
+  - Produced the 4 requested reconciliation deliverables:
+    1. `01 — Verified Literature Ledger`: `docs/literature/VERIFIED_LITERATURE_LEDGER.md` + 4 audited paper notes (`engram_2026.md`, `ttt_kv_linear_attention_2026.md`, `deepseek_glm_moe_2025_2026.md`, `universal_transformer_2019.md`).
+    2. `02 — Architecture Classification`: `docs/literature/ARCHITECTURE_CLASSIFICATION.md` + expanded `COMPARATIVE_MATRIX.md` (18 rows) + 5 continual-state properties (`State Persistence`, `Plasticity`, `Selective Revision`, `Interference Resistance`, `State Stability`).
+    3. `03 — RE:Memorise Alignment Audit`: `RPT-009_Literature_Reconciliation_and_Alignment_Audit.md`.
+    4. `04 — P00 Scientific Reconciliation`: `RPT-010_P00_Scientific_Reconciliation.md`.
+  - Recorded `ADR-008` preserving `RQ-01`–`RQ-08`, `H1`–`H6`, `E00.1`–`E00.6`, `BL-01`–`BL-05`, and `ADR-007`, and deferring `RQ-09` expansion back into `RQ-02`, `RQ-03`, and `RQ-05`.
+- **Gate Status:** `P00` Gate remains **UNACCEPTED** (`Implementation Scope: FROZEN`, `P01` NOT authorized).

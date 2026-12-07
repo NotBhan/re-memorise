@@ -54,5 +54,6 @@ Summary: **1 Accepted**, **10 Verified/Drafted (Pending Freeze/Owner Review)**, 
 | **`RQ-05`** | `H5` | `Dohare (2024)`, `Yang (2026)`, `EWC`, `A-GEM`, `Titans` | `E00.5` | $R_T$, $F_T$, $\text{BWT}$, $\text{FWT}$, $P_{\text{late}}$, $\Delta_{\text{plast}}$, Dead Units | Zero-sum: retention kills plasticity or plasticity kills retention |
 | **`RQ-06`** | `H5`, `H6` | `Titans`, `LeCun (2022)`, `Yang (2026)` | `E00.3` | Revised Acc, Uncontradicted Retention, $\text{AUROC}_{\text{contra}}$, $\text{ECE}$ | Fails revision, destroys unrelated facts, or $\text{AUROC}_{\text{contra}}$ at chance |
 | **`RQ-07`** | `H1`, `H2`, `H4` | `RMT`, `DNC`, `Titans`, `Hope` | `E00.1`–`E00.4` | State Efficiency (bits/KB), Accuracy vs. `BL-03`/`BL-04` | External slot/replay strictly dominates across all byte caps |
-| **`RQ-08`** | `H1`–`H6` | `Mamba`, `Titans`, `Yang (2026)` | `E00.1`–`E00.6` | $\eta_{\text{upd}}$, Inference FLOPs, CPU ms, $\text{ECE}$, State Efficiency | Quantified trade-off frontier (`ADR-004`) |
-| **`RQ-09`** | `H2`, `H3`, `H5` | `Hope` (§§7–8), `Dohare (2024)`, `Predictive Coding`, `DeltaNet` | `E00.2`, `E00.5`, `E00.6` | Stratum-isolated plasticity & retention (`ADR-006`) | Conflating fast state, memory consolidation, and structural learning |
+| **`RQ-08`** | `H1`–`H6` | `Mamba`, `Titans`, `Yang (2026)`, `DeepSeek/GLM` | `E00.1`–`E00.6` | $\eta_{\text{upd}}$, Inference FLOPs, CPU ms, $\text{ECE}$, State Efficiency | Quantified trade-off frontier (`ADR-004`) |
+
+*(Note: `RQ-09` [Three-Form Learning Separation] is **Deferred / Subsumed** into `RQ-02`, `RQ-03`, and `RQ-05` per `ADR-008`, keeping canonical `RQ-01`–`RQ-08` intact.)*

@@ -19,7 +19,7 @@ phase: P00-Foundation
 
 > [!warning] Active Phase Gate (`P00 — Scientific Foundation`)
 > **P00 Gate: UNACCEPTED (Pending Owner Authorization) | Implementation Scope: FROZEN (`ADR-000`):** No neural model implementation or training is authorized during `P00`. Complete and freeze all 12 criteria in [[P00 Completion Gate]] before unlocking `src/`.
-> **200-Day Goal (`2026-12-07` → `2027-06-25`):** Cover **≥ 4 of 9 Research Questions** rigorously on CPU (`AMD Ryzen 7 5800H`, 14 GiB RAM). See [[200-Day Research Plan]].
+> **200-Day Goal (`2026-12-07` → `2027-06-25`):** Cover **≥ 4 of 8 Research Questions** rigorously on CPU (`AMD Ryzen 7 5800H`, 14 GiB RAM). See [[200-Day Research Plan]].
 
 ---
 
@@ -47,22 +47,22 @@ See [[Tripartite Mechanism Model]] and [[Mathematical Formulation]] for formal e
 
 ### Governance & Strategy
 - [[Research Charter]] · [[200-Day Research Plan]] · [[P00 Completion Gate]]
-- ADRs: [[ADR-000 P00 Foundation Freeze]] · [[ADR-001 Dual Repo & Obsidian Workflow]] · [[ADR-002 CPU-First Experimental Discipline]] · [[ADR-003 Tripartite Mechanism Separation]] · [[ADR-004 Unbundled Evaluation Metrics]] · [[ADR-006 Three-Form Learning & RQ-09]] · [[ADR-007 Pilot-Calibrated Thresholds]]
+- ADRs: [[ADR-000 P00 Foundation Freeze]] · [[ADR-001 Dual Repo & Obsidian Workflow]] · [[ADR-002 CPU-First Experimental Discipline]] · [[ADR-003 Tripartite Mechanism Separation]] · [[ADR-004 Unbundled Evaluation Metrics]] · [[ADR-006 Three-Form Learning & RQ-09]] · [[ADR-007 Pilot-Calibrated Thresholds]] · [[ADR-008 Reconciliation & Scope Containment]]
 
-### Research Questions (`CRQ` & `RQ-01` – `RQ-09`)
+### Research Questions (`CRQ` & `RQ-01` – `RQ-08`, plus Deferred `RQ-09`)
 - **Central Question:** [[CRQ - Persistent Non-Autoregressive Computation]]
-- **Tier 1 (Core 200-Day Targets — ≥ 4 RQs Covered):**
+- **Tier 1 (Core 200-Day Targets — ≥ 4/8 Covered):**
   - [[RQ-01 Persistent Latent State]] (`E00.1`, `H1`, `H6`)
   - [[RQ-02 Experience Incorporation]] (`E00.2`, `H2`)
   - [[RQ-04 Direct Latent Inference]] (`E00.4`, `H4`, `H6`)
   - [[RQ-05 Stability-Plasticity Balance]] (`E00.5`, `H5`)
-- **Tier 2 (Active Stretch & Foundational):**
+- **Tier 2 (Active Stretch):**
   - [[RQ-03 Multi-Timescale Consolidation]] (`E00.6`, `H3`)
   - [[RQ-06 Uncertainty and Contradiction]] (`E00.3`, `H5`, `H6`)
-  - [[RQ-09 Three-Form Learning Separation]] (`E00.2`, `E00.5`, `E00.6`, `ADR-006`)
 - **Tier 3 (Cross-Cutting Synthesis):**
   - [[RQ-07 State vs Context Retrieval]]
   - [[RQ-08 Computational Trade-offs]]
+- **Deferred (`ADR-008`):** [[RQ-09 Three-Form Learning Separation]] (subsumed into `RQ-02`, `RQ-03`, `RQ-05`)
 
 ### Hypotheses, Gaps & Concepts
 - **Hypotheses:** [[H1 Cross-Session Persistence]] · [[H2 Sequential Update Without Replay]] · [[H3 Multi-Timescale Continual Advantage]] · [[H4 Non-Autoregressive Latent Inference]] · [[H5 Retention-Adaptation Balance]] · [[H6 Generalization to Unseen Incomplete Inputs]]

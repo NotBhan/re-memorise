@@ -1,8 +1,8 @@
 ---
 title: RQ-09 Three-Form Learning Separation
 rq_id: RQ-09
-tier: Tier 2 (Foundational)
-status: p00-formulated
+tier: Deferred (ADR-008)
+status: deferred-adr-008
 target_200d: false
 tags:
   - rq

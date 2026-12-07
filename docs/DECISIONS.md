@@ -79,3 +79,15 @@
 - **Context:** Assigning arbitrary constant values to $\delta_{\text{persist}}$ or $\epsilon_{\text{suff}}$ during `P00` documentation risks post-hoc bias or meaningless falsification tests.
 - **Decision:** Prohibit arbitrary threshold constants. All falsification thresholds must be computed from a pre-registered **Pilot Calibration Split** (`seeds 0–4`) using baseline variance $\hat{\sigma}_{\text{null}}$ and a Minimum Practically Meaningful Effect (`MPME`), frozen prior to running the **Confirmatory Evaluation Split** (`seeds 5–14`), as specified in `docs/specifications/p00_metric_operationalization.md`.
 - **Consequences:** Preserves statistical validity and prevents tuning thresholds against final evaluation outcomes.
+
+---
+
+## ADR-008: Controlled Literature-Reconciliation Phase & Scope Containment (Deferring `RQ-09`)
+- **Date:** 2026-12-07
+- **Status:** Accepted (Supersedes `RQ-09` expansion in `ADR-006`)
+- **Context:** Project-owner review rejected the external Deep Research report, retained verified leads (`Engram`, `TTT-KV Binding`, `DeepSeek-V3.2/V4`, `GLM-4.5/4.6`, `Universal Transformer`, `Dohare et al. 2024`), and directed that `RQ-01`–`RQ-08`, `H1`–`H6`, `E00.1`–`E00.6`, `BL-01`–`BL-05`, and `ADR-007` be preserved without creating premature new RQs.
+- **Decision:**
+  1. Preserve `RQ-01`–`RQ-08` as the canonical eight Supporting Research Questions (`≥ 4/8 = 50%` 200-day target).
+  2. Retain the three-form learning conceptual distinction (`State-Level Adaptation`, `Memory-Level Consolidation`, `Structural Learning`) inside `CHARTER.md` and `RPT-009`, but mark `RQ-09` as **Deferred / Subsumed under `RQ-02`, `RQ-03`, and `RQ-05`** unless experimental evidence later proves `RQ-01`–`RQ-08` cannot capture structural learning.
+  3. Require all future continual-adaptation evaluations to track the 5 independent properties (`State Persistence`, `Plasticity`, `Selective Revision`, `Interference Resistance`, `State Stability`).
+- **Consequences:** Prevents unnecessary programme expansion while preserving historical traceability (`ADR-006` archived without silent deletion).

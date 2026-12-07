@@ -2,7 +2,7 @@
 
 > **Parent Initiative:** Refined Engine (RE)  
 > **Current Phase:** `P00 — Scientific Foundation` (Active Milestone: `P00.0` Research Intake & Foundation Establishment)  
-> **Research Horizon:** 200 Real-Life Days (`2026-12-07` → `2027-06-25`) — Target: Rigorously establish and experimentally cover **≥ 4 of 9 Research Questions**  
+> **Research Horizon:** 200 Real-Life Days (`2026-12-07` → `2027-06-25`) — Target: Rigorously establish and experimentally cover **≥ 4 of 8 Research Questions**  
 > **P00 Gate:** **UNACCEPTED (Pending)** | **Implementation Scope:** **FROZEN (`src/` intentionally empty during P00)** — No neural model implementation or training before P00 Completion Gate approval.  
 > **Verified Compute Environment:** CPU-first reproducibility (`AMD Ryzen 7 5800H`, 8 cores / 16 threads, 14 GiB RAM, Linux, Python 3.14.10, no discrete NVIDIA GPU).
 
