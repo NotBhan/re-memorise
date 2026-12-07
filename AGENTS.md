@@ -42,6 +42,7 @@
    - Every research advance MUST also update the living knowledge graph in `RE:Memorise - Obsidian Vault/RE:Memorise/` (wikilinks, properties, `.base` trackers, and `06 - Research Journal/`).
    - Every session MUST append to `logs/research_log.md` and `logs/daily_summary.md` (and `logs/phase_log.md` on milestone transitions).
 6. **Natural Technical Writing (`humanizer`):** Always load and apply the `humanizer` skill (`~/.agents/skills/humanizer/SKILL.md`) when writing or editing documentation in this repository to keep prose direct, concrete, and free of AI writing patterns.
+7. **Presentations (`pptx-deck-creation`):** Always load and apply the project-local `pptx-deck-creation` skill (`.agents/skills/pptx-deck-creation/SKILL.md`) whenever asked to create or edit `.pptx` decks for this project.
 
 ---
 
