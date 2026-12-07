@@ -1,0 +1,6 @@
+# `RQ-01` Child Note — Verified Literature Evidence
+
+- **Mamba (`Gu & Dao, 2023/2024`):** `[VERIFIED SOURCE]` Input-dependent $\Delta(x_t)$ allows selective retention or flushing of a fixed hidden state $h_t$ across million-token streams, yet weights remain frozen post-training (`ADR-003`: within-sequence persistence $\neq$ continual lifelong state).
+- **RMT (`Bulatov et al., 2022`):** `[VERIFIED SOURCE]` Special memory tokens carry segment-level state across Transformer boundaries, outperforming Transformer-XL on long algorithmic sequences, yet remain coupled to token attention.
+- **Titans (`Behrouz et al., 2025`):** `[VERIFIED SOURCE]` Shows deep MLP test-time memory outperforms linear memory in ablation (Table 4: `28.49` vs `26.67`–`25.70` perplexity; `85.34` vs `96.7`–`97.95` NIAH), supporting structured nonlinear state over single linear buffers.
+- **PSRs (`Littman et al., 2001`) & I-JEPA (`Assran et al., 2023`):** `[VERIFIED SOURCE]` Establish formally that state only needs to predict future observations/target embeddings rather than reconstruct raw history (`Property 5: Predictive Sufficiency`), while highlighting representation collapse risks when invariance isn't regularized.
