@@ -1,7 +1,7 @@
 ---
 title: Gu & Dao 2023 - Mamba
 authors: Albert Gu, Tri Dao
-venue: arXiv / ICLR 2024
+venue: COLM 2024 (arXiv)
 year: 2023
 identifier: arXiv:2312.00752
 priority: priority

@@ -25,11 +25,11 @@ The submitted note correctly recognizes that no surveyed system unifies cross-se
 - **Verified Mechanism:** Adapts a ~750B `GLM-5` backbone by executing a 28-layer middle block through **two iterative loops** per forward pass using per-token progressive gates and reused sparse KV caches (`1M` token context).
 - **RE:Memorise Classification:** Strictly **intra-prompt iterative depth** (weight-tied compute scaling akin to `Universal Transformer`, Dehghani et al. 2019). Carries **zero cross-session persistent state**, performs **zero inference-time weight updates**, and relies on autoregressive token output.
 
-### B. `LaCT` (*Test-Time Training Done Right*, Zhang et al., MIT & Adobe, 2025)
+### B. `LaCT` (*Test-Time Training Done Right*, Zhang et al., MIT & Adobe, `arXiv:2505.23884`, 2025)
 - **Verified Mechanism:** Replaces tiny 16–64 token TTT mini-batches (which suffered `<5%` GPU utilization and 1D causal rigidity) with **large-chunk updates (`2K–1M` tokens)**, scaling fast-weight states up to ~40% of model parameters in native PyTorch and supporting `Muon` online updates across 1D LM, video diffusion, and 3D novel-view synthesis.
 - **RE:Memorise Classification:** Strong **within-sequence / single-run fast-weight adaptation**, yet fast weights are **discarded between independent tasks/sessions**. Reinforces `TTT-KV (2602.21204)` and `Titans App C`: testing fast-weight persistence *across* session boundaries (`E00.1`) and under contradiction (`E00.3`) remains open.
 
-### C. `CogNGen` (Ororbia & Kelly) — Embodied Predictive + VSA Cognitive Architecture
+### C. `CogNGen` (Ororbia & Kelly, `arXiv:2204.00619`) — Embodied Predictive + VSA Cognitive Architecture
 - **Verified Mechanism:** Integrates **Neural Generative Coding (NGC)** (predictive processing) with **Hyperdimensional / Vector-Symbolic Architectures (VSAs/HDC)** and MINERVA-inspired episodic/procedural memory modules.
 - **Verified Evidence & Relevance:** Demonstrated single-trial episodic recall and continual maze/grid-world adaptation without catastrophic forgetting at small compute scales. Directly validates `ADR-002`: **CPU-scale synthetic environments can isolate multi-store continual memory cleanly** without billion-parameter LLM budgets.
 

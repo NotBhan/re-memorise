@@ -1,7 +1,7 @@
-# Paper Audit — *Mamba: Linear-Time Sequence Modeling with Selective State Spaces* (2023 / ICLR 2024)
+# Paper Audit — *Mamba: Linear-Time Sequence Modeling with Selective State Spaces* (2023 / COLM 2024)
 
-- **Citation:** Albert Gu, Tri Dao. *Mamba: Linear-Time Sequence Modeling with Selective State Spaces*. arXiv:2312.00752 (v1 Dec 2023; v2 May 2024; ICLR 2024).
-- **Verified URLs:** [arXiv:2312.00752](https://arxiv.org/abs/2312.00752)
+- **Citation:** Albert Gu, Tri Dao. *Mamba: Linear-Time Sequence Modeling with Selective State Spaces*. **COLM 2024** (`arXiv:2312.00752`, v1 Dec 2023; v2 May 2024; initially reviewed at ICLR 2024).
+- **Verified URLs:** [arXiv:2312.00752](https://arxiv.org/abs/2312.00752) · [OpenReview (`ALrtqnmuyA`)](https://openreview.net/forum?id=ALrtqnmuyA)
 
 ## 1. Core Contributions & Equations
 - Replaces Linear Time-Invariant (LTI) SSMs with **Selective SSMs (S6)** whose discretization step $\Delta(x_t)$ and input/output matrices $\mathbf{B}(x_t), \mathbf{C}(x_t)$ are functions of the current input $x_t$, allowing the model to selectively retain or flush hidden state information.

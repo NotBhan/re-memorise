@@ -1,7 +1,7 @@
 ---
 title: Liu 2026 - TTT-KV Linear Attention
 authors: Junchen Liu, Sven Elflein, Or Litany, Zan Gojcic, Ruilong Li
-venue: arXiv
+venue: ICML 2026 (arXiv)
 year: 2026
 identifier: arXiv:2602.21204
 priority: secondary-core
