@@ -25,7 +25,7 @@ To enable rapid hypothesis-falsification cycles within a **200-day research hori
 | **Model Parameter Count** | $10^4$ to $5 \times 10^5$ parameters (10K–500K) | Trains and evaluates cleanly in seconds-to-minutes per seed on 8-core Ryzen 7 CPU. |
 | **Persistent State Footprint** | $64$ to $4096$ float32 dims ($0.25\text{ KB}$ – $16\text{ KB}$) | Forces genuine compression (`GAP-05`) and clean state-efficiency comparisons (`RQ-08`). |
 | **Stream Horizon (`E00.5`)** | $500$ to $5000$ synthetic steps/tasks | Long enough to induce Dohare et al.-style plasticity loss & catastrophic forgetting while finishing in $<5\text{ min}$ per seed on CPU. |
-| **Multi-Seed Reproducibility** | $\ge 5$ fixed seeds per condition (e.g., 10 seeds for core `RQ-01..05` verdicts) | Statistical confidence without prohibitive compute queues. |
+| **Multi-Seed Reproducibility** | `5` pilot seeds (`0–4`) + `10` confirmatory seeds (`5–14`) per `ADR-009` / `ADR-010` | Frozen split separation without prohibitive compute queues (power remains unit-of-analysis dependent). |
 
 ---
 

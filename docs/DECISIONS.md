@@ -100,3 +100,21 @@
 - **Context:** Deep reading verification (`RPT-011`) confirmed Titans Appendix C, Hope §§7–8, predictive coding, and secondary continual learning baselines (`GEM`, `DER++`, `SI`). Project-owner decision authorized freezing the Research Charter and deterministic `E00.1`–`E00.6` calibration rules (`ADR-007`), while keeping the overall P00 Completion Gate unaccepted pending final review.
 - **Decision:** Freeze `docs/CHARTER.md` (`v1.0`) and `docs/specifications/p00_metric_operationalization.md` §3 (`v1.0`), while keeping `P00 Gate: UNACCEPTED` and `Implementation Scope: FROZEN` (`src/`, `tests/`, `experiments/` remain without `.py` implementation code).
 - **Consequences:** Locks research scope, hypotheses, and non-arbitrary calibration rules ahead of any future `P01` execution without prematurely unlocking `src/`.
+
+---
+
+## ADR-010: Day 001 Owner Decision Record (`H6`/`E00.3` Option B, Seed Wording, `N_nov` Deferral & `E00.5` Preconditions)
+- **Date:** 2026-12-08
+- **Status:** Accepted
+- **Context:** Project-owner review (`Day 001`) resolved three open P00 stabilization questions (`RPT-013 §5`) while deliberately keeping the P00 Completion Gate (`#12`) unaccepted and `Implementation Scope: FROZEN`.
+- **Decision:**
+  1. **`H6` ↔ `E00.3` Separation (Option B):** Keep `E00.3` focused strictly on `H5` selective revision and contradiction handling (`RQ-06`, `RQ-05`). `N_nov` serves solely as a non-contradictory negative contrast class for $\text{AUROC}_{\text{contra}}$, **not** as an `H6` pattern-completion test. Preserve frozen [`HYPOTHESES.md`](HYPOTHESES.md) verbatim until a separate authorization explicitly amends its `Linked RQs` (`RQ-06`) line.
+  2. **Seed Wording Alignment Authorized:** Align [`p00_baseline_and_evaluation_spec.md`](specifications/p00_baseline_and_evaluation_spec.md) line 25 and [`p00_compute_feasibility.md`](specifications/p00_compute_feasibility.md) line 28 with `5` pilot seeds (`0–4`: debugging, calibration, protocol validation) and `10` confirmatory seeds (`5–14`: frozen evaluation). This alignment does **not** alter `ADR-009` calibration methodology or automatically imply adequate statistical power (which still depends on independent sampling units, cross-world variance, and uncertainty estimation).
+  3. **`E00.3` `N_nov` Kept Symbolic (Deferred):** No numeric `N_nov` value is approved. Final fixture selection awaits analysis of novelty distribution, negative-example difficulty, estimator precision (without AUROC class-balancing assumptions), sampling independence, and CPU / `ADR-009` constraints.
+  4. **Explicit Preconditions for Direct `H6` Evidence in `E00.5`:** `E00.5` stays **`Conditional` for `H6`** (leaving `E00.1` and `E00.4` as uncontested direct `H6` tests) unless all four conditions are explicitly implemented and verified in `E00.5` fixtures:
+     - *(a)* Checkpoint sweeps ($t \in \{50, 200, 500, 1000, 2000\}$) evaluate explicit held-out **unseen** combinations or **incomplete/masked** input cues (`obs_mask_f32`) bound to an uncontradicted persistent rule (`T_inv`);
+     - *(b)* Matched parameter-parity nonpersistent controls (`BL-01` and `BL-05`, matching `HYPOTHESES.md` `H6` falsification) run on the same unseen/incomplete probes;
+     - *(c)* Probed unseen/incomplete items receive **zero** training/adaptation steps (`N_adapt` holdout);
+     - *(d)* Metrics are reported under an isolated `ADR-004` `split_tag` (`unseen_or_incomplete`) separate from standard `T_shift` tracking ($a_{t,t}$, `FWT`).
+  5. **Gate Posture Unchanged:** Keep `P00 Gate: UNACCEPTED` (`#12` held pending `N_nov` decision, explicit `H6`–`E00.5` fixture specification, and full 12-item review) and `src/`, `tests/`, `experiments/` free of `.py` code.
+- **Consequences:** Closes the `H6`–`E00.3` conflation risk and ambiguous seed wording while holding `P01` locked until remaining fixture specifications and Gate `#12` receive explicit approval.

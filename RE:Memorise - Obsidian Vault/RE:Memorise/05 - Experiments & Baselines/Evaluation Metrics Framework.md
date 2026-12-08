@@ -9,7 +9,7 @@ tags:
 # Evaluation Metrics Framework (`ADR-004`)
 
 > [!warning] Prohibited Practice
-> **Never invent a single composite score** that hides individual capability failures. Report every metric separately across $\ge 5$ pilot seeds (`0–4`) and $\ge 10$ confirmatory seeds (`5–14`) per `ADR-007` and `ADR-009` (note: `docs/specifications/p00_baseline_and_evaluation_spec.md` line 24 still carries legacy `>= 5` phrasing pending owner sign-off).
+> **Never invent a single composite score** that hides individual capability failures. Report every metric separately across `5` pilot seeds (`0–4`) and `10` confirmatory seeds (`5–14`) per `ADR-007`, `ADR-009`, and `[[ADR-010 Day 001 Owner Decision Record]]` (assigning `10` confirmatory seeds does not automatically guarantee statistical power).
 
 - **Average Accuracy ($A_T$)** & **Predictive Accuracy**
 - **Forgetting Measure ($F_T$)** & **Retention**

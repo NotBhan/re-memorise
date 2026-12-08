@@ -23,7 +23,7 @@ To eliminate ambiguity between stochastic run replicates and disjoint synthetic 
 | **Confirmatory Evaluation** | `5–14` | `10` | `125–149` (`25` worlds; or `T=500..2000` / held-out rules) | Evaluated once against frozen pilot bounds with zero threshold retuning (`15` total eval seeds: `0–14`). |
 
 - **How Seeds Select and Drive Worlds:** For every `exp_id`, **World ID (`w`)** fixes the static world codebook, symbol pool permutation, entity-attribute schema, and underlying graph/rule tables (`world_seed = H("WORLD", exp_id, w)`). **Run Seed ID (`s`)** drives model initialization, shuffled episode ordering, distractor stream sampling, and coordinate noise across the world slice assigned to that stage (`episode_seed = H("EPISODE", base_seed, exp_id, split, s, w, condition_tag)`). In `E00.1`–`E00.4`, each pilot seed (`0–4`) sweeps all `25` pilot worlds (`100–124`) or its deterministic `5`-world non-overlapping partition indexed by `(s, episode_idx)` inside `100–124`, and each confirmatory seed (`5–14`) sweeps the held-out confirmatory pool (`125–149`) with zero world reuse across splits.
-- **Preserved Spec Note & Statistical Power Caveat (`RPT-013 §3.2`, `§5.2`):** [`p00_baseline_and_evaluation_spec.md`](p00_baseline_and_evaluation_spec.md) line 24 says `>= 5 fixed random seeds` while line 43 mandates `>= 5 pilot seeds and >= 10 confirmatory seeds`. This schema enforces `5 pilot (0–4)` (debugging, calibration, protocol validation) + `10 confirmatory (5–14)` (frozen evaluation), leaving original text untouched prior to owner sign-off. Assigning `10` confirmatory seeds does **not** automatically guarantee adequate statistical power: power and uncertainty depend on the true independent unit of analysis (worlds/episodes vs. seed replicates) and cross-world variance, and pilot outcomes must never alter frozen confirmatory design (`ADR-009`).
+- **Authorized Seed Allocation & Statistical Power Caveat (`ADR-010`, `RPT-013 §3.2`, `§5.2`):** Under `ADR-010`, [`p00_baseline_and_evaluation_spec.md`](p00_baseline_and_evaluation_spec.md) line 25 and [`p00_compute_feasibility.md`](p00_compute_feasibility.md) line 28 are aligned to `5 pilot seeds (0–4)` (debugging, calibration, protocol validation) + `10 confirmatory seeds (5–14)` (frozen evaluation). Assigning `10` confirmatory seeds does **not** alter `ADR-009` calibration methodology or automatically guarantee adequate statistical power: power and uncertainty depend on the true independent unit of analysis (worlds/episodes vs. seed replicates) and cross-world variance, and pilot outcomes must never alter frozen confirmatory design (`ADR-009`).
 
 ### 1.2 Dense Observation Encoding & CPU Envelope (`ADR-002`)
 
@@ -95,7 +95,7 @@ Every query or evaluation checkpoint logs one unbundled record (never collapsed 
 {
   "step_idx": 42,
   "query_id": "q_0042",
-  "split_tag": "complete | incomplete | target_rev | target_keep | novel | bridge_2hop | unseen_comp | invariant | shift",
+  "split_tag": "complete | incomplete | target_rev | target_keep | novel | bridge_2hop | unseen_comp | invariant | shift | unseen_or_incomplete",
   "pred_class": 11,
   "target_class": 11,
   "is_correct": true,
@@ -144,8 +144,7 @@ Every query or evaluation checkpoint logs one unbundled record (never collapsed 
 
 ### 3.3 `E00.3`: Selective Belief Revision & Contradiction Detection
 
-- **Links & Properties:** Tests `H5` (`RQ-06`, `RQ-05`). Measures **Selective Revision**, **Interference Resistance**, **Retention**, and uncertainty/surprise **Calibration** (`ECE`, $\text{AUROC}_{\text{contra}}$).
-  *(Open owner decision in `RPT-013 §3.1` & `§5.1`: whether `H6` includes `E00.3` or stays restricted to `E00.1, E00.4, E00.5`.)*
+- **Links & Properties:** Tests `H5` (`RQ-06`, `RQ-05`) under `ADR-010` Option B. Measures **Selective Revision**, **Interference Resistance**, **Retention**, and uncertainty/surprise **Calibration** (`ECE`, $\text{AUROC}_{\text{contra}}$). `N_nov` provides non-contradictory contrast for $\text{AUROC}_{\text{contra}}$ only and does **not** evaluate `H6`. *(Frozen [`HYPOTHESES.md`](../HYPOTHESES.md) still retains the historical `RQ-06` token pending a separate amendment ADR.)*
 - **Generator Spec ([`E00_3_contradiction_retention_protocol.md`](../../Research%20Questions/RQ-06%20-%20Uncertainty%20Contradiction%20and%20Staleness%20Detection/E00_3_contradiction_retention_protocol.md)):**
   - Disjoint pools $\mathcal{E}_A$ ($N_A = 8$ revised facts), $\mathcal{E}_B$ ($N_B = 16$ uncontradicted collateral facts), and $\mathcal{E}_C$ ($N_{\text{nov}}$ unseen novel facts; **`[PENDING OWNER FIXTURE DECISION]`**, kept symbolic pending decision on the four criteria below).
   - **Phase 1 (Entrenchment):** Present $(e_i, a, v_i^{(1)})$ for $\mathcal{E}_A$ and $(f_j, b, w_j)$ for $\mathcal{E}_B$ across $K_{\text{rep}} \in \{3, 5\}$ shuffled sweeps.
@@ -173,8 +172,7 @@ Every query or evaluation checkpoint logs one unbundled record (never collapsed 
 
 ### 3.5 `E00.5`: Continual Learning Under Abrupt and Gradual Distribution Shifts
 
-- **Links & Properties:** Tests `H5`, and provisionally linked to `H6` (`RQ-05`, `RQ-08`). Probes all five continual-state properties across extended non-stationary streams ([`RPT-013 §1.5`](../../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-013_Day001_Hypotheses_Audit_and_E00_Task_Schemas.md)).
-  *(Owner Qualification: Because `E00.5` currently runs permutation shifts + gradual bit-flip tracking without masked/incomplete input cues or `BL-05` generalization controls, do **not** automatically treat standard `E00.5` runs as direct `H6` evidence unless explicit unseen/incomplete probe items are added during fixture review.)*
+- **Links & Properties:** Tests `H5` (`RQ-05`, `RQ-08`). `H6` is **Conditional (`ADR-010`)**: standard `E00.5` permutation-shift and gradual bit-flip tracking probe stability-plasticity and adaptation, not `H6` unseen/incomplete generalization. Direct `H6` evidence in `E00.5` requires all four `ADR-010` preconditions: *(a)* checkpoint sweeps ($t \in \{50, 200, 500, 1000, 2000\}$) evaluate explicit held-out unseen combinations or incomplete/masked input cues (`obs_mask_f32`) bound to `T_inv`; *(b)* matched parameter-parity nonpersistent controls (`BL-01` and `BL-05`) run on the exact same probes; *(c)* probed unseen/incomplete items receive zero training/adaptation steps; and *(d)* metrics report under isolated `split_tag = "unseen_or_incomplete"` separate from `T_shift` tracking ($a_{t,t}$, `FWT`).
 - **Generator Spec ([`E00_5_distribution_shift_protocol.md`](../../Research%20Questions/RQ-05%20-%20Stability-Plasticity%20and%20Knowledge%20Preservation/E00_5_distribution_shift_protocol.md)):**
   - Pilot horizon $T_{\max} = 200$ (`seeds 0–4`) and confirmatory $T_{\max} \in \{500, 1000, 2000\}$ (`seeds 5–14`), mixing **Core Invariant ($\mathcal{T}_{\text{inv}}$)** ($t \in [1, 20]$, read-only probes at $t \in \{50, 200, 500, 1000, 2000\}$) and **Non-Stationary Shifting ($\mathcal{T}_{\text{shift}}$)** (abrupt permutations every $K_{\text{abrupt}}$ tasks + Dohare-style gradual bit-flip drift).
   - **Plasticity Loss vs. Distribution Mismatch / Under-Adaptation Separation:** Every shift tick grants an identical fixed adaptation budget $N_{\text{adapt}}$ steps. At each checkpoint $t$, evaluate a **Fresh-Init Single-Task Control** (identical model topology and $N_{\text{adapt}}$ steps trained freshly on $\mathcal{T}_{\text{shift}}(t)$ alone). Secular **loss of plasticity** is confirmed only when the Fresh-Init reference solves $\mathcal{T}_{\text{shift}}(t)$ while the continual learner degrades in $a_{t,t}$ alongside declining effective feature rank and rising dead-unit fraction (`<1%` active rate).
@@ -198,8 +196,8 @@ Every query or evaluation checkpoint logs one unbundled record (never collapsed 
 
 | Item | Current State | Pending Decision Before `P01` |
 | :--- | :--- | :--- |
-| Deterministic schemas (`E00.1`–`E00.6`) | Sections 1–3 complete ($d_{\text{obs}} = 64$, `model_input`/`verifier_oracle` split, fresh-reload check, zero invented thresholds) | Owner review under Gate Item `#9` |
-| `H6` ↔ `E00.3` linkage | Preserved untouched (`RPT-013 §3.1`, `§5.1`) | Option A (`E00.3` + `BL-01` tests `H6` via ADR amendment) vs. Option B (`E00.3` stays `H5`-only) |
-| Seed wording vs. World IDs | Axis separation formalized in `§1.1`; original line 24 untouched | Align `p00_baseline_and_evaluation_spec.md` line 24 (`>= 5`) with line 43 (`5 pilot + 10 confirmatory`) |
-| `E00.3` novel-fact count $N_{\text{nov}}$ | Symbolic `[PENDING OWNER FIXTURE DECISION]` with 5 statistical design criteria in `§3.3` (no `AUROC` balance mandate) | Set exact per-episode $N_{\text{nov}}$ prior to `P01` fixture lock |
-| `P00` Completion Gate (`#12`) | **UNACCEPTED / `Implementation Scope: FROZEN`** | Owner acceptance after full 12-item review |
+| Deterministic schemas (`E00.1`–`E00.6`) | Sections 1–3 complete ($d_{\text{obs}} = 64$, `model_input`/`verifier_oracle` split, fresh-reload check, zero invented thresholds) | Final owner review under Gate Item `#9` |
+| `H6` ↔ `E00.3` linkage | **Resolved (`ADR-010` Option B):** `E00.3` tests strictly `H5` (`N_nov` contrast only); `E00.5` holds `H6` **Conditional** on 4 preconditions `(a)–(d)` | Specify & ratify `E00.5` `H6` probe fixtures if pursuing `H6` in `E00.5`; future separate ADR if editing frozen `HYPOTHESES.md` |
+| Seed wording vs. World IDs | **Aligned (`ADR-010`):** `5 pilot (0–4)` + `10 confirmatory (5–14)` across specs (`world_ids 0–99` / `100–124` / `125–149`); power caveat retained | Preserved (no change to `ADR-009`) |
+| `E00.3` novel-fact count $N_{\text{nov}}$ | **Deferred (`ADR-010`):** Strictly symbolic `[PENDING OWNER FIXTURE DECISION]` with 5 statistical design criteria in `§3.3` | Set exact per-episode $N_{\text{nov}}$ prior to `P01` fixture lock |
+| `P00` Completion Gate (`#12`) | **UNACCEPTED / `Implementation Scope: FROZEN`** | Owner acceptance after `N_nov`, optional `E00.5` `H6` fixtures, and full 12-item review |

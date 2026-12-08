@@ -1,7 +1,7 @@
 # `RQ-05` — How Can a System Preserve Old Knowledge While Acquiring New Knowledge?
 
 - **Tier:** **Tier 1 (Core 200-Day Deliverable)**
-- **Linked Hypotheses:** `H5` (*Retention and adaptation balanced without mutual destruction*)
+- **Linked Hypotheses:** `H5` (*Retention and adaptation balanced without mutual destruction*), with `H6` *Conditional* on explicit unseen/incomplete probe fixtures in `E00.5` per [`ADR-010`](../../docs/DECISIONS.md)
 - **Linked Gaps:** `GAP-04` (*State plasticity*)
 - **Linked Experiment:** `E00.5` (*Continual learning under distribution changes*)
 - **Status:** `P00` Literature & Protocol Drafted

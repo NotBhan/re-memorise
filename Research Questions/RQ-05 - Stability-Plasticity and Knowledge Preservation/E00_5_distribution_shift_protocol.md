@@ -3,7 +3,7 @@
 > **Priority Note:** `E00.5` tests whether persistent memory systems maintain *both* **Retention** (`Yang et al., 2026`) and **Plasticity** (`Dohare et al., Nature 2024`) over extended non-stationary horizons (`RQ-05`).
 
 1. **Research Objective:** Evaluate catastrophic forgetting and secular loss of plasticity simultaneously across long streams ($500$–$2000$ tasks) with abrupt and gradual distribution shifts.
-2. **Hypothesis Mapping:** Tests **`H5`** (Retention–adaptation balance) and **`H6`** (Generalization); informs **`RQ-05`**, **`RQ-08`**.
+2. **Hypothesis Mapping:** Tests **`H5`** (Retention–adaptation balance); **`H6`** (`Generalization`) is **`Conditional` per `ADR-010`** and requires all four preconditions: (a) explicit unseen or masked/incomplete cue probes (`obs_mask_f32`) bound to invariant rule $\mathcal{T}_{\text{inv}}$, (b) matched nonpersistent `BL-01`/`BL-05` controls on those probes, (c) zero `N_adapt` training exposure on probed items, and (d) isolated `unseen_or_incomplete` `ADR-004` telemetry reporting. Informs **`RQ-05`**, **`RQ-08`**.
 3. **Synthetic Task Specification:**
    - **Stream Structure ($T_{\max} \in \{500, 1000, 2000\}$ tasks):**
      1. *Core Invariant Subset ($\mathcal{T}_{\text{inv}}$):* Fixed relational/classification rules introduced early ($t \le 20$) and probed periodically at $t \in \{50, 200, 500, 1000, 2000\}$ without re-training.

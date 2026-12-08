@@ -19,9 +19,10 @@ Every experimental evaluation (`E00.1`–`E00.6`) must compare candidate native 
 | **`BL-05`** | **Latent-Prediction Baseline** (Non-continual JEPA / PSR predictor) | Predicts target latent representations offline without multi-session continual adaptation | Isolates the benefit of continual memory adaptation on top of latent representation prediction (`H4`, `H6`). |
 
 ### Parity & Fairness Controls
+
 - **Parameter Parity:** Candidate model and controls matched within $\le \pm 5\%$ trainable parameters.
 - **Memory Byte Parity:** When comparing latent state $(z_t, M_t)$ against replay (`BL-04`) or external KV slots (`BL-03`), total persistent state byte footprint (`sizeof(float32) * state_dims`) is explicitly matched or plotted as a capacity-efficiency frontier.
-- **Data & Seed Parity:** Identical deterministic synthetic episodes and ≥ 5 fixed random seeds per condition.
+- **Data & Seed Parity (`ADR-009` / `ADR-010`):** Identical deterministic synthetic episodes evaluated with `5` pilot seeds (`0–4`: debugging, calibration, protocol validation) and `10` confirmatory seeds (`5–14`: frozen evaluation). *(Alignment note: `10` confirmatory seeds do not automatically establish adequate statistical power; precision and error bounds still depend on sampling units, cross-world variance, and uncertainty estimation.)*
 
 ---
 
@@ -33,7 +34,7 @@ Every experimental evaluation (`E00.1`–`E00.6`) must compare candidate native 
 | **`E00.2`** | **Incorporation of Sequential Observations** | `RQ-02`, `H2` | Sequential entity-attribute or graph-edge revelations across $T$ isolated steps, queried compositionally at $T+1$. | Incorporates sequential updates strictly better than single-step baselines without replaying $X_{1:T-1}$; falsified if full replay is required. |
 | **`E00.3`** | **Retention After Contradictory Information** | `RQ-06`, `RQ-05`, `H5` | Controlled belief-revision stream where fact $A$ is reinforced, fact $B$ is unrelated, and $A \to A'$ contradicts $A$ while $B$ must remain intact. | Revises $A \to A'$ cleanly while retaining unrelated $B$ and signaling elevated prediction surprise/uncertainty on $A'$; falsified if $B$ suffers catastrophic forgetting or $A$ resists update. |
 | **`E00.4`** | **Retrieval & Inference from Compressed Representations** | `RQ-04`, `RQ-01`, `H4`, `H6` | Multi-hop relational or incomplete-cue queries over compressed latent state ($H_\psi$ allowed $K_{\text{iter}}$ latent refinement passes, zero intermediate tokens). | Iterative latent refinement ($K_{\text{iter}} > 1$) beats single-pass readout ($K_{\text{iter}} = 1$) and generalizes to unseen compositional pairs; falsified if iterative latent steps yield zero gain. |
-| **`E00.5`** | **Continual Learning Under Distribution Changes** | `RQ-05`, `H5`, `H6` | Long stream ($>500$–$2000$ synthetic tasks/regimes) with abrupt and gradual distribution shifts (inspired by Dohare et al. 2024 slowly-changing regression / shifting relational rules). | Tracks new regime without secular **loss of plasticity** (late-stream adaptation error stays bounded) while minimizing forgetting of invariant structure. |
+| **`E00.5`** | **Continual Learning Under Distribution Changes** | `RQ-05`, `H5` (`H6` Conditional per `ADR-010`) | Long stream ($>500$–$2000$ synthetic tasks/regimes) with abrupt and gradual distribution shifts (inspired by Dohare et al. 2024 slowly-changing regression / shifting relational rules). | Tracks new regime without secular **loss of plasticity** (late-stream adaptation error stays bounded) while minimizing forgetting of invariant structure; direct `H6` evidence requires `ADR-010` preconditions `(a)–(d)` (`obs_mask_f32`, `BL-01`/`BL-05` parity, zero adaptation, isolated `split_tag = "unseen_or_incomplete"`). |
 | **`E00.6`** | **Multi-Timescale State Evolution** | `RQ-03`, `H3` | Hierarchical environment mixing fast ephemeral state (session-local), medium episodic bindings, and slow invariant generative rules. | Multi-timescale system beats parameter-matched single-timescale (`BL-02`) on both rapid adaptation and slow rule retention; falsified if no measurable benefit emerges. |
 
 ---

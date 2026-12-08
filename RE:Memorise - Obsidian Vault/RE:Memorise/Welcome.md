@@ -47,7 +47,7 @@ See [[Tripartite Mechanism Model]] and [[Mathematical Formulation]] for formal e
 
 ### Governance & Strategy
 - [[Research Charter]] · [[200-Day Research Plan]] · [[P00 Completion Gate]]
-- ADRs: [[ADR-000 P00 Foundation Freeze]] · [[ADR-001 Dual Repo & Obsidian Workflow]] · [[ADR-002 CPU-First Experimental Discipline]] · [[ADR-003 Tripartite Mechanism Separation]] · [[ADR-004 Unbundled Evaluation Metrics]] · [[ADR-006 Three-Form Learning & RQ-09]] · [[ADR-007 Pilot-Calibrated Thresholds]] · [[ADR-008 Reconciliation & Scope Containment]] · [[ADR-009 Charter & Calibration Freeze]]
+- ADRs: [[ADR-000 P00 Foundation Freeze]] · [[ADR-001 Dual Repo & Obsidian Workflow]] · [[ADR-002 CPU-First Experimental Discipline]] · [[ADR-003 Tripartite Mechanism Separation]] · [[ADR-004 Unbundled Evaluation Metrics]] · [[ADR-006 Three-Form Learning & RQ-09]] · [[ADR-007 Pilot-Calibrated Thresholds]] · [[ADR-008 Reconciliation & Scope Containment]] · [[ADR-009 Charter & Calibration Freeze]] · [[ADR-010 Day 001 Owner Decision Record]]
 
 ### Research Questions (`CRQ` & `RQ-01` – `RQ-08`, plus Deferred `RQ-09`)
 - **Central Question:** [[CRQ - Persistent Non-Autoregressive Computation]]
@@ -55,10 +55,10 @@ See [[Tripartite Mechanism Model]] and [[Mathematical Formulation]] for formal e
   - [[RQ-01 Persistent Latent State]] (`E00.1`, `H1`, `H6`)
   - [[RQ-02 Experience Incorporation]] (`E00.2`, `H2`)
   - [[RQ-04 Direct Latent Inference]] (`E00.4`, `H4`, `H6`)
-  - [[RQ-05 Stability-Plasticity Balance]] (`E00.5`, `H5`)
+  - [[RQ-05 Stability-Plasticity Balance]] (`E00.5`, `H5`, `H6` Conditional per [[ADR-010 Day 001 Owner Decision Record]])
 - **Tier 2 (Active Stretch):**
   - [[RQ-03 Multi-Timescale Consolidation]] (`E00.6`, `H3`)
-  - [[RQ-06 Uncertainty and Contradiction]] (`E00.3`, `H5`, `H6`)
+  - [[RQ-06 Uncertainty and Contradiction]] (`E00.3`, `H5` per [[ADR-010 Day 001 Owner Decision Record]])
 - **Tier 3 (Cross-Cutting Synthesis):**
   - [[RQ-07 State vs Context Retrieval]]
   - [[RQ-08 Computational Trade-offs]]

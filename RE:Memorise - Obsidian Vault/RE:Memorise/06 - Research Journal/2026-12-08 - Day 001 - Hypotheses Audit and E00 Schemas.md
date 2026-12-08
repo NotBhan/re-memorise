@@ -26,8 +26,12 @@ tags:
 - `[VERIFIED]` Re-verified the pasted external draft report against live primary records and corrected repository citation gaps (`Mamba` `ICLR 2024` -> `COLM 2024`, `GLM-4.5` `arXiv:2508.06471` + `GLM-4.6` `355B`/`~357B`, `DeepSeek-R1` *Nature* `10.1038/s41586-025-09422-z`, `TTT-KV Binding` `ICML 2026`, `LaCT` `arXiv:2505.23884`, `CogNGen` `arXiv:2204.00619`, expanded `RPT-009 §1`).
 - `[REFINED]` Separated epistemic verification tiers in `VERIFIED_LITERATURE_LEDGER.md` (`Metadata Verified`, `Primary Text Accessed`, `Methods & Eqns Reviewed`, `Relevance Assessed`), marked `GLM-5.4` provisional, added `PMLR 306`, removed class-balance framing from `N_nov` `AUROC` criteria, added seed power caveats, and flagged `H6 ↔ E00.5` conditional status while keeping `P00` **UNACCEPTED**.
 
-## Next Actions (Owner Review Before Gate Acceptance)
-- [ ] Step 1: Decide `H6 ↔ E00.3` Option A vs. B (with Option B + `E00.5` qualification provisional preference)
-- [ ] Step 2: Authorize `p00_baseline_and_evaluation_spec.md` line 24 seed wording alignment under `ADR-009`
-- [ ] Step 3: Finalize `E00.3 N_nov` from the 5 experimental-design criteria (not AUROC class balancing)
-- [ ] Step 4–5: Review all 12 criteria in [[P00 Completion Gate]] before considering acceptance (keep `P01` locked)
+## Owner Actions & Gate Tracking (`ADR-010` Updated)
+- [x] Step 1: Decide `H6 ↔ E00.3` Option A vs. B (**Resolved via [[ADR-010 Day 001 Owner Decision Record]]**: Option B adopted; frozen `HYPOTHESES.md` preserved)
+- [x] Step 2: Authorize `p00_baseline_and_evaluation_spec.md` & `p00_compute_feasibility.md` seed wording alignment (`5 pilot (0–4) + 10 confirmatory (5–14)` under `ADR-009` / `ADR-010`)
+- [ ] Step 3: Finalize `E00.3 N_nov` from the 5 experimental-design criteria (kept symbolic per `ADR-010`)
+- [ ] Step 4–5: Complete final 12-item review of [[P00 Completion Gate]] (and optional `E00.5` `H6` probe fixture ratification under `ADR-010` `(a)–(d)`) while keeping `P01` locked (`UNACCEPTED`)
+
+### `ADR-010` Owner Decision Update (`Day 001`)
+- Recorded [[ADR-010 Day 001 Owner Decision Record]]: **Option B** keeps [[E00.3 Contradiction and Retention]] focused strictly on `H5` (`N_nov` contrast only, frozen `HYPOTHESES.md` untouched); authorized aligning seed wording to `5 pilot (0–4)` + `10 confirmatory (5–14)` without modifying `ADR-009`; kept `N_nov` strictly symbolic; and defined four preconditions `(a)–(d)` (`split_tag = unseen_or_incomplete`, `BL-01`/`BL-05` parity, zero adaptation) for conditional `H6` evidence in [[E00.5 Distribution Shift Continual Learning]].
+- [[P00 Completion Gate]] (`#12`) remains **UNACCEPTED** (`Implementation Scope: FROZEN`).
