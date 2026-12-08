@@ -13,8 +13,8 @@ This directory holds the **authoritative governance documents, scientific founda
 | [`DECISIONS.md`](DECISIONS.md) | Append-only architectural & research decisions (ADR-000+) | `RE:Memorise - Obsidian Vault/RE:Memorise/00 - Governance & Charter/` |
 | [`RESEARCH_STATUS.md`](RESEARCH_STATUS.md) | Live P00 work-package status & 12-item P00 Completion Gate | `RE:Memorise - Research Reports and Documents/RPT-008_P00_Completion_Gate_Assessment.md` |
 | [`foundations/`](foundations/) | 7 domain synthesis modules (`P00.1`–`P00.4`) | `RE:Memorise - Research Reports and Documents/RPT-001`..`RPT-004` |
-| [`literature/`](literature/) | `LITERATURE_INDEX.md`, `COMPARATIVE_MATRIX.md`, `papers/` | `RE:Memorise - Obsidian Vault/RE:Memorise/04 - Literature/` |
-| [`specifications/`](specifications/) | P00 master spec, baseline/evaluation spec, compute feasibility | `RE:Memorise - Research Reports and Documents/RPT-006` |
+| [`literature/`](literature/) | `LITERATURE_INDEX.md`, `VERIFIED_LITERATURE_LEDGER.md`, `COMPARATIVE_MATRIX.md`, `ARCHITECTURE_CLASSIFICATION.md`, `papers/` | `RE:Memorise - Obsidian Vault/RE:Memorise/04 - Literature/` |
+| [`specifications/`](specifications/) | P00 master spec, baseline/evaluation spec, metric operationalization, synthetic task schemas, compute feasibility | `RE:Memorise - Research Reports and Documents/RPT-006` |
 
 ## Maintenance Rules
 

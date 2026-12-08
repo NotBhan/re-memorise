@@ -1,0 +1,29 @@
+---
+title: 2026-12-08 - Day 001 - Hypotheses Audit and E00 Schemas
+date: 2026-12-08
+day_number: 1
+phase: P00-Foundation
+tags:
+  - journal
+  - daily-log
+  - phase/p00
+  - stabilization
+---
+
+# 2026-12-08 — Day 001 of 200 (`P00` Stabilization & Schema Readiness)
+
+## Focus & Governing Baseline
+- Active Milestone: `P00` Stabilization Audit under [[ADR-007 Pilot-Calibrated Thresholds]], [[ADR-008 Reconciliation & Scope Containment]], and [[ADR-009 Charter & Calibration Freeze]].
+- Gate Posture: [[P00 Completion Gate]] remains **UNACCEPTED** (`Implementation Scope: FROZEN`; zero code in `src/` or `tests/`).
+
+## Completed Today
+- `[VERIFIED]` Authored `RPT-013`: individual 6×5 audit of [[H1 Cross-Session Persistence]] through [[H6 Generalization to Unseen Incomplete Inputs]] across all five continual-state properties (*State Persistence*, *Plasticity*, *Selective Revision*, *Interference Resistance*, *State Stability*).
+- `[VERIFIED]` Reconciled [[Baseline Families Control Matrix]] (`BL-01`–`BL-05`) across [[E00.1 Cross-Session Persistence]]–[[E00.6 Multi-Timescale State Evolution]], placing `Engram` inside `BL-03` static negative controls, `TTT-KV` inside `BL-02`, `Universal Transformer` as a depth-only `E00.4` control, and `EWC`/`SI`/`A-GEM`/`DER++`/`CBP` across `E00.3`/`E00.5`.
+- `[FLAGGED]` Preserved two cross-document inconsistencies without silent edits: (i) `HYPOTHESES.md` links `H6` to [[RQ-06 Uncertainty and Contradiction]] without listing [[E00.3 Contradiction and Retention]], and (ii) `p00_baseline_and_evaluation_spec.md` line 24 (`>= 5` seeds) disagrees with line 43 (`5 pilot + 10 confirmatory`).
+- `[DRAFTED]` Specified deterministic synthetic I/O schemas, world partitioning (`0–99` meta-train, `100–124` pilot, `125–149` confirmatory), mutable byte-parity accounting (`z_t + M_t + S_t`), and negative controls in `docs/specifications/p00_synthetic_task_schemas.md` (`d_obs <= 64`, `10K–500K` params, zero invented thresholds).
+- `[SYNCED]` Updated `RPT-008`, `docs/RESEARCH_STATUS.md`, [[P00 Completion Gate]], and [[E00 Experimental Suite Overview]].
+
+## Next Actions (Owner Review Before Gate Acceptance)
+- [ ] Owner review of `RPT-013` and `docs/specifications/p00_synthetic_task_schemas.md`
+- [ ] Resolve `H6 ↔ E00.3` linkage, line 24 seed wording, and exact `E00.3` `N_nov` sample count
+- [ ] Explicit owner sign-off on [[P00 Completion Gate]] item `#12` before unlocking `src/` for `P01`

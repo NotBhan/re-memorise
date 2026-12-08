@@ -1,6 +1,6 @@
 ---
 title: RE:Memorise — Living Research Command Center
-date: 2026-12-07
+date: 2026-12-08
 tags:
   - moc
   - phase/p00
@@ -72,7 +72,7 @@ See [[Tripartite Mechanism Model]] and [[Mathematical Formulation]] for formal e
 ### Literature & Experiments
 - [[Literature Synthesis MOC]] · [[Comparative Architecture Matrix]]
 - [[E00 Experimental Suite Overview]] · [[Evaluation Metrics Framework]] · [[Baseline Families Control Matrix]]
-- **Latest Journal:** [[2026-12-07 - Day 000 - P00 Initialization & Intake]]
+- **Latest Journal:** [[2026-12-08 - Day 001 - Hypotheses Audit and E00 Schemas]] (prev: [[2026-12-07 - Day 000 - P00 Initialization & Intake]])
 
 ---
 

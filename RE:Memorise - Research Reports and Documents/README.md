@@ -21,6 +21,7 @@
 | **`RPT-010`** | *P00 Scientific Reconciliation (Output 04)* | Reconciliation | Draft for Owner Review | [RPT-010](RPT-010_P00_Scientific_Reconciliation.md) |
 | **`RPT-011`** | *Deep Reading Verification: Titans App C, Hope §§7–8, CL & PC* | Deep Reading | Verified (`P00`) | [RPT-011](RPT-011_Deep_Reading_Verification_Titans_Hope_CL_PC.md) |
 | **`RPT-012`** | *Deep Research Analysis: GLM-5.4, LaCT, CogNGen & Cross-Session Synthesis* | Deep Research | Verified (`P00`) | [RPT-012](RPT-012_Deep_Research_Analysis_GLM54_LaCT_CogNGen.md) |
+| **`RPT-013`** | *Day 001 Hypotheses Audit, Baseline Alignment, and `E00` Schema Readiness* | Stabilization | Verified (`P00`) | [RPT-013](RPT-013_Day001_Hypotheses_Audit_and_E00_Task_Schemas.md) |
 
 ---
 

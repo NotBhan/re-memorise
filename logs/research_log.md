@@ -38,3 +38,16 @@
     4. `04 — P00 Scientific Reconciliation`: `RPT-010_P00_Scientific_Reconciliation.md`.
   - Recorded `ADR-008` preserving `RQ-01`–`RQ-08`, `H1`–`H6`, `E00.1`–`E00.6`, `BL-01`–`BL-05`, and `ADR-007`, and deferring `RQ-09` expansion back into `RQ-02`, `RQ-03`, and `RQ-05`.
 - **Gate Status:** `P00` Gate remains **UNACCEPTED** (`Implementation Scope: FROZEN`, `P01` NOT authorized).
+
+---
+
+## `2026-12-08` (`Day 001`) — `H1`–`H6` Five-Property Audit, Baseline Alignment & Deterministic `E00` Task Schemas
+- **Phase / Milestone:** `P00 — Scientific Foundation` (P00 Stabilization & Gate Synchronization)
+- **Active Contributors:** User (`NotBhan`) + Antigravity Research Agent
+- **Governing Baseline:** `ADR-007`, `ADR-008` (`RQ-09` deferred), `ADR-009` (`CHARTER.md v1.0` & `p00_metric_operationalization.md §3` calibration rules frozen; `30` verified literature works in ledger)
+- **Work Completed:**
+  - **Step 1 & 2 (`RPT-013`):** Conducted individual 6×5 audit of `H1`–`H6` across all five continual-state properties (*State Persistence*, *Plasticity*, *Selective Revision*, *Interference Resistance*, *State Stability*), separating tested vs. untested properties without modifying underlying hypothesis definitions. Reconciled `BL-01`–`BL-05` with verified works (`Engram`, `TTT-KV`, `Universal Transformer`, `EWC`, `SI`, `A-GEM`, `DER++`, `CBP`) across `E00.1`–`E00.6`.
+  - **Step 4 (`RPT-013 §3`):** Logged five unresolved experimental requirements and cross-document inconsistencies verbatim without silently altering frozen files: (1) `HYPOTHESES.md` `H6 ↔ RQ-06` omits `E00.3`; (2) `p00_baseline_and_evaluation_spec.md` line 24 vs. line 43 seed-count wording split; (3) mutable cross-session fast-weight/optimizer byte-parity accounting (`z_t + M_t^mutable + S_t^carried`); (4) disjoint meta-train (`0–99`) vs. pilot (`100–124`) vs. confirmatory (`125–149`) worlds; (5) `ADR-002` CPU ceiling ($d_{\text{obs}} \le 64$, `10K–500K` params).
+  - **Step 5 (`docs/specifications/p00_synthetic_task_schemas.md`):** Specified deterministic synthetic I/O schemas, hard session-boundary reset directives, flat JSON telemetry (`ADR-004`), byte-parity formula, and negative controls for all six suites (`E00.1`–`E00.6`) strictly under `ADR-009` pilot-calibration rules with zero arbitrary thresholds.
+  - **Step 3 & 6 (`RPT-008` & Status Sync):** Synchronized `RPT-008`, `docs/RESEARCH_STATUS.md`, `docs/AGENTS.md`, `RE:Memorise - Research Reports and Documents/README.md`, and Obsidian Vault (`P00 Completion Gate`, `Welcome`, `E00 Experimental Suite Overview`, Day 001 journal).
+- **Gate Status:** `P00` Gate remains **UNACCEPTED** (`1` Accepted, `5` Frozen, `5` Verified/Drafted, `1` Pending Owner Acceptance; `Implementation Scope: FROZEN`, zero `.py` files in `src/`, `tests/`, `experiments/`).

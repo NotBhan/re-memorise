@@ -60,12 +60,12 @@ re-memorise/
 │   ├── RESEARCH_QUESTIONS.md                       # Master index of CRQ & RQ-01..RQ-08
 │   ├── HYPOTHESES.md                               # Operationalized hypotheses H1..H6
 │   ├── RESEARCH_GAPS.md                            # Candidate gaps GAP-01..GAP-05
-│   ├── DECISIONS.md                                # Decision records (ADR-000..ADR-004)
+│   ├── DECISIONS.md                                # Decision records (ADR-000..ADR-009)
 │   ├── RESEARCH_STATUS.md                          # Live P00 status & completion gate checklist
 │   ├── foundations/                                # 7 core domain syntheses
-│   ├── literature/                                 # LITERATURE_INDEX, COMPARATIVE_MATRIX & papers/
-│   └── specifications/                             # P00 master spec, baseline/eval spec, compute feasibility
-├── RE:Memorise - Research Reports and Documents/   # Formal research reports (RPT-000..RPT-008)
+│   ├── literature/                                 # LITERATURE_INDEX, VERIFIED_LITERATURE_LEDGER, COMPARATIVE_MATRIX, ARCHITECTURE_CLASSIFICATION & papers/
+│   └── specifications/                             # P00 master spec, baseline/eval/metric/task schema specs, compute feasibility
+├── RE:Memorise - Research Reports and Documents/   # Formal research reports (RPT-000..RPT-013)
 ├── Research Questions/                             # Separate folders per CRQ & RQ-01..RQ-08
 ├── RE:Memorise - Obsidian Vault/RE:Memorise/       # Living Obsidian vault (.md, .base, .canvas)
 ├── research/                                       # Hypotheses, BibTeX, math models, logs, proposals
