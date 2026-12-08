@@ -2,7 +2,9 @@
 title: H5 Retention-Adaptation Balance
 hyp_id: H5
 status: untested
-experiment: "[[E00.5 Distribution Shift Continual Learning]]"
+experiment:
+  - "[[E00.3 Contradiction and Retention]]"
+  - "[[E00.5 Distribution Shift Continual Learning]]"
 linked_rqs:
   - "[[RQ-05 Stability-Plasticity Balance]]"
   - "[[RQ-06 Uncertainty and Contradiction]]"

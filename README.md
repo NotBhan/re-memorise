@@ -59,9 +59,9 @@ re-memorise/
 │   ├── DECISIONS.md                                # Architectural & research decision records (ADRs)
 │   ├── RESEARCH_STATUS.md                          # Live phase status & P00 completion gate checklist
 │   ├── foundations/                                # 7 scientific foundation domain syntheses
-│   ├── literature/                                 # Literature index, comparative matrix & paper notes
-│   └── specifications/                             # P00 master spec, baseline/eval spec, compute feasibility
-├── RE:Memorise - Research Reports and Documents/   # Formal numbered research reports (RPT-000..RPT-008)
+│   ├── literature/                                 # Literature index, verified ledger, comparative matrix & paper notes
+│   └── specifications/                             # P00 master spec, baseline/eval/metric/task schema specs, compute feasibility
+├── RE:Memorise - Research Reports and Documents/   # Formal numbered research reports (RPT-000..RPT-013)
 ├── Research Questions/                             # Dedicated folder per CRQ & RQ-01..RQ-08 with child docs
 ├── RE:Memorise - Obsidian Vault/RE:Memorise/       # Live Obsidian knowledge graph, .base views & canvas
 ├── research/                                       # Hypotheses trackers, BibTeX, math models, proposals

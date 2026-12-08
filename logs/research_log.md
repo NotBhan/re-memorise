@@ -51,3 +51,13 @@
   - **Step 5 (`docs/specifications/p00_synthetic_task_schemas.md`):** Specified deterministic synthetic I/O schemas, hard session-boundary reset directives, flat JSON telemetry (`ADR-004`), byte-parity formula, and negative controls for all six suites (`E00.1`–`E00.6`) strictly under `ADR-009` pilot-calibration rules with zero arbitrary thresholds.
   - **Step 3 & 6 (`RPT-008` & Status Sync):** Synchronized `RPT-008`, `docs/RESEARCH_STATUS.md`, `docs/AGENTS.md`, `RE:Memorise - Research Reports and Documents/README.md`, and Obsidian Vault (`P00 Completion Gate`, `Welcome`, `E00 Experimental Suite Overview`, Day 001 journal).
 - **Gate Status:** `P00` Gate remains **UNACCEPTED** (`1` Accepted, `5` Frozen, `5` Verified/Drafted, `1` Pending Owner Acceptance; `Implementation Scope: FROZEN`, zero `.py` files in `src/`, `tests/`, `experiments/`).
+
+---
+
+## `2026-12-08` (`Day 001` — Loopy Decision Audit & Bounded Repair Passes 1–3)
+- **Phase / Milestone:** `P00 — Scientific Foundation` (Pre-Gate Audit & Anti-Leakage Hardening)
+- **Work Completed:**
+  - Ran a 3-pass bounded audit-and-repair loop over `d873d04` resolving `14` baseline audit failures + `1` Pass-2 Obsidian relative-link failure without altering frozen `CHARTER.md`, `HYPOTHESES.md`, `p00_metric_operationalization.md §3`, or setting unapproved `N_nov` constants.
+  - **Schema Hardening (`p00_synthetic_task_schemas.md`):** Separated `model_input` from `verifier_oracle`; removed `repetition_step_enc`, `phase_id`, `phase_flag`, `flip_state_mask`, and `stream_regime_flag` from model inputs; added `E00.1` equiangular margin check & pure state-carrier fresh-instance reload check; added `E00.2` branching-decoy topology & `Edge-Swap` control; added `E00.4` symmetric `dst_entity_proj` (`64d`) & bridge-branch guarantee; added `E00.5` `Fresh-Init Single-Task` control; added `E00.6` orthogonal $56 \times 56$ mixing transform $Q_{\text{mix}}$; separated Run Seed IDs (`0–4`/`5–14`) from World IDs (`0–99`/`100–124`/`125–149`); kept `E00.3 N_nov` strictly symbolic (`[PENDING OWNER FIXTURE DECISION]`).
+  - **Traceability, Counts & Vault Sync:** Added `RPT-013 §5` (forensic `H6 ↔ E00.3` Option A/B analysis, `N_nov` rubric, and full verification audit log explaining prior exit-1 runs); reconciled `VERIFIED_LITERATURE_LEDGER.md`, `RPT-008`, `RESEARCH_STATUS.md`, `README.md`, and Obsidian `P00 Completion Gate` on `29` verified primary ledger rows (`31` indexed IDs in `LITERATURE_INDEX.md`, `18` matrix rows); synced `H5`/`H6` YAML experiment lists and `Evaluation Metrics Framework.md`.
+- **Gate Status:** `P00` Gate remains **UNACCEPTED** (`Implementation Scope: FROZEN`, `P01` locked pending owner decision review on `H6 ↔ E00.3`, seed wording, `N_nov`, and schema validity).

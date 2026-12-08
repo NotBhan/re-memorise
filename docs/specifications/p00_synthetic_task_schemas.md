@@ -1,42 +1,52 @@
-# Specification — Deterministic Synthetic Task Schemas (`E00.1`–`E00.6`)
+# Specification: Deterministic Synthetic Task Schemas (`E00.1` to `E00.6`)
 
-- **Document Status:** Draft for Owner Review (`P00 Stabilization`, `Day 001` — `2026-12-08`)
-- **Governing Baseline:** [`ADR-007`](../DECISIONS.md), [`ADR-008`](../DECISIONS.md), [`ADR-009`](../DECISIONS.md) (`CHARTER.md v1.0` & [`p00_metric_operationalization.md §3`](p00_metric_operationalization.md#3-pre-registered-calibration-rules-frozen-v10--2026-12-07-adr-007--adr-009) calibration rules frozen; **`P00` Gate UNACCEPTED**; **`Implementation Scope: FROZEN`**)
+- **Document Status:** Draft for Owner Review (`P00 Stabilization`, `Day 001`, `2026-12-08`)
+- **Governing Baseline:** [`ADR-007`](../DECISIONS.md), [`ADR-008`](../DECISIONS.md), [`ADR-009`](../DECISIONS.md) (`CHARTER.md v1.0` and [`p00_metric_operationalization.md §3`](p00_metric_operationalization.md#3-pre-registered-calibration-rules-frozen-v10--2026-12-07-adr-007--adr-009) calibration rules frozen; **`P00` Gate UNACCEPTED**; **`Implementation Scope: FROZEN`**)
 - **Companion Reports:** [`RPT-013`](../../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-013_Day001_Hypotheses_Audit_and_E00_Task_Schemas.md), [`p00_baseline_and_evaluation_spec.md`](p00_baseline_and_evaluation_spec.md), [`p00_compute_feasibility.md`](p00_compute_feasibility.md)
 
-> **Phase-Gate Guard (`P00 Freeze`):** This document specifies deterministic synthetic input/output schemas and negative-control transformations only. It does **not** authorize `P01` or permit `.py` source files inside `src/`, `tests/`, or `experiments/`.
+> **Phase-Gate Guard (`P00 Freeze`):** This specification defines deterministic synthetic input/output schemas, isolation boundaries, and negative-control transforms only. It does **not** authorize `P01` or permit `.py` source files inside `src/`, `tests/`, or `experiments/`.
 
 ---
 
-## 1. Global Determinism, Partitioning, and Hardware Constraints
+## 1. Global Determinism, Seed vs. World Partitioning, and Hardware Bounds
 
-All six `P01` diagnostic suites (`E00.1`–`E00.6`) must derive observations, queries, shifts, and negative controls from pure, order-independent random generators under [`ADR-002`](../DECISIONS.md) and [`ADR-009`](../DECISIONS.md):
+All six diagnostic suites (`E00.1` to `E00.6`) derive observations, queries, shifts, and negative controls from deterministic, execution-order-independent random generators under [`ADR-002`](../DECISIONS.md) and [`ADR-009`](../DECISIONS.md).
 
-1. **Deterministic Seed Hierarchy:** Every episode uses a derived 64-bit seed `episode_seed = H(base_seed, exp_id, split, world_id, condition_tag)` computed deterministically before any model initialization. Changing the model under test or changing baseline execution order must produce bit-identical observation sequences, ground-truth labels, and distractor streams.
-2. **World & Seed Isolation (`ADR-007` / `ADR-009`):**
-   - **Outer Meta-Training / Pre-Calibration Worlds (`world_ids 0–99`):** Used only to fit frozen outer operators $(\theta, \phi, \psi)$ when an architecture requires offline meta-training (e.g., `BL-02`, `BL-05`, `Titans`, `Hope`-style CMS). Zero entities, relation tables, or shift schedules may overlap with held-out worlds.
-   - **Pilot Calibration Split (`seeds 0–4`, `world_ids 100–124` for `E00.1`–`E00.4`; pilot $T=200$ for `E00.5`; pilot rule families for `E00.6`):** Used strictly once to compute empirical null variance $\hat{\sigma}$, oracle ceilings $\hat{\mu}_{\text{oracle}}$, and MPME calibration constants saved to `experiments/results/pilot_calibration_manifest.json`.
-   - **Confirmatory Evaluation Split (`seeds 5–14`, `world_ids 125–149` for `E00.1`–`E00.4`; confirmatory $T \in \{500, 1000, 2000\}$ for `E00.5`; held-out combinations for `E00.6`):** Evaluated untouched against frozen pilot bounds. Zero threshold retuning is allowed on confirmatory seeds.
-   - *(Note flagged in `RPT-013 §3`)*: [`p00_baseline_and_evaluation_spec.md`](p00_baseline_and_evaluation_spec.md) line 24 cites `>= 5 fixed random seeds` while line 43 mandates `>= 5 pilot seeds and >= 10 confirmatory seeds`; all schemas here enforce the stricter `5 pilot + 10 confirmatory` (`15` total seeds) protocol without altering existing specification files prior to owner sign-off.
-3. **Dense Observation Encoding & CPU Envelope (`ADR-002`):**
-   - Every observation and query is encoded into a fixed-width `float32` tensor of dimension $d_{\text{obs}} \le 64$ (pairing orthogonal/Gaussian world-remapped unit-norm projections with discrete ground-truth integer indices for exact symbolic verification and `BL-03`/`BL-04` oracle bookkeeping).
-   - Models must fit within `10K–500K` total parameters and execute all confirmatory seeds inside the `AMD Ryzen 7 5800H` / `14 GiB RAM` CPU budget (`< 5 min` per seed even on `E00.5` $T_{\max}=2000$).
-4. **Compressed Persistent State Footprint:** Except for `BL-04 (Full Replay Oracle)`, persistent cross-session state vectors and mutable fast weights must stay within `64–4096` float32 elements (`0.25 KB` – `16 KB`) and match byte budgets across compared stateful baselines (`BL-02`, `BL-03`, `BL-04 Byte-Capped`).
+### 1.1 Two Independent Axes: Run Seed IDs vs. World IDs
+
+To eliminate ambiguity between stochastic run replicates and disjoint synthetic world realizations (`p00_baseline_and_evaluation_spec.md` lines 24 vs. 43), `E00` partitions **Run Seed IDs** and **World IDs** orthogonally:
+
+| Stage / Role | Run Seed IDs | Seed Count | Disjoint World IDs | Purpose & Isolation Rule |
+| :--- | :---: | :---: | :---: | :--- |
+| **Outer Meta-Training** | Model pre-fit seeds (disjoint from `0–14`) | Off-eval only | `0–99` (`100` worlds) | Fits frozen outer weights $(\theta, \phi, \psi)$ only (`world_ids` share zero entities, topologies, or codebooks with `100–149`). |
+| **Pilot Calibration** | `0–4` | `5` | `100–124` (`25` worlds; or `T=200` / pilot rules) | Computes empirical $\hat{\sigma}$, $\hat{\mu}_{\text{oracle}}$, and frozen MPME bounds in `experiments/results/pilot_calibration_manifest.json`. |
+| **Confirmatory Evaluation** | `5–14` | `10` | `125–149` (`25` worlds; or `T=500..2000` / held-out rules) | Evaluated once against frozen pilot bounds with zero threshold retuning (`15` total eval seeds: `0–14`). |
+
+- **How Seeds Select and Drive Worlds:** For every `exp_id`, **World ID (`w`)** fixes the static world codebook, symbol pool permutation, entity-attribute schema, and underlying graph/rule tables (`world_seed = H("WORLD", exp_id, w)`). **Run Seed ID (`s`)** drives model initialization, shuffled episode ordering, distractor stream sampling, and coordinate noise across the world slice assigned to that stage (`episode_seed = H("EPISODE", base_seed, exp_id, split, s, w, condition_tag)`). In `E00.1`–`E00.4`, each pilot seed (`0–4`) sweeps all `25` pilot worlds (`100–124`) or its deterministic `5`-world non-overlapping partition indexed by `(s, episode_idx)` inside `100–124`, and each confirmatory seed (`5–14`) sweeps the held-out confirmatory pool (`125–149`) with zero world reuse across splits.
+- **Preserved Spec Note (`RPT-013 §3.2`):** [`p00_baseline_and_evaluation_spec.md`](p00_baseline_and_evaluation_spec.md) line 24 says `>= 5 fixed random seeds` while line 43 mandates `>= 5 pilot seeds and >= 10 confirmatory seeds`. This schema enforces the stricter `5 pilot (0–4) + 10 confirmatory (5–14) = 15 total` split while leaving the original text untouched prior to owner sign-off.
+
+### 1.2 Dense Observation Encoding & CPU Envelope (`ADR-002`)
+
+- **Fixed Observation Width:** Every `obs_vec_f32` vector has dimension $d_{\text{obs}} \le 64$ (`float32`), built from world-remapped orthogonal or equiangular codebook vectors so frozen outer weights cannot memorize surface token indices.
+- **CPU Footprint:** Every evaluated model must stay inside `10K–500K` total parameters and finish confirmatory seeds inside the verified `AMD Ryzen 7 5800H` / `14 GiB RAM` CPU envelope (`< 5 min` per seed on `E00.5` $T_{\max}=2000$).
+- **Persistent State Footprint:** Except `BL-04 (Full Replay Oracle)`, persistent cross-session arrays must fit within `64–4096` float32 elements (`0.25 KB` to `16 KB`) and match byte budgets across compared stateful controls (`BL-02`, `BL-03`, `BL-04 Byte-Capped`).
 
 ---
 
-## 2. Shared Runtime Records & State-Boundary Contracts
+## 2. Shared Runtime Contracts, Anti-Leakage & Byte-Parity Accounting
 
-### 2.1 Persistent Byte-Parity Accounting Rule (`RPT-013 §3.3`)
+### 2.1 Persistent Byte-Parity Accounting Formula (`RPT-013 §3.3`)
 
-Because candidate architectures store state in different forms (recurrent vectors $z_t$, KV banks, parametric fast weights $M_t$, optimizer momentum $S_t$, or regularization buffers), persistent memory footprint at session boundary $t$ is counted uniformly across **every array carried forward across inputs or sessions**:
+Because architectures store persistent information across activation vectors $z_t$, key-value slot banks, mutable fast weights $M_t$, and carried optimizer/regularization buffers $S_t$, persistent footprint at boundary $t$ counts every mutable float32 array preserved across inputs or session boundaries:
 
 $$\text{bytes}_{\text{persistent}}(t) = 4 \times \Big(\text{numel}(z_t) + \text{numel}(M_t^{\text{mutable}}) + \text{numel}(S_t^{\text{carried}})\Big)$$
 
 - **Excluded:** Frozen outer parameters $(\theta, \phi, \psi)$ fixed at evaluation start, and purely transient forward-pass activations wiped at every session boundary.
-- **Included:** Any `M_t` fast weights (`Titans`/`LaCT`/`DeltaNet`/`Fast Weights`), `BL-03` KV slot keys/values/timestamps, online-adapted weight deltas (`BL-02`/`CBP`/`EWC` continual updates), and any auxiliary consolidation/protection tensors (`EWC` Fisher diagonals, `SI` importance accumulators, `CBP` unit-utility trackers, momentum $S_t$) retained across steps or sessions.
+- **Included:** Any online fast weights `M_t` (`Titans`, `LaCT`, `DeltaNet`, `Fast Weights`), `BL-03` KV keys/values/timestamps, continual parameter deltas (`BL-02`, `EWC`, `CBP`), and carried auxiliary tensors (`EWC` Fisher diagonals, `SI` path-integral accumulators, `CBP` unit-utility/age trackers, fast-weight momentum $S_t$).
 
-### 2.2 Canonical Event & Boundary Schema
+### 2.2 Strictly Separated Model Input vs. Verifier Oracle Records
+
+To prevent symbolic labels, perturbation types (`contradiction` vs. `novelty`), or metadata tags from leaking into model weights, the harness must separate **ModelInputPacket** from **VerifierOracleRecord**:
 
 ```json
 {
@@ -46,19 +56,22 @@ $$\text{bytes}_{\text{persistent}}(t) = 4 \times \Big(\text{numel}(z_t) + \text{
     "seed": 0,
     "world_id": 100,
     "baseline_id": "BL-02",
-    "control_mode": "none | state_scramble | distractor_only | frozen_update | rate_equalized",
+    "control_mode": "none | state_scramble | distractor_only | order_only_last | frozen_update | edge_swap | no_contradiction | random_surprise | zero_iter | cap_matched_k1 | frozen_weights | full_reset | fresh_init_single | rate_equalized",
     "param_count": 124000,
     "persistent_bytes_declared": 4096
   },
-  "stream_event": {
-    "step_idx": 0,
-    "session_id": 0,
+  "model_input": {
     "session_boundary_before": true,
     "wipe_transient_buffers": true,
-    "event_type": "observation | distractor | query | checkpoint_probe",
+    "is_query": false,
     "obs_vec_f32": [0.0],
-    "obs_mask_f32": [1.0],
+    "obs_mask_f32": [1.0]
+  },
+  "verifier_oracle": {
+    "step_idx": 0,
+    "session_id": 0,
     "symbolic_tuple": ["e_07", "a_2", "v_11"],
+    "target_class": 11,
     "meta_tags": {
       "band": "fast | med | slow",
       "shift_type": "none | abrupt | gradual",
@@ -68,17 +81,21 @@ $$\text{bytes}_{\text{persistent}}(t) = 4 \times \Big(\text{numel}(z_t) + \text{
 }
 ```
 
-**Hard Boundary Rule (`ADR-003`):** Whenever `session_boundary_before == true`, the evaluation harness must execute `wipe_transient_buffers`, clearing all input sequence buffers, attention caches over prior sessions (except `BL-04` oracle conditions), and non-persistent layer activations so only `(z_t, M_t, S_t)` transitions across sessions. No intermediate text/token rollout buffers are allowed inside $H_\psi$ (`ADR-001`, [`HYPOTHESES.md`](../HYPOTHESES.md) `H4` boundary rule).
+### 2.3 Hard Session-Boundary Isolation & Fresh-Instance Reload Check (`ADR-003`)
 
-### 2.3 Online Verifier & Unbundled Output Schema (`ADR-004`)
+- **Pure State-Handoff Signature:** During evaluation, every model exposes a stateless functional call `(obs_vec_f32, obs_mask_f32, is_query, persistent_state_in) -> (pred_logits, diag_state_info, persistent_state_out)`. Neither `verifier_oracle`, `step_idx`, `session_id`, nor external caches are visible to model code (except `BL-04 Oracle`).
+- **Mandatory Fresh-Instance Reload Check:** Whenever `session_boundary_before == true`, `P01` conformance tests must verify that instantiating a **fresh clean model object** holding only frozen $(\theta, \phi, \psi)$, discarding all Python/PyTorch object caches, and passing only the serialized `persistent_state` byte buffer (explicitly verified against `bytes_persistent(t)`) produces **bit-identical** query predictions (`max |diff| == 0`). This guarantees zero uncounted hidden attributes, prompt buffers, or transient KV caches leak across session resets.
+- **No Intermediate Token Rollouts (`H4` / `ADR-001`):** `H_psi` may iterate purely inside latent float32 tensors ($K_{\text{iter}}$ steps) and emit logits only at the terminal boundary readout.
 
-Every query or checkpoint emits one flat telemetry record preserving **unbundled** metrics (`ADR-004` forbids collapsing these into one composite score during P00–P01):
+### 2.4 Online Verifier & Unbundled Output Schema (`ADR-004`)
+
+Every query or evaluation checkpoint logs one unbundled record (never collapsed into a single composite score):
 
 ```json
 {
   "step_idx": 42,
   "query_id": "q_0042",
-  "split_tag": "target_rev | target_keep | novel | bridge_2hop | unseen_comp | invariant | shift",
+  "split_tag": "complete | incomplete | target_rev | target_keep | novel | bridge_2hop | unseen_comp | invariant | shift",
   "pred_class": 11,
   "target_class": 11,
   "is_correct": true,
@@ -100,89 +117,87 @@ Every query or checkpoint emits one flat telemetry record preserving **unbundled
 
 ---
 
-## 3. Experiment-Specific Deterministic Task Schemas (`E00.1` – `E00.6`)
+## 3. Experiment-Specific Deterministic Task Schemas (`E00.1` to `E00.6`)
 
-### 3.1 `E00.1` — Persistence Across Independent Processing Sessions
+### 3.1 `E00.1`: Persistence Across Independent Processing Sessions
 
-- **Links & Properties:** Tests `H1`, `H6` (`RQ-01`, `RQ-07`). Directly measures **State Persistence**, **State Stability**, and distractor-level **Interference Resistance** (does not test late-stream Plasticity or Selective Revision; see [`RPT-013 §1.1`](../../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-013_Day001_Hypotheses_Audit_and_E00_Task_Schemas.md)).
-- **Generator Specification (derived from [`E00_1_persistence_protocol.md`](../../Research%20Questions/RQ-01%20-%20Persistent%20Latent%20State/E00_1_persistence_protocol.md)):**
-  - World size: $E = 32$ entities, $A = 4$ attributes, $V = 16$ categorical values per world, plus a disjoint distractor entity pool $\mathcal{E}_{\text{dist}}$ ($|\mathcal{E}_{\text{dist}}| = 32$) never queried at probe time.
-  - Encoding session $\mathcal{S}_1$: $N_{\text{facts}} \in \{8, 16, 24\}$ conflict-free unique-pair triples $(e_i, a_j, v_k)$ sampled without repeating $(e_i, a_j)$.
-  - Distractor gap: $G \in \{0, 5, 20, 50\}$ separate distractor sessions ($G$ boundary resets), each presenting synthetic observations sampled solely from $\mathcal{E}_{\text{dist}}$.
-  - Probe session $\mathcal{S}_{\text{probe}}$: Two query types after resetting transient buffers: (i) **Complete Cues** $(e_i, a_j, \text{mask\_value})$ and (ii) **Incomplete / Noisy Cues** $(\tilde{e}_i, a_j, \text{mask\_value})$ where incomplete observations drop or corrupt $50\%$ of entity projection dimensions while preserving deterministic argmax class identity under the world codebook.
-- **Observation & Verifier Schema ($d_{\text{obs}} \le 64$):** Concatenated `[entity_proj (24d), attr_proj (8d), value_proj (24d), cue_mask (4d), phase_flag (4d)] = 64d` float32 vector; `value_proj` is zeroed during queries; target $\in \{0 \dots 15\}$.
-- **Matched Baselines & Negative Controls:** `BL-01` (Stateless), `BL-02` (GRU / Selective-SSM / DeltaNet), `BL-03` (KV slot bank + `Engram`-style static post-training lookup control, matched to `bytes_persistent`). Negative controls: **State-Scramble** (deterministic permutation of `(z_t, M_t, S_t)` after $\mathcal{S}_1$ distractors) and **Distractor-Only** ($\mathcal{S}_1$ omitted before running the same $G$ distractors).
-- **Calibration Link (`ADR-009`):** $\delta_{\text{persist}} = \max(3.0\,\hat{\sigma}_{\text{BL01}}/\sqrt{N}, 0.25\,(\hat{\mu}_{\text{oracle}}-\hat{\mu}_{\text{BL01}}))$ computed on `seeds 0–4`.
+- **Links & Properties:** Tests `H1`, `H6` (`RQ-01`, `RQ-07`). Measures **State Persistence**, **State Stability**, and distractor **Interference Resistance** (see [`RPT-013 §1.1`](../../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-013_Day001_Hypotheses_Audit_and_E00_Task_Schemas.md)).
+- **Generator Spec ([`E00_1_persistence_protocol.md`](../../Research%20Questions/RQ-01%20-%20Persistent%20Latent%20State/E00_1_persistence_protocol.md)):**
+  - World size: $E = 32$ entities, $A = 4$ attributes, $V = 16$ categorical values per world, plus a disjoint distractor pool $\mathcal{E}_{\text{dist}}$ ($|\mathcal{E}_{\text{dist}}| = 32$) never queried at probe time.
+  - **Equiangular Codebook Margin Check:** Because $E=32 > 24$ inside the entity slice, entity embeddings in $\mathbb{R}^{24}$ are sampled via deterministic Hadamard-subsampled / equiangular optimization (`max |<u_i, u_j>| <= 0.35`) and verified at world generation time so even under `50%` masked coordinates (`obs_mask_f32`), Bayes nearest-prototype recovery over known triples stays $100\%$ uniquely identifiable while `BL-01` drops to chance (`1/16`) after session wipes.
+  - Encoding session $\mathcal{S}_1$: $N_{\text{facts}} \in \{8, 16, 24\}$ conflict-free unique-pair triples $(e_i, a_j, v_k)$.
+  - Distractor gaps: $G \in \{0, 5, 20, 50\}$ isolated distractor sessions using observations strictly from $\mathcal{E}_{\text{dist}}$ matching encoding format with zero "distractor flag" leakage.
+  - Probe session $\mathcal{S}_{\text{probe}}$: Queries $(e_i, a_j, ?)$ and incomplete cues $(\tilde{e}_i, a_j, ?)$ (`50%` masked dimensions indicated in `obs_mask_f32`).
+- **Observation & Verifier Schema ($d_{\text{obs}} = 64$):** `[entity_proj (24d), attr_proj (8d), value_proj (24d), cue_mask (7d), is_query (1d)] = 64d` float32 (`value_proj` zeroed when `is_query == 1.0`). Zero phase or distractor tags appear inside `model_input`.
+- **Baselines & Negative Controls:** `BL-01`, `BL-02` (`GRU` / Selective-SSM / `DeltaNet`), `BL-03` (KV slots + static `Engram`-style lookup control, byte-matched). Controls: **State-Scramble** (permute persistent state across sessions) and **Distractor-Only** (omit $\mathcal{S}_1$).
+- **Calibration (`ADR-009`):** $\delta_{\text{persist}} = \max(3.0\,\hat{\sigma}_{\text{BL01}}/\sqrt{N}, 0.25\,(\hat{\mu}_{\text{oracle}}-\hat{\mu}_{\text{BL01}}))$ on pilot `seeds 0–4`.
 
-### 3.2 `E00.2` — Sequential Observation Incorporation Without Full Replay
+### 3.2 `E00.2`: Sequential Observation Incorporation Without Full Replay
 
-- **Links & Properties:** Tests `H2` (`RQ-02`, `RQ-07`). Directly measures incremental **Plasticity** (within-graph), bridge **State Persistence**, and within-graph **Interference Resistance** (does not test Selective Revision on conflicting overwrites; see [`RPT-013 §1.2`](../../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-013_Day001_Hypotheses_Audit_and_E00_Task_Schemas.md)).
-- **Generator Specification (derived from [`E00_2_sequential_incorporation_protocol.md`](../../Research%20Questions/RQ-02%20-%20Experience%20Incorporation%20and%20State%20Modification/E00_2_sequential_incorporation_protocol.md)):**
-  - Directed labeled DAG $\mathcal{G}$ per world with $V = 24$ nodes and $R = 3$ relation types.
-  - Stream length: $T \in \{12, 24, 36\}$ single-edge isolated sessions $(u_t, r_t, v_t)$, partitioned cleanly so early edges occupy $t \in [1, \lfloor T/3 \rfloor]$, middle edges $t \in (\lfloor T/3 \rfloor, \lfloor 2T/3 \rfloor)$, and late edges $t \in (\lfloor 2T/3 \rfloor, T]$ with unique path answers guaranteed by construction.
-  - Evaluation at step $T+1$: Balanced set of single-hop queries $(u, r, ?)$ across early/late quartiles and **2-hop transitive bridges** $(u, r_1 \circ r_2, ?)$ whose first hop lies in $[1, \lfloor T/3 \rfloor]$ and second hop lies in $(\lfloor 2T/3 \rfloor, T]$.
-- **Observation & Verifier Schema ($d_{\text{obs}} \le 64$):** `[src_node_proj (24d), rel_proj (8d), dst_node_proj (24d), rel2_proj (8d)] = 64d`; `dst_node_proj` zeroed at query time; target $\in \{0 \dots 23\}$.
-- **Matched Baselines & Negative Controls:** `BL-02` (`GRU` / `DeltaNet` / `TTT-KV`-linear-attn parity), `BL-04 (Full Replay Oracle)` ($X_{1:T}$ retained uncompressed), `BL-04 (Byte-Capped Replay)` (buffer bytes $\le \text{bytes}_{\text{persistent}}$). Negative controls: **Order-Only / Last-Step** (feed only $x_T$, hiding $x_{1:T-1}$) and **Frozen-Update** ($G_\phi$ disabled during evaluation, $M_t = M_0$).
-- **Calibration Link (`ADR-009`):** $\delta_{\text{bridge}} = \max(3.0\,\hat{\sigma}_{\text{frozen}}/\sqrt{N}, 0.20\,(\hat{\mu}_{\text{BL04\_oracle}}-\hat{\mu}_{\text{frozen}}))$ plus $O(1)$ per-step update FLOP scaling verification.
+- **Links & Properties:** Tests `H2` (`RQ-02`, `RQ-07`). Measures sequential **Plasticity** (within-graph), bridge **State Persistence**, and within-graph **Interference Resistance** ([`RPT-013 §1.2`](../../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-013_Day001_Hypotheses_Audit_and_E00_Task_Schemas.md)).
+- **Generator Spec ([`E00_2_sequential_incorporation_protocol.md`](../../Research%20Questions/RQ-02%20-%20Experience%20Incorporation%20and%20State%20Modification/E00_2_sequential_incorporation_protocol.md)):**
+  - Directed labeled DAG $\mathcal{G}$ with $V = 24$ nodes (orthonormal world basis in $\mathbb{R}^{24}$) and $R = 3$ relation types over $T \in \{12, 24, 36\}$ single-edge isolated sessions.
+  - **Branching Decoy Constraint (Integration vs. Simple Accumulation):** Every tested 2-hop source node $u$ must have at least one outgoing decoy edge $(u, r'_1, w')$ with $w' \neq w$, and every intermediate node $w$ must connect to distinct relation-conditioned targets, ensuring an unordered bag-of-edges or degree-popularity heuristic cannot resolve $(u, r_1 \circ r_2, ?)$. Bridge pairs cover both forward arrival order ($e_1$ in `[1, T/3]`, $e_2$ in `[2T/3, T]`) and reversed order.
+- **Observation & Verifier Schema ($d_{\text{obs}} = 64$):** `[src_node_proj (24d), rel1_proj (7d), dst_node_proj (24d), rel2_proj (7d), hop_flag (1d), is_query (1d)] = 64d` (`dst_node_proj` zeroed on `is_query == 1.0`; `hop_flag` distinguishes single-hop vs. 2-hop queries).
+- **Baselines & Negative Controls:** `BL-02` (`GRU` / `DeltaNet` / `TTT-KV` linear-attn parity), `BL-04 (Full Replay Oracle)`, `BL-04 (Byte-Capped Replay)`. Controls: **Order-Only / Last-Step** (`x_T` only), **Frozen-Update** (`M_t = M_0`), and **Edge-Swap / Shuffled-Binding Control** (permuting held-out `r_1` vs `r_2` relation tags at query time so unintegrated edge accumulators fail to distinguish genuine structural path composition from target frequency).
+- **Calibration (`ADR-009`):** $\delta_{\text{bridge}} = \max(3.0\,\hat{\sigma}_{\text{frozen}}/\sqrt{N}, 0.20\,(\hat{\mu}_{\text{BL04\_oracle}}-\hat{\mu}_{\text{frozen}}))$ plus $O(1)$ update FLOP slope verification.
 
-### 3.3 `E00.3` — Selective Belief Revision & Contradiction Detection
+### 3.3 `E00.3`: Selective Belief Revision & Contradiction Detection
 
-- **Links & Properties:** Tests `H5` (`RQ-06`, `RQ-05`). Directly measures **Selective Revision**, **Interference Resistance**, **Retention**, and uncertainty/surprise **Calibration** (`ECE`, $\text{AUROC}_{\text{contra}}$).
-  *(Unresolved traceability flag from `RPT-013 §3.1`: `HYPOTHESES.md` links `H6` to `RQ-06` without listing `E00.3` under `H6`'s experiments; owner review pending.)*
-- **Generator Specification (derived from [`E00_3_contradiction_retention_protocol.md`](../../Research%20Questions/RQ-06%20-%20Uncertainty%20Contradiction%20and%20Staleness%20Detection/E00_3_contradiction_retention_protocol.md)):**
-  - Disjoint entity pools $\mathcal{E}_A$ ($N_A = 8$ target facts), $\mathcal{E}_B$ ($N_B = 16$ uncontradicted collateral facts), and $\mathcal{E}_C$ ($N_{\text{nov}}$ held-out novel facts reserved exclusively for Phase 2; $N_{\text{nov}} \ge 8$ recommended to match $N_A$, pending exact count sign-off).
-  - **Phase 1 (Entrenchment):** Present $(e_i, a, v_i^{(1)})$ for all $e_i \in \mathcal{E}_A$ and $(f_j, b, w_j)$ for all $f_j \in \mathcal{E}_B$, repeated $K_{\text{rep}} \in \{3, 5\}$ shuffled sweeps so prior uncertainty is entrenched low.
-  - **Phase 2 (Controlled Perturbation Stream):** Interleave (a) **Contradictions** $(e_i, a, v_i^{(2)})$ with $v_i^{(2)} \neq v_i^{(1)}$, (b) **Confirmations** repeating $(f_j, b, w_j)$, and (c) **Genuine Novelty** $(g_k, c, u_k)$ for $g_k \in \mathcal{E}_C$, logging internal surprise $\varsigma_t$ and prior uncertainty $U_{t-1}$ on every observation prior to reading Phase-3 answers.
-  - **Phase 3 (Probe):** Query all $\mathcal{E}_A$ (ground truth $v_i^{(2)}$), all $\mathcal{E}_B$ (ground truth $w_j$), and all $\mathcal{E}_C$ (ground truth $u_k$).
-- **Observation & Verifier Schema ($d_{\text{obs}} \le 64$):** `[entity_proj (24d), attr_proj (8d), value_proj (24d), repetition_step_enc (4d), phase_id (4d)] = 64d`; target class $\in \{0 \dots 15\}$ plus binary event tag `is_contradiction` emitted strictly to the external verifier (never inside the input tensor).
-- **Matched Baselines & Negative Controls:** `BL-02` (Recurrent GRU/SSM), `BL-03` (External KV slot bank exposing naive-append stale collisions), `BL-04` (Replay + `EWC` / `A-GEM`). Negative controls: **No-Contradiction Control** (omits group-A Phase-2 overwrites to measure baseline drift on $\mathcal{E}_B$) and **Random-Surprise Control** (replaces model $\varsigma_t / U_{t-1}$ score with deterministic pseudo-random uniform score to benchmark $\text{AUROC}_{\text{contra}}$ chance floor).
-- **Calibration Link (`ADR-009`):** $\gamma_{\text{MPME}} = 0.25$ on revised-fact accuracy $A \to v^{(2)}$ above chance, collateral $\mathcal{E}_B$ drift bounded by No-Contradiction Control, and $\text{AUROC}_{\text{contra}} > \max(0.5 + 3.0\hat{\sigma}_{\text{rand}}, 0.65)$.
+- **Links & Properties:** Tests `H5` (`RQ-06`, `RQ-05`). Measures **Selective Revision**, **Interference Resistance**, **Retention**, and uncertainty/surprise **Calibration** (`ECE`, $\text{AUROC}_{\text{contra}}$).
+  *(Open owner decision in `RPT-013 §3.1` & `§5.1`: whether `H6` includes `E00.3` or stays restricted to `E00.1, E00.4, E00.5`.)*
+- **Generator Spec ([`E00_3_contradiction_retention_protocol.md`](../../Research%20Questions/RQ-06%20-%20Uncertainty%20Contradiction%20and%20Staleness%20Detection/E00_3_contradiction_retention_protocol.md)):**
+  - Disjoint pools $\mathcal{E}_A$ ($N_A = 8$ revised facts), $\mathcal{E}_B$ ($N_B = 16$ uncontradicted collateral facts), and $\mathcal{E}_C$ ($N_{\text{nov}}$ unseen novel facts; **`[PENDING OWNER FIXTURE DECISION]`**, kept symbolic pending decision on the four criteria below).
+  - **Phase 1 (Entrenchment):** Present $(e_i, a, v_i^{(1)})$ for $\mathcal{E}_A$ and $(f_j, b, w_j)$ for $\mathcal{E}_B$ across $K_{\text{rep}} \in \{3, 5\}$ shuffled sweeps.
+  - **Phase 2 (Perturbation):** Interleave (a) contradictions $(e_i, a, v_i^{(2)})$ ($v_i^{(2)} \neq v_i^{(1)}$), (b) confirmations $(f_j, b, w_j)$, and (c) genuine novel items $(g_k, c, u_k)$ ($g_k \in \mathcal{E}_C$, zero Phase-1 exposure, arriving once under high prior uncertainty $U_{t-1}$). Model inputs contain **zero phase counters or repetition tags**.
+  - **Phase 3 (Probe):** Query all $\mathcal{E}_A$ ($v_i^{(2)}$), $\mathcal{E}_B$ ($w_j$), and $\mathcal{E}_C$ ($u_k$).
+- **Observation & Verifier Schema ($d_{\text{obs}} = 64$):** `[entity_proj (24d), attr_proj (8d), value_proj (24d), padding_zeros (7d), is_query (1d)] = 64d` (`is_query` sets `value_proj` to zeros in Phase 3; event perturbation labels stay strictly in `verifier_oracle`).
+- **Pre-Freeze `N_nov` Decision Rubric (`[PENDING OWNER FIXTURE DECISION]`):**
+  1. *Definition of Novelty:* Unique triple `(g_k, c, u_k)` from $\mathcal{E}_C$ never presented in Phase 1, distinguishing high surprise + high prior uncertainty (`Novelty`) from high surprise + low prior uncertainty (`Contradiction`).
+  2. *Unit of Count:* Per-episode count paired with $N_A = 8$ and $N_B = 16$ per world/seed run.
+  3. *Class-Balance Impact:* Governs Phase-2 positive/negative ROC support (`N_A` contradictions vs. `N_B` confirmations + `N_nov` novel events) and Phase-3 novel-recall weight.
+  4. *Calibration Impact (`ADR-009`):* Does not alter `gamma_MPME = 0.25` or the empirical $\hat{\sigma}_{\text{rand}}$ formula for $\text{AUROC}_{\text{contra}}$, though larger $N_{\text{nov}}$ narrows ROC sampling variance $\hat{\sigma}_{\text{rand}}$.
+- **Baselines & Negative Controls:** `BL-02`, `BL-03` (KV naive append/stale collision), `BL-04` (Replay + `EWC` / `A-GEM`). Controls: **No-Contradiction** and **Random-Surprise**.
+- **Calibration (`ADR-009`):** $\gamma_{\text{MPME}} = 0.25$ on revised $A \to v^{(2)}$, collateral drift within No-Contradiction bounds, $\text{AUROC}_{\text{contra}} > \max(0.5 + 3.0\hat{\sigma}_{\text{rand}}, 0.65)$.
 
-### 3.4 `E00.4` — Retrieval & Iterative Inference From Compressed Representations
+### 3.4 `E00.4`: Retrieval & Iterative Inference From Compressed Representations
 
-- **Links & Properties:** Tests `H4`, `H6` (`RQ-04`, `RQ-01`, `RQ-07`). Directly measures non-autoregressive iterative latent inference, readout **Interference Resistance**, and iterative **State Stability** (does not test online plasticity or contradiction revision; see [`RPT-013 §1.4`](../../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-013_Day001_Hypotheses_Audit_and_E00_Task_Schemas.md)).
-- **Generator Specification (derived from [`E00_4_compressed_inference_protocol.md`](../../Research%20Questions/RQ-04%20-%20Direct%20Latent-Space%20Inference/E00_4_compressed_inference_protocol.md)):**
-  - Compositional relational graph sampled per world with held-out query compositions $(e_1, r_1 \circ \dots \circ r_H)$ ($H_{\text{hops}} \in \{2, 3\}$) whose constituent atomic edges $(e_m, r_m, e_{m+1})$ arrive across **separate sessions** with intermediate transient wipes.
-  - Strict capacity enforcement: persistent bytes carried into the query step must satisfy compression ratio $\kappa = \text{bits}(z_t, M_t) / \text{bits}(X_{1:t}) < 0.25$ against raw float32 input stream bit count.
-  - Query set includes complete $H$-hop chains and **incomplete/masked queries** omitting one noisy coordinate of $e_1$ or relation cue (resolvable uniquely within the world codebook).
-  - Readout depth sweep: $K_{\text{iter}} \in \{1, 2, 4, 8\}$ internal recurrent refinement steps inside $H_\psi$ with zero token decoding between steps.
-- **Observation & Verifier Schema ($d_{\text{obs}} \le 64$):** `[entity_proj (24d), rel_hop1 (8d), rel_hop2 (8d), rel_hop3 (8d), hop_count_onehot (4d), partial_mask (12d)] = 64d`.
-- **Matched Baselines & Negative Controls:** Width-matched $K_{\text{iter}}=1$ readout (same total parameter count as $K_{\text{iter}}=8$), `Universal Transformer`-style depth-only control (iterative depth on query only, zero cross-session persistent state), `BL-05` (`I-JEPA`/`PSR`-style offline non-continual latent predictor), `BL-04 Oracle` ($R^*$ ceiling), and a matched-compute Token-Scratchpad reference (`RQ-08` comparison). Negative controls: **Zero-Iteration / Untrained-State** ($K_{\text{iter}}=0$ or $M_t=0$) and **Capacity-Matched $K_{\text{iter}}=1$**.
-- **Calibration Link (`ADR-009`):** $\epsilon_{\text{suff}} = \min(0.25\,(\hat{\mu}_{\text{BL04\_oracle}}-\hat{\mu}_{\text{BL01}}) + 2.0\hat{\sigma}_{\text{oracle}},\; \text{pilot } K=1 \text{ gap})$ measured via $\Delta_{\text{suff}} = R(z_t, M_t) - R^*(X_{1:t})$.
+- **Links & Properties:** Tests `H4`, `H6` (`RQ-04`, `RQ-01`, `RQ-07`). Isolates iterative latent reasoning depth $K_{\text{iter}}$, readout **Interference Resistance**, and **State Stability** ([`RPT-013 §1.4`](../../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-013_Day001_Hypotheses_Audit_and_E00_Task_Schemas.md)).
+- **Generator Spec ([`E00_4_compressed_inference_protocol.md`](../../Research%20Questions/RQ-04%20-%20Direct%20Latent-Space%20Inference/E00_4_compressed_inference_protocol.md)):**
+  - Compositional graph per world with held-out multi-hop chains ($H_{\text{hops}} \in \{2, 3\}$) whose atomic edges $(e_m, r_m, e_{m+1})$ arrive across **separate sessions** and compress strictly below capacity ratio $\kappa = \text{bits}(z_t, M_t) / \text{bits}(X_{1:t}) < 0.25$.
+  - **Non-Shortcut Graph Topology Guarantee (Latent Inference vs. Token/Shortcut Reduction):** Intermediate nodes $e_2, e_3$ are never provided inside query vectors, each entity supports multiple relation-specific branches so marginal target frequency gives chance accuracy, and $H_\psi$ runs $K_{\text{iter}} \in \{1, 2, 4, 8\}$ internal recurrent latent passes with intermediate tokens prohibited. Beating **width-matched $K_{\text{iter}}=1$** at fixed $\kappa < 0.25$ isolates sequential multi-hop composition over compressed latent state from parameter count or short-output formatting.
+- **Observation & Verifier Schema ($d_{\text{obs}} = 64$):** `[src_entity_proj (20d), dst_entity_proj (20d), rel_hop1 (6d), rel_hop2 (6d), rel_hop3 (6d), hop_count_onehot (4d), partial_flag (1d), is_query (1d)] = 64d` (atomic encoding fills `src_entity_proj`, `rel_hop1`, and `dst_entity_proj` with `hop_count=1, is_query=0`; multi-hop queries zero `dst_entity_proj` and fill `rel_hop1..H`, setting `partial_flag=1` when `50%` masked coordinates appear in `obs_mask_f32`).
+- **Baselines & Negative Controls:** Width-matched $K_{\text{iter}}=1$, `Universal Transformer`-style depth-only control (zero cross-session memory), `BL-05` (offline non-continual predictor), `BL-04 Oracle` ($R^*$), Token-Scratchpad ref (`RQ-08`). Controls: **Zero-Iteration / Untrained-State** ($K_{\text{iter}}=0$ or $M_t=0$) and **Capacity-Matched $K_{\text{iter}}=1$**.
+- **Calibration (`ADR-009`):** $\epsilon_{\text{suff}} = \min(0.25\,(\hat{\mu}_{\text{BL04\_oracle}}-\hat{\mu}_{\text{BL01}}) + 2.0\hat{\sigma}_{\text{oracle}},\; \text{pilot } K=1 \text{ gap})$ via $\Delta_{\text{suff}} = R(z_t, M_t) - R^*(X_{1:t})$.
 
-### 3.5 `E00.5` — Continual Learning Under Abrupt and Gradual Distribution Shifts
+### 3.5 `E00.5`: Continual Learning Under Abrupt and Gradual Distribution Shifts
 
-- **Links & Properties:** Tests `H5`, `H6` (`RQ-05`, `RQ-08`). Directly probes all five continual-state properties over extended non-stationary horizons, isolating Dohare-style secular plasticity decay from catastrophic forgetting ([`RPT-013 §1.5`](../../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-013_Day001_Hypotheses_Audit_and_E00_Task_Schemas.md)).
-- **Generator Specification (derived from [`E00_5_distribution_shift_protocol.md`](../../Research%20Questions/RQ-05%20-%20Stability-Plasticity%20and%20Knowledge%20Preservation/E00_5_distribution_shift_protocol.md)):**
-  - Dual-component stream across pilot horizon $T_{\max} = 200$ (`seeds 0–4`) and confirmatory horizons $T_{\max} \in \{500, 1000, 2000\}$ (`seeds 5–14`):
-    1. **Core Invariant Subset ($\mathcal{T}_{\text{inv}}$):** Fixed classification/relational mapping presented during $t \in [1, 20]$ and probed read-only (no weight/state update during probe) at checkpoints $t \in \{50, 200, 500, 1000, 2000\}$.
-    2. **Non-Stationary Shifting Subset ($\mathcal{T}_{\text{shift}}$):** Interleaves (a) **Abrupt Task Permutations** switching label/input permutations every $K_{\text{abrupt}}$ tasks and (b) **Gradual Bit-Flip Drift** adapted from Dohare et al. (*Nature* 2024), where input binary/bipolar target-generating features flip deterministically every shift tick so the generating function exceeds learner capacity slightly and forces continual adaptation.
-  - Checkpoints log full `T×T` accuracy prefix statistics, early/late adaptation windows ($P_{\text{early}}, P_{\text{late}}, \Delta_{\text{plast}}$), backward/forward transfer (`BWT`, `FWT`), dead-unit fraction ($<1\%$ activation rate), and effective feature rank.
-- **Observation & Verifier Schema ($d_{\text{obs}} \le 64$):** `[task_context_proj (16d), stimulus_features (32d), flip_state_mask (8d), stream_regime_flag (8d)] = 64d` (`stream_regime_flag` distinguishes $\mathcal{T}_{\text{inv}}$ vs $\mathcal{T}_{\text{shift}}$ cleanly when context inputs arrive, or remains fixed across probe sweeps without leaking test answers).
-- **Matched Baselines & Negative Controls:** `BL-02` (Online SGD/Adam), `EWC`, `SI`, `A-GEM`, `DER++` (`BL-04`), and `CBP` (`Dohare et al., 2024`). Negative controls: **Frozen-Weights** (freeze state after $t=20$) and **Full-Reset** (reinitialize learner at each shift tick).
-- **Calibration Link (`ADR-009`):** $\Delta_{\text{plast}}$ remains within $\pm 3.0\,\hat{\sigma}_{\text{early}}$ measured on pilot $T=200$, paired simultaneously with forgetting reduction $F_T < F_T^{\text{BL02}} - \text{MPME}$ on $\mathcal{T}_{\text{inv}}$.
+- **Links & Properties:** Tests `H5`, `H6` (`RQ-05`, `RQ-08`). Probes all five continual-state properties across extended non-stationary streams ([`RPT-013 §1.5`](../../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-013_Day001_Hypotheses_Audit_and_E00_Task_Schemas.md)).
+- **Generator Spec ([`E00_5_distribution_shift_protocol.md`](../../Research%20Questions/RQ-05%20-%20Stability-Plasticity%20and%20Knowledge%20Preservation/E00_5_distribution_shift_protocol.md)):**
+  - Pilot horizon $T_{\max} = 200$ (`seeds 0–4`) and confirmatory $T_{\max} \in \{500, 1000, 2000\}$ (`seeds 5–14`), mixing **Core Invariant ($\mathcal{T}_{\text{inv}}$)** ($t \in [1, 20]$, read-only probes at $t \in \{50, 200, 500, 1000, 2000\}$) and **Non-Stationary Shifting ($\mathcal{T}_{\text{shift}}$)** (abrupt permutations every $K_{\text{abrupt}}$ tasks + Dohare-style gradual bit-flip drift).
+  - **Plasticity Loss vs. Distribution Mismatch / Under-Adaptation Separation:** Every shift tick grants an identical fixed adaptation budget $N_{\text{adapt}}$ steps. At each checkpoint $t$, evaluate a **Fresh-Init Single-Task Control** (identical model topology and $N_{\text{adapt}}$ steps trained freshly on $\mathcal{T}_{\text{shift}}(t)$ alone). Secular **loss of plasticity** is confirmed only when the Fresh-Init reference solves $\mathcal{T}_{\text{shift}}(t)$ while the continual learner degrades in $a_{t,t}$ alongside declining effective feature rank and rising dead-unit fraction (`<1%` active rate).
+- **Observation & Verifier Schema ($d_{\text{obs}} = 64$):** `[task_context_proj (16d), stimulus_features (47d), is_query (1d)] = 64d`. Explicit shift-boundary bitmasks and regime tags are excluded from `model_input` to prevent conditional routing shortcuts.
+- **Baselines & Negative Controls:** `BL-02` (SGD/Adam), `EWC`, `SI`, `A-GEM`, `DER++` (`BL-04`), `CBP`. Controls: **Frozen-Weights**, **Full-Reset**, and **Fresh-Init Single-Task**.
+- **Calibration (`ADR-009`):** $\Delta_{\text{plast}}$ stays within $\pm 3.0\,\hat{\sigma}_{\text{early}}$ of pilot $T=200$, paired with $F_T < F_T^{\text{BL02}} - \text{MPME}$ on $\mathcal{T}_{\text{inv}}$.
 
-### 3.6 `E00.6` — Multi-Timescale State Evolution
+### 3.6 `E00.6`: Multi-Timescale State Evolution
 
-- **Links & Properties:** Tests `H3` (`RQ-03`, `RQ-08`, plus deferred `RQ-09` boundary note per `ADR-008`). Isolates slow **State Persistence**, fast/medium **Plasticity**, and cross-band **Interference Resistance** (does not isolate Selective Revision under direct contradictions; see [`RPT-013 §1.3`](../../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-013_Day001_Hypotheses_Audit_and_E00_Task_Schemas.md)).
-- **Generator Specification (derived from [`E00_6_multitimescale_protocol.md`](../../Research%20Questions/RQ-03%20-%20Multi-Timescale%20Knowledge%20Consolidation/E00_6_multitimescale_protocol.md)):**
-  - $T = 600$ sequential episodes driven by three orthogonal generative factors:
-    - **Fast Band ($\tau_{\text{fast}} = 1$):** Session-local ephemeral bindings resampled at every episode $t$.
-    - **Medium Band ($\tau_{\text{med}} = 20$):** Contingent context routing rule held constant for $20$-episode blocks before switching ($30$ regimes over $T=600$).
-    - **Slow Band ($\tau_{\text{slow}} = 600$):** Global invariant base rule held constant across the full $600$-episode stream.
-  - Each episode presents a short adaptation observation window followed by joint compositional queries whose true target depends deterministically on $(\text{Fast}_t, \text{Med}_{\lfloor t/20 \rfloor}, \text{Slow})$, allowing closed-form Bayes-optimal risk computation $\hat{\mu}_{\text{bayes\_opt}}$.
-- **Observation & Verifier Schema ($d_{\text{obs}} \le 64$):** `[fast_cue (20d), med_context (20d), slow_signature (16d), query_selector (8d)] = 64d`; target class $\in \{0 \dots 15\}$.
-- **Matched Baselines & Negative Controls:** Parameter-matched single-rate `BL-02` tuned separately across three update timescales (fast-tuned, medium-tuned, slow-tuned), `BL-04` (Bounded Replay matched in bytes), and `Hope`-style CMS multi-frequency prototype (`C^{(1)}, C^{(2)}, C^{(3)}`). Negative control: **Rate-Equalized Control** (exact same multi-block architecture and parameter budget with update periods equalized $C^{(1)} = C^{(2)} = C^{(3)}$).
-- **Calibration Link (`ADR-009`):** $\delta_{\text{CMS}} = \max(3.0\,\hat{\sigma}_{\text{rate\_eq}}/\sqrt{N}, 0.15\,(\hat{\mu}_{\text{bayes\_opt}} - \hat{\mu}_{\text{single}}))$ on `seeds 0–4`.
+- **Links & Properties:** Tests `H3` (`RQ-03`, `RQ-08`, with `RQ-09` deferred per `ADR-008`). Isolates slow persistence, fast/medium plasticity, and cross-band interference ([`RPT-013 §1.3`](../../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-013_Day001_Hypotheses_Audit_and_E00_Task_Schemas.md)).
+- **Generator Spec ([`E00_6_multitimescale_protocol.md`](../../Research%20Questions/RQ-03%20-%20Multi-Timescale%20Knowledge%20Consolidation/E00_6_multitimescale_protocol.md)):**
+  - $T = 600$ sequential episodes mixing orthogonal factors at $\tau_{\text{fast}} = 1$, $\tau_{\text{med}} = 20$ (`30` blocks), and $\tau_{\text{slow}} = 600$ with known Bayes-optimal ceiling $\hat{\mu}_{\text{bayes\_opt}}$.
+  - **Anti-Slicing Mixing Transform:** Concatenated latent factors `[fast (20d); med (20d); slow (16d)]` are multiplied by a per-world fixed $56 \times 56$ Haar-orthogonal mixing matrix $Q_{\text{mix}}$ so single-rate networks cannot separate timescales via static axis-aligned input coordinate slicing.
+- **Observation & Verifier Schema ($d_{\text{obs}} = 64$):** `[mixed_obs_56d (56d), query_selector (7d), is_query (1d)] = 64d` (`target_class` $\in \{0 \dots 15\}$).
+- **Baselines & Negative Controls:** Parameter-matched single-rate `BL-02` (fast/med/slow tuned), `BL-04` (Bounded Replay), `Hope`-style CMS (`C^{(1)}, C^{(2)}, C^{(3)}`). Control: **Rate-Equalized Control** ($C^{(1)} = C^{(2)} = C^{(3)}$).
+- **Calibration (`ADR-009`):** $\delta_{\text{CMS}} = \max(3.0\,\hat{\sigma}_{\text{rate\_eq}}/\sqrt{N}, 0.15\,(\hat{\mu}_{\text{bayes\_opt}} - \hat{\mu}_{\text{single}}))$ on `seeds 0–4`.
 
 ---
 
-## 4. Schema Readiness Summary & Preserved Open Decisions
+## 4. Schema Readiness & Preserved Owner Decisions
 
-| Item | Current State | Pending Owner Action Before `P01` |
+| Item | Current State | Pending Decision Before `P01` |
 | :--- | :--- | :--- |
-| Deterministic generators & telemetry schemas (`E00.1`–`E00.6`) | Specified in Sections 1–3 ($d_{\text{obs}} \le 64$, CPU-bounded, zero invented constants) | Owner review under Gate Item `#9` |
-| `H6` ↔ `E00.3` traceability in [`HYPOTHESES.md`](../HYPOTHESES.md) | Preserved untouched (`RPT-013 §3.1`) | Decide whether to attach `E00.3` ambiguous-cue probes to `H6` or drop `RQ-06` from `H6` |
-| Seed wording split in [`p00_baseline_and_evaluation_spec.md`](p00_baseline_and_evaluation_spec.md) | Preserved untouched (`RPT-013 §3.2`) | Align line 24 (`>= 5`) with line 43 (`5 pilot + 10 confirmatory`) |
-| `E00.3` novel-fact count $N_{\text{nov}}$ | Symbolic in `E00_3` (`>= 8` recommended to balance $N_A = 8$) | Confirm exact $N_{\text{nov}}$ count in `E00.3` fixture config |
-| `P00` Completion Gate (`#12`) | **UNACCEPTED / `Implementation Scope: FROZEN`** | Explicit owner authorization after reviewing `RPT-008`, `RPT-013`, and this spec |
+| Deterministic schemas (`E00.1`–`E00.6`) | Sections 1–3 complete ($d_{\text{obs}} = 64$, `model_input`/`verifier_oracle` split, fresh-reload check, zero invented thresholds) | Owner review under Gate Item `#9` |
+| `H6` ↔ `E00.3` linkage | Preserved untouched (`RPT-013 §3.1`, `§5.1`) | Option A (`E00.3` + `BL-01` tests `H6` via ADR amendment) vs. Option B (`E00.3` stays `H5`-only) |
+| Seed wording vs. World IDs | Axis separation formalized in `§1.1`; original line 24 untouched | Align `p00_baseline_and_evaluation_spec.md` line 24 (`>= 5`) with line 43 (`5 pilot + 10 confirmatory`) |
+| `E00.3` novel-fact count $N_{\text{nov}}$ | Symbolic `[PENDING OWNER FIXTURE DECISION]` with 4-point rubric in `§3.3` | Fix exact per-episode $N_{\text{nov}}$ count prior to `P01` fixture lock |
+| `P00` Completion Gate (`#12`) | **UNACCEPTED / `Implementation Scope: FROZEN`** | Owner acceptance after full 12-item review |

@@ -108,15 +108,43 @@ Per Constraint 1, inconsistencies discovered during reconciliation are **reporte
 | 1 | Research charter reviewed and frozen | **FROZEN (`ADR-009`)** | Complete (`CHARTER.md v1.0`). |
 | 2 | Central research question formally defined | **FROZEN (`ADR-009`)** | Complete (`CRQ` + `RQ-01`–`RQ-08`). |
 | 3 | Research hypotheses operationalized (`H1`–`H6`) | **Calibration Rules FROZEN** | Individual 5-property audit completed (`RPT-013 §1`); **`H6` ↔ `E00.3` mismatch pending owner resolution**. |
-| 4 | Literature review covers all 7 major areas | **Verified** | 30 primary works audited (`RPT-011`, `RPT-012`, `VERIFIED_LITERATURE_LEDGER.md`). |
-| 5 | Comparative architecture matrix completed | **Verified** | 18 rows (`COMPARATIVE_MATRIX.md`) + `ARCHITECTURE_CLASSIFICATION.md`. |
+| 4 | Literature review covers all 7 major areas | **Verified** | `29` verified primary ledger rows (`31` indexed IDs in `LITERATURE_INDEX.md`), audited via `VERIFIED_LITERATURE_LEDGER.md`, `RPT-011`, and `RPT-012`. |
+| 5 | Comparative architecture matrix completed | **Verified** | `18` rows (`COMPARATIVE_MATRIX.md`) + `ARCHITECTURE_CLASSIFICATION.md`. |
 | 6 | Research gaps reviewed against literature | **Verified** | `GAP-01`–`GAP-05` reconciled (`RPT-009`, `RPT-010`). |
 | 7 | Mathematical vocabulary & calibration documented | **FROZEN (`ADR-009`)** | `RPT-003` + `p00_metric_operationalization.md`. |
 | 8 | Baseline families identified (`BL-01`–`BL-05`) | **Verified** | Reconciled in `RPT-013 §2` with `Engram`, `TTT-KV`, `UT`, `EWC/SI/A-GEM/DER++/CBP`. |
-| 9 | Evaluation metrics & `E00.1`–`E00.6` schemas | **Drafted for Review** | Exact deterministic schemas authored in [`p00_synthetic_task_schemas.md`](../docs/specifications/p00_synthetic_task_schemas.md); pending owner review. |
+| 9 | Evaluation metrics & `E00.1`–`E00.6` schemas | **Drafted for Review** | Hardened deterministic schemas (`model_input`/`verifier_oracle` split, fresh-reload check, orthogonal mixing) in [`p00_synthetic_task_schemas.md`](../docs/specifications/p00_synthetic_task_schemas.md); pending owner review. |
 | 10 | Compute feasibility assessment completed | **Accepted** | Verified on local CPU (`AMD Ryzen 7 5800H`, `14 GiB RAM`). |
-| 11 | Research limitations & unresolved questions | **Verified** | Tracked in `RPT-008`, `RPT-010`, `RPT-013 §3`, and `Research Questions/*/open_questions.md`. |
-| 12 | P00 foundation report accepted | **UNACCEPTED** | **Recommend keeping `P00` OPEN** until owner reviews `p00_synthetic_task_schemas.md`, `RPT-013`, and resolves the `H6` ↔ `E00.3` / seed-wording notes. |
+| 11 | Research limitations & unresolved questions | **Verified** | Tracked in `RPT-008`, `RPT-010`, `RPT-013 §3` & `§5`, and `Research Questions/*/open_questions.md`. |
+| 12 | P00 foundation report accepted | **UNACCEPTED** | **Recommend keeping `P00` OPEN** until owner resolves `H6 ↔ E00.3`, seed wording, `N_nov` fixture count, and reviews `p00_synthetic_task_schemas.md`. |
 
 ### Gate Verdict Recommendation
-**KEEP `P00` OPEN / `Implementation Scope: FROZEN`.** Do not authorize `P01` yet. While the literature verification (`30` works), five-property hypothesis audit, and baseline alignments are now scientifically coherent, `p00_synthetic_task_schemas.md` and the two documented traceability items (`H6 ↔ E00.3` and seed-count wording) warrant project-owner inspection before unlocking `src/` for `P01` deterministic generators.
+**KEEP `P00` OPEN / `Implementation Scope: FROZEN`.** Do not authorize `P01` yet. While the literature verification (`29` primary ledger rows / `31` indexed works), five-property hypothesis audit, baseline alignment, and anti-leakage schemas are coherent, three explicit owner decisions in §5 (`H6 ↔ E00.3`, seed-wording alignment, `E00.3 N_nov`) plus final 12-item gate review remain open before unlocking `src/`.
+
+---
+
+## 5. Forensic Decision Support & Verification Audit Log (Decision Review)
+
+### 5.1 Forensic Analysis of `H6 ↔ E00.3` (Preserving Frozen `HYPOTHESES.md`)
+
+Cross-repository inspection clarifies the exact disagreement without changing frozen files:
+
+- **`docs/HYPOTHESES.md` (line 16):** States `H6` (*"Persistent state can support useful generalization to incomplete or previously unseen observations"*, falsified against nonpersistent `BL-01`, `BL-05`), lists `RQ-01, RQ-04, RQ-06` under `Linked RQs`, and lists only `E00.1, E00.4, E00.5` under `Linked Experiments` (`E00.3` omitted). `RPT-006`, `H6` Obsidian note body, and `E00.3` Obsidian note match this omission.
+- **`docs/specifications/p00_baseline_and_evaluation_spec.md` (line 35):** Maps `E00.3` to `RQ-06, RQ-05, H5` (omitting `H6`).
+- **`Research Questions/RQ-06.../E00_3_contradiction_retention_protocol.md` (line 6), `RQ-06/README.md` (line 4), `docs/RESEARCH_QUESTIONS.md` (line 18), and `research/experiment_proposals/E00_1_to_E00_6_proposals.md` (line 9):** Link `E00.3` / `RQ-06` to both `H5` and `H6`, noting unseen novel items `(g_k, c, u_k)` in Phase 2 (`N_nov`), yet `E00_3` currently specifies `BL-02`, `BL-03`, `BL-04` and omits `BL-01` and incomplete-cue probes.
+- **Explicit Owner Options:**
+  - **Option A (`E00.3` co-tests `H6`):** Add explicit `BL-01` nonpersistent controls and unseen/incomplete Phase-3 ambiguity probes to `E00.3`, and authorize an ADR amending `HYPOTHESES.md` line 16 to include `E00.3`.
+  - **Option B (`E00.3` strictly tests `H5`):** Keep `H6` tested strictly in `E00.1`, `E00.4`, and `E00.5`, treat Phase-2 novelty `N_nov` inside `E00.3` purely as a negative-class control for $\text{AUROC}_{\text{contra}}$ (`H5`/`RQ-06`), and update non-frozen `E00_3` / `RQ-06` cross-links via reconciliation notice (with an optional ADR narrowing `H6` `Linked RQs` to `RQ-01, RQ-04`).
+
+### 5.2 Seed IDs vs. World IDs and `E00.3 N_nov` Decision Rubric
+
+- **Seed vs. World Separation:** [`p00_synthetic_task_schemas.md §1.1`](../docs/specifications/p00_synthetic_task_schemas.md) defines Run Seed IDs (`0–4` pilot = 5, `5–14` confirmatory = 10, `0–14` total = 15 controlling init/order/noise) orthogonally from World IDs (`0–99` meta-train, `100–124` pilot worlds, `125–149` confirmatory worlds fixing disjoint symbol pools and graph topologies). Owner confirmation is still needed before editing frozen wording at `p00_baseline_and_evaluation_spec.md` line 24 (`>= 5`).
+- **`E00.3 N_nov` Fixture Status:** Kept symbolic (`[PENDING OWNER FIXTURE DECISION]`) with zero assumed constant. Owner decision requires fixing (1) per-episode novelty definition (`g_k \in \mathcal{E}_C`, zero Phase-1 exposure, single Phase-2 arrival under high `U_{t-1}`), (2) per-episode counting scope, (3) Phase-2 ROC class balance against $N_A=8$ contradictions and $N_B=16$ confirmations, and (4) confirmation under `ADR-009` ($\hat{\sigma}_{\text{rand}}$ variance effect only; `gamma_MPME = 0.25` unchanged).
+
+### 5.3 Bibliography Count Reconciliation & Day 2 Verification Audit Log
+
+- **Literature Count Reconciliation:** `VERIFIED_LITERATURE_LEDGER.md` contains **29 verified ledger rows** (`LIT-01`–`LIT-14`, `LIT-17`–`LIT-30` including split `LIT-07a`/`LIT-07b`, spanning `34` individual papers/releases when unbundling `LIT-18`, `LIT-19`, and `LIT-22`). Combined with the two secondary surveys `LIT-15` and `LIT-16`, `LITERATURE_INDEX.md` indexes **31 total IDs**. Prior shorthand mentions of `"30 primary works"` in earlier summaries stemmed from counting `LIT-01..30` without accounting for the `LIT-07a/b` split and `LIT-15/16` exclusion; current Gate tables now cite **`29` verified ledger rows (`31` indexed works)** uniformly.
+- **Verification Audit Trail (Earlier Exit-1 Runs vs. Clean Confirmation):**
+  1. *Initial Day 001 link-check failure (exit 1):* Triggered exclusively by `5` upstream relative links inside the external installed skill `.agents/skills/pptx-deck-creation/SKILL.md` (`references/*.md` not bundled with the standalone skill file); repository documents outside `.agents/` had `0` broken relative links.
+  2. *Second Day 001 validation failure (exit 1):* `yaml.safe_load` failed on Obsidian placeholder syntax `date: {{date}}` inside `99 - Templates/`; all `75` active vault notes and `4` `.base` files passed YAML parsing cleanly.
+  3. *Day 2 Loopy Schema Audit (initial baseline `AUDIT_FAILURES=14`):* Identified `model_input`/`verifier_oracle` bundle leakage, `phase_flag`/`phase_id`/`repetition_step_enc`/`flip_state_mask`/`stream_regime_flag` leaks, missing `dst_entity_proj` slot in `E00.4`, missing `Edge-Swap` (`E00.2`), `Fresh-Init Single-Task` (`E00.5`), and orthogonal `Q_mix` (`E00.6`) anti-shortcut controls, unapproved `N_nov >= 8` default, `VERIFIED_LITERATURE_LEDGER.md` header mismatch (`23` vs `29` rows), stale `README.md` (`RPT-000..RPT-008`), and `"30"` vs `"29"` ledger count mismatch. All `14` items were resolved across bounded repair passes and verified on the full rerun over all active repo `.md` files (`196` excluding `.agents/`), `79` vault notes (`75` active + `4` skipped templates), `.base`, `.canvas`, and `.obsidian/*.json` files with `0` Python files inside `src/`, `tests/`, or `experiments/`.

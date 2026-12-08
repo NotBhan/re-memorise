@@ -1,6 +1,6 @@
 # `01` — Verified Literature Ledger (`P00` Reconciliation)
 
-> **Purpose:** Primary-source verified bibliography covering all 23 works audited in `P00`. Replaces any unverified secondary claims (including the rejected Deep Research report). Every record below lists exact verified authors, venues, identifiers, core equations/mechanisms, and audit status.
+> **Purpose:** Primary-source verified bibliography containing all 29 verified ledger rows (`LIT-01`–`LIT-14`, `LIT-17`–`LIT-30` including `LIT-07a`/`LIT-07b`, spanning 34 individual primary papers/technical releases; secondary reviews `LIT-15` and `LIT-16` appear in `LITERATURE_INDEX.md`, making 31 indexed IDs total). Replaces any unverified secondary claims (including the rejected Deep Research report). Every record below lists exact verified authors, venues, identifiers, core equations/mechanisms, and audit status.
 
 | ID | Verified Title | Exact Primary Authors | Venue & Year | Verified Identifier | Audit Status | Audit File |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |

@@ -16,7 +16,7 @@
 | **`P00.2`** | Continual learning foundations (forgetting, A-GEM, plasticity loss) | `docs/foundations/continual_learning.md`, `RPT-002` | **Verified Draft** |
 | **`P00.3`** | Latent representation & predictive mathematical operationalization | `latent_representations.md`, `p00_metric_operationalization.md`, `RPT-003` | **Verified Draft** |
 | **`P00.4`** | Memory, DeltaNet, Titans App C, Hope CMS, predictive coding, Hopfield | `neural_memory.md`, `state_dynamics.md`, `associative_memory.md`, `RPT-004` | **Verified Draft** |
-| **`P00.5`** | Comparative architecture matrix (14 systems) & 3-way paper audits | `docs/literature/COMPARATIVE_MATRIX.md`, `docs/literature/papers/*`, `RPT-005` | **Verified Draft** |
+| **`P00.5`** | Comparative architecture matrix (`18` systems) & 3-way paper audits | `docs/literature/COMPARATIVE_MATRIX.md`, `docs/literature/papers/*`, `RPT-005` | **Verified Draft** |
 | **`P00.6`** | Gap validation, hypotheses, 11-part `E00.1`–`E00.6` protocols & calibration | `RESEARCH_GAPS.md`, `HYPOTHESES.md`, `Research Questions/RQ-*/E00_*.md`, `RPT-006` | **Verified Draft** |
 
 ---
@@ -31,14 +31,14 @@ Summary: **1 Accepted**, **5 Frozen (`ADR-009`)**, **5 Verified/Drafted (Pending
 | 1 | Research charter reviewed and frozen | [`CHARTER.md`](CHARTER.md) | **FROZEN (`v1.0`, `ADR-009`)** |
 | 2 | Central research question formally defined | [`RESEARCH_QUESTIONS.md`](RESEARCH_QUESTIONS.md) & `Research Questions/CRQ...` | **FROZEN (`v1.0`, `ADR-009`)** |
 | 3 | Research hypotheses operationalized (`H1`–`H6`) | [`HYPOTHESES.md`](HYPOTHESES.md) & `p00_metric_operationalization.md` | **Calibration Rules FROZEN (`v1.0`, `ADR-009`)** |
-| 4 | Literature review covers all 7 major research areas | `docs/foundations/*` & `docs/literature/papers/*` (30 primary works indexed) | **Verified (`RPT-011`, `RPT-012`)** |
+| 4 | Literature review covers all 7 major research areas | `docs/foundations/*` & `docs/literature/papers/*` (`29` verified ledger rows / `31` indexed works) | **Verified (`RPT-011`, `RPT-012`, `RPT-013 §5.3`)** |
 | 5 | Comparative architecture matrix completed | [`COMPARATIVE_MATRIX.md`](literature/COMPARATIVE_MATRIX.md) & [`ARCHITECTURE_CLASSIFICATION.md`](literature/ARCHITECTURE_CLASSIFICATION.md) | **Verified** |
 | 6 | Research gaps reviewed against existing literature | [`RESEARCH_GAPS.md`](RESEARCH_GAPS.md) & `RPT-006`, `RPT-009` | **Verified** |
 | 7 | Mathematical vocabulary & metric operationalization documented | `RPT-003` & [`p00_metric_operationalization.md`](specifications/p00_metric_operationalization.md) | **FROZEN (`v1.0`, `ADR-009`)** |
 | 8 | Baseline families identified (`BL-01`–`BL-05`) | [`p00_baseline_and_evaluation_spec.md`](specifications/p00_baseline_and_evaluation_spec.md) | **Verified** |
 | 9 | Evaluation metrics & 11-part `E00.1`–`E00.6` protocols specified | `Research Questions/RQ-*/E00_*.md`, `p00_metric_operationalization.md`, & [`p00_synthetic_task_schemas.md`](specifications/p00_synthetic_task_schemas.md) | **Calibration FROZEN (`ADR-009`); Schemas Drafted** |
 | 10 | Compute feasibility assessment completed | [`p00_compute_feasibility.md`](specifications/p00_compute_feasibility.md) | **Accepted (`AMD Ryzen 7 5800H` verified)** |
-| 11 | Research limitations & unresolved questions documented | `RPT-008`, `RPT-010`, `RPT-013`, & `Research Questions/*/open_questions.md` | **Verified** |
+| 11 | Research limitations & unresolved questions documented | `RPT-008`, `RPT-010`, `RPT-013 §3` & `§5`, & `Research Questions/*/open_questions.md` | **Verified** |
 | 12 | P00 foundation report accepted | [`RPT-008`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-008_P00_Completion_Gate_Assessment.md) | **Pending Final Review (`P01` Locked)** |
 
 ---

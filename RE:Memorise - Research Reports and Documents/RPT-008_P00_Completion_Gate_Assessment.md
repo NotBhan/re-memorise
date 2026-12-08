@@ -11,7 +11,7 @@
 
 - **Accepted (`1 / 12`):** `#10` Compute Feasibility (`AMD Ryzen 7 5800H`, 16 threads, `14 GiB` RAM, Python `3.14.10`, CPU-only confirmed).
 - **FROZEN (`5 / 12`, per `ADR-009`):** `#1` Research Charter, `#2` Central Research Question (`CRQ` + `RQ-01`–`RQ-08`, with `RQ-09` deferred per `ADR-008`), `#3` Hypotheses Calibration Rules (`H1`–`H6`; five-property audit in `RPT-013 §1`), `#7` Mathematical Vocabulary & Metric Operationalization, `#9` `E00.1`–`E00.6` Pre-Registered Calibration Rules (`p00_synthetic_task_schemas.md` drafted for owner review).
-- **Verified / Drafted (`5 / 12`, Ready for Final Gate Review):** `#4` Literature Coverage (`30` primary works indexed in `VERIFIED_LITERATURE_LEDGER.md`, `RPT-011`, `RPT-012`), `#5` Comparative Matrix & Classification (`18` rows in `COMPARATIVE_MATRIX.md` + `ARCHITECTURE_CLASSIFICATION.md`), `#6` Research Gaps (`GAP-01`–`GAP-05`), `#8` Baseline Families (`BL-01`–`BL-05` reconciled in `RPT-013 §2`), `#11` Limitations & Unresolved Questions (incl. `RPT-013 §3` open items).
+- **Verified / Drafted (`5 / 12`, Ready for Final Gate Review):** `#4` Literature Coverage (`29` verified primary ledger rows / `31` indexed works in `LITERATURE_INDEX.md`, `VERIFIED_LITERATURE_LEDGER.md`, `RPT-011`, `RPT-012`), `#5` Comparative Matrix & Classification (`18` rows in `COMPARATIVE_MATRIX.md` + `ARCHITECTURE_CLASSIFICATION.md`), `#6` Research Gaps (`GAP-01`–`GAP-05`), `#8` Baseline Families (`BL-01`–`BL-05` reconciled in `RPT-013 §2`), `#11` Limitations & Unresolved Questions (incl. `RPT-013 §3` & `§5` audit items).
 - **Pending Final Acceptance (`1 / 12`):** `#12` Formal P00 Acceptance Decision (**P00 Gate remains UNACCEPTED; `src/` remains FROZEN for final owner review**).
 
 > **Audit Principle:** `P01` **must not** begin until the project owner reviews and freezes `CHARTER.md`, `RPT-008`, and the pre-registered `E00.1`–`E00.6` protocols.
@@ -25,15 +25,15 @@
 | 1 | **Research charter reviewed and frozen** | **FROZEN (`ADR-009`)** | `CHARTER.md v1.0` frozen with 3-form learning separation (`ADR-006`). |
 | 2 | **Central research question formally defined** | **FROZEN (`ADR-009`)** | `CRQ` + `RQ-01`..`RQ-08` mapped cleanly; `RQ-09` deferred beyond `P00` (`ADR-008`). |
 | 3 | **Research hypotheses operationalized (`H1`–`H6`)** | **FROZEN (`ADR-009` Calibration)** | Individual 5-property audit completed (`RPT-013 §1`); exact numeric constants deferred to pilot `seeds 0–4`; `H6 ↔ E00.3` traceability note open for owner decision. |
-| 4 | **Literature review covers all 7 major areas** | **Verified** | 30 primary works verified across `VERIFIED_LITERATURE_LEDGER.md`, `RPT-011`, and `RPT-012` (incl. `GLM-5.4`, `LaCT`, `CogNGen`, `Titans`, `Hope`, `Dohare 2024`, `Engram`, `TTT-KV`, `Salvatori PC`, `A-GEM`, `DER++`, `SI`, `EWC`). |
+| 4 | **Literature review covers all 7 major areas** | **Verified** | `29` verified primary ledger rows (`31` indexed IDs across `VERIFIED_LITERATURE_LEDGER.md`, `LITERATURE_INDEX.md`, `RPT-011`, `RPT-012`, incl. `GLM-5.4`, `LaCT`, `CogNGen`, `Titans`, `Hope`, `Dohare 2024`, `Engram`, `TTT-KV`, `Salvatori PC`, `A-GEM`, `DER++`, `SI`, `EWC`). |
 | 5 | **Comparative architecture matrix completed** | **Verified** | 18 rows in `COMPARATIVE_MATRIX.md` + `ARCHITECTURE_CLASSIFICATION.md` mapped across all 10 Charter axes. |
 | 6 | **Research gaps reviewed against literature** | **Verified** | `GAP-01`–`GAP-05` documented (`RPT-009`, `RPT-010`) with explicit novelty caveat on `GAP-03` (`Hope` CMS). |
 | 7 | **Mathematical vocabulary & operationalization** | **FROZEN (`ADR-009`)** | `RPT-003` + `p00_metric_operationalization.md` define all 8 required metrics, measurement procedures, and MPME formulas. |
 | 8 | **Baseline families identified** | **Verified** | `BL-01`–`BL-05` reconciled in `RPT-013 §2` with `Engram`, `TTT-KV`, `UT`, `EWC`, `SI`, `A-GEM`, `DER++`, and `CBP` under strict parameter & mutable-byte parity. |
-| 9 | **Evaluation metrics & protocols specified** | **Calibration FROZEN / Schemas Drafted** | All 6 `E00` protocols contain all 11 required components under frozen `ADR-009` rules; deterministic I/O schemas drafted in `p00_synthetic_task_schemas.md` for owner review. |
+| 9 | **Evaluation metrics & protocols specified** | **Calibration FROZEN / Schemas Drafted** | All 6 `E00` protocols contain all 11 required components under frozen `ADR-009` rules; hardened deterministic I/O schemas (`model_input`/`verifier_oracle` split, fresh-reload & anti-shortcut controls) drafted in `p00_synthetic_task_schemas.md` for owner review. |
 | 10 | **Compute feasibility assessment completed** | **Accepted** | Verified on local CPU workstation (`p00_compute_feasibility.md`). |
-| 11 | **Limitations & unresolved questions documented** | **Verified** | Tracked below, in `RPT-013 §3`, and in `Research Questions/*/open_questions.md`. |
-| 12 | **P00 foundation report accepted** | **Pending (`UNACCEPTED`)** | **P01 remains LOCKED / `Implementation Scope: FROZEN`** awaiting explicit project-owner acceptance after reviewing `RPT-013` and `p00_synthetic_task_schemas.md`. |
+| 11 | **Limitations & unresolved questions documented** | **Verified** | Tracked below, in `RPT-013 §3` & `§5`, and in `Research Questions/*/open_questions.md`. |
+| 12 | **P00 foundation report accepted** | **Pending (`UNACCEPTED`)** | **P01 remains LOCKED / `Implementation Scope: FROZEN`** awaiting explicit project-owner acceptance after reviewing `RPT-013` (`H6 ↔ E00.3`, seed wording, `N_nov`) and `p00_synthetic_task_schemas.md`. |
 
 ---
 
