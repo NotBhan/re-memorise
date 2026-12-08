@@ -2,7 +2,7 @@
 
 - **Document Status:** Draft for Owner Review (`P00 Stabilization`, `Day 001`, `2026-12-08`)
 - **Governing Baseline:** [`ADR-007`](../DECISIONS.md), [`ADR-008`](../DECISIONS.md), [`ADR-009`](../DECISIONS.md) (`CHARTER.md v1.0` and [`p00_metric_operationalization.md §3`](p00_metric_operationalization.md#3-pre-registered-calibration-rules-frozen-v10--2026-12-07-adr-007--adr-009) calibration rules frozen; **`P00` Gate UNACCEPTED**; **`Implementation Scope: FROZEN`**)
-- **Companion Reports:** [`RPT-013`](../../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-013_Day001_Hypotheses_Audit_and_E00_Task_Schemas.md), [`p00_baseline_and_evaluation_spec.md`](p00_baseline_and_evaluation_spec.md), [`p00_compute_feasibility.md`](p00_compute_feasibility.md)
+- **Companion Reports:** [`RPT-013`](../../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-013_Day001_Hypotheses_Audit_and_E00_Task_Schemas.md), [`p00_baseline_and_evaluation_spec.md`](p00_baseline_and_evaluation_spec.md), [`e00_5_h6_probe_fixture_spec.md`](e00_5_h6_probe_fixture_spec.md), [`p00_compute_feasibility.md`](p00_compute_feasibility.md)
 
 > **Phase-Gate Guard (`P00 Freeze`):** This specification defines deterministic synthetic input/output schemas, isolation boundaries, and negative-control transforms only. It does **not** authorize `P01` or permit `.py` source files inside `src/`, `tests/`, or `experiments/`.
 
@@ -75,7 +75,8 @@ To prevent symbolic labels, perturbation types (`contradiction` vs. `novelty`), 
     "meta_tags": {
       "band": "fast | med | slow",
       "shift_type": "none | abrupt | gradual",
-      "perturbation": "entrench | contradiction | confirmation | novelty"
+      "perturbation": "entrench | contradiction | confirmation | novelty",
+      "h6_regime": "none | unseen_comb | novel_prim_struct | novel_prim_ood | incomplete_seen | incomplete_unseen | cov_shift_seen"
     }
   }
 }
@@ -96,6 +97,7 @@ Every query or evaluation checkpoint logs one unbundled record (never collapsed 
   "step_idx": 42,
   "query_id": "q_0042",
   "split_tag": "complete | incomplete | target_rev | target_keep | novel | bridge_2hop | unseen_comp | invariant | shift | unseen_or_incomplete",
+  "probe_subregime": "none | unseen_comb | novel_prim_struct | novel_prim_ood | incomplete_seen | incomplete_unseen | cov_shift_seen",
   "pred_class": 11,
   "target_class": 11,
   "is_correct": true,
@@ -172,7 +174,7 @@ Every query or evaluation checkpoint logs one unbundled record (never collapsed 
 
 ### 3.5 `E00.5`: Continual Learning Under Abrupt and Gradual Distribution Shifts
 
-- **Links & Properties:** Tests `H5` (`RQ-05`, `RQ-08`). `H6` is **Conditional (`ADR-010`)**: standard `E00.5` permutation-shift and gradual bit-flip tracking probe stability-plasticity and adaptation, not `H6` unseen/incomplete generalization. Direct `H6` evidence in `E00.5` requires all four `ADR-010` preconditions: *(a)* checkpoint sweeps ($t \in \{50, 200, 500, 1000, 2000\}$) evaluate explicit held-out unseen combinations or incomplete/masked input cues (`obs_mask_f32`) bound to `T_inv`; *(b)* matched parameter-parity nonpersistent controls (`BL-01` and `BL-05`) run on the exact same probes; *(c)* probed unseen/incomplete items receive zero training/adaptation steps; and *(d)* metrics report under isolated `split_tag = "unseen_or_incomplete"` separate from `T_shift` tracking ($a_{t,t}$, `FWT`).
+- **Links & Properties:** Tests `H5` (`RQ-05`, `RQ-08`). `H6` is **Conditional (`ADR-010`)**: standard `E00.5` permutation-shift and gradual bit-flip tracking probe stability-plasticity and adaptation, not `H6` unseen/incomplete generalization. Direct `H6` evidence in `E00.5` requires all four `ADR-010` preconditions: *(a)* checkpoint sweeps ($t \in \{50, 200, 500, 1000, 2000\}$) evaluate explicit held-out unseen combinations or incomplete/masked input cues (`obs_mask_f32`) bound to `T_inv`; *(b)* matched parameter-parity nonpersistent controls (`BL-01` and `BL-05`) run on the exact same probes; *(c)* probed unseen/incomplete items receive zero training/adaptation steps (`N_adapt = 0` via isolated pre-checkpoint state snapshot replay); and *(d)* metrics report under isolated `split_tag = "unseen_or_incomplete"` plus unbundled `probe_subregime` separate from `T_shift` tracking ($a_{t,t}$, `FWT`). Deterministic four-regime generation rules, per-slice masking margins, and anti-leakage checks are specified in [`e00_5_h6_probe_fixture_spec.md`](e00_5_h6_probe_fixture_spec.md) (`Draft, Pending Owner Review`; `H6` stays **Conditional** until ratified).
 - **Generator Spec ([`E00_5_distribution_shift_protocol.md`](../../Research%20Questions/RQ-05%20-%20Stability-Plasticity%20and%20Knowledge%20Preservation/E00_5_distribution_shift_protocol.md)):**
   - Pilot horizon $T_{\max} = 200$ (`seeds 0–4`) and confirmatory $T_{\max} \in \{500, 1000, 2000\}$ (`seeds 5–14`), mixing **Core Invariant ($\mathcal{T}_{\text{inv}}$)** ($t \in [1, 20]$, read-only probes at $t \in \{50, 200, 500, 1000, 2000\}$) and **Non-Stationary Shifting ($\mathcal{T}_{\text{shift}}$)** (abrupt permutations every $K_{\text{abrupt}}$ tasks + Dohare-style gradual bit-flip drift).
   - **Plasticity Loss vs. Distribution Mismatch / Under-Adaptation Separation:** Every shift tick grants an identical fixed adaptation budget $N_{\text{adapt}}$ steps. At each checkpoint $t$, evaluate a **Fresh-Init Single-Task Control** (identical model topology and $N_{\text{adapt}}$ steps trained freshly on $\mathcal{T}_{\text{shift}}(t)$ alone). Secular **loss of plasticity** is confirmed only when the Fresh-Init reference solves $\mathcal{T}_{\text{shift}}(t)$ while the continual learner degrades in $a_{t,t}$ alongside declining effective feature rank and rising dead-unit fraction (`<1%` active rate).
@@ -196,8 +198,8 @@ Every query or evaluation checkpoint logs one unbundled record (never collapsed 
 
 | Item | Current State | Pending Decision Before `P01` |
 | :--- | :--- | :--- |
-| Deterministic schemas (`E00.1`–`E00.6`) | Sections 1–3 complete ($d_{\text{obs}} = 64$, `model_input`/`verifier_oracle` split, fresh-reload check, zero invented thresholds) | Final owner review under Gate Item `#9` |
-| `H6` ↔ `E00.3` linkage | **Resolved (`ADR-010` Option B):** `E00.3` tests strictly `H5` (`N_nov` contrast only); `E00.5` holds `H6` **Conditional** on 4 preconditions `(a)–(d)` | Specify & ratify `E00.5` `H6` probe fixtures if pursuing `H6` in `E00.5`; future separate ADR if editing frozen `HYPOTHESES.md` |
+| Deterministic schemas (`E00.1`–`E00.6`) | Sections 1–3 specified ($d_{\text{obs}} = 64$, `model_input`/`verifier_oracle` split, fresh-reload check, zero invented thresholds); `E00.5 H6` probe fixture spec drafted in [`e00_5_h6_probe_fixture_spec.md`](e00_5_h6_probe_fixture_spec.md) | Final Gate `#9` fixture ratification (`E00.5 H6` draft + pending Step 2 `E00.3 N_nov`), while keeping execution readiness `No` until implementation is separately authorized |
+| `H6` ↔ `E00.3` linkage | **Resolved (`ADR-010` Option B):** `E00.3` tests strictly `H5` (`N_nov` contrast only); `E00.5` holds `H6` **Conditional** on 4 preconditions `(a)–(d)` | Owner review & ratification of [`e00_5_h6_probe_fixture_spec.md`](e00_5_h6_probe_fixture_spec.md); future separate ADR if editing frozen `HYPOTHESES.md` |
 | Seed wording vs. World IDs | **Aligned (`ADR-010`):** `5 pilot (0–4)` + `10 confirmatory (5–14)` across specs (`world_ids 0–99` / `100–124` / `125–149`); power caveat retained | Preserved (no change to `ADR-009`) |
 | `E00.3` novel-fact count $N_{\text{nov}}$ | **Deferred (`ADR-010`):** Strictly symbolic `[PENDING OWNER FIXTURE DECISION]` with 5 statistical design criteria in `§3.3` | Set exact per-episode $N_{\text{nov}}$ prior to `P01` fixture lock |
 | `P00` Completion Gate (`#12`) | **UNACCEPTED / `Implementation Scope: FROZEN`** | Owner acceptance after `N_nov`, optional `E00.5` `H6` fixtures, and full 12-item review |
