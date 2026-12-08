@@ -24,8 +24,10 @@ tags:
 - `[SYNCED]` Updated `RPT-008`, `docs/RESEARCH_STATUS.md`, [[P00 Completion Gate]], and [[E00 Experimental Suite Overview]].
 - `[AUDITED]` Executed bounded 3-pass Loopy review over `d873d04`: split `model_input`/`verifier_oracle`, removed leaky phase/shift/repetition fields from model inputs, restored `dst_entity_proj` in `E00.4`, added `Edge-Swap` (`E00.2`), `Fresh-Init Single-Task` (`E00.5`), orthogonal $Q_{\text{mix}}$ (`E00.6`), and fresh-instance boundary reload verification; added `RPT-013 §5` (`H6 ↔ E00.3` Options A/B, Seed-vs-World axes, `N_nov` rubric, Day 2 audit log); reconciled `29` verified primary ledger rows (`31` indexed works) across ledger, gate docs, `README.md`, and [[H5 Retention-Adaptation Balance]] / [[H6 Generalization to Unseen Incomplete Inputs]].
 - `[VERIFIED]` Re-verified the pasted external draft report against live primary records and corrected repository citation gaps (`Mamba` `ICLR 2024` -> `COLM 2024`, `GLM-4.5` `arXiv:2508.06471` + `GLM-4.6` `355B`/`~357B`, `DeepSeek-R1` *Nature* `10.1038/s41586-025-09422-z`, `TTT-KV Binding` `ICML 2026`, `LaCT` `arXiv:2505.23884`, `CogNGen` `arXiv:2204.00619`, expanded `RPT-009 §1`).
+- `[REFINED]` Separated epistemic verification tiers in `VERIFIED_LITERATURE_LEDGER.md` (`Metadata Verified`, `Primary Text Accessed`, `Methods & Eqns Reviewed`, `Relevance Assessed`), marked `GLM-5.4` provisional, added `PMLR 306`, removed class-balance framing from `N_nov` `AUROC` criteria, added seed power caveats, and flagged `H6 ↔ E00.5` conditional status while keeping `P00` **UNACCEPTED**.
 
 ## Next Actions (Owner Review Before Gate Acceptance)
-- [ ] Owner review of `RPT-013` and `docs/specifications/p00_synthetic_task_schemas.md`
-- [ ] Resolve `H6 ↔ E00.3` linkage, line 24 seed wording, and exact `E00.3` `N_nov` sample count
-- [ ] Explicit owner sign-off on [[P00 Completion Gate]] item `#12` before unlocking `src/` for `P01`
+- [ ] Step 1: Decide `H6 ↔ E00.3` Option A vs. B (with Option B + `E00.5` qualification provisional preference)
+- [ ] Step 2: Authorize `p00_baseline_and_evaluation_spec.md` line 24 seed wording alignment under `ADR-009`
+- [ ] Step 3: Finalize `E00.3 N_nov` from the 5 experimental-design criteria (not AUROC class balancing)
+- [ ] Step 4–5: Review all 12 criteria in [[P00 Completion Gate]] before considering acceptance (keep `P01` locked)

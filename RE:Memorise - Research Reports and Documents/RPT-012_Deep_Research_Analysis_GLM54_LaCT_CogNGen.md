@@ -21,8 +21,8 @@ The submitted note correctly recognizes that no surveyed system unifies cross-se
 
 ## 2. Primary Verification of Newly Surfaced Systems (`LIT-28` – `LIT-30`)
 
-### A. `GLM-5.4` (Zhipu AI, Nov 23, 2026) — Loop Transformer Depth Trick
-- **Verified Mechanism:** Adapts a ~750B `GLM-5` backbone by executing a 28-layer middle block through **two iterative loops** per forward pass using per-token progressive gates and reused sparse KV caches (`1M` token context).
+### A. `GLM-5.4` (Zhipu AI, Nov 23, 2026) — Loop Transformer Depth Trick (**Provisional — Vendor Release Only**)
+- **Provisional Mechanism (Vendor Announcements Only; No Formal Technical Paper):** Vendor releases and cloud model cards (Z.ai, Amazon Bedrock) describe adapting a ~750B `GLM-5` backbone by executing a 28-layer middle block through **two iterative passes** per forward pass (`1M` token context, `128K` output). Treated strictly as **provisional** until an official primary technical paper documents exact equations and gating details.
 - **RE:Memorise Classification:** Strictly **intra-prompt iterative depth** (weight-tied compute scaling akin to `Universal Transformer`, Dehghani et al. 2019). Carries **zero cross-session persistent state**, performs **zero inference-time weight updates**, and relies on autoregressive token output.
 
 ### B. `LaCT` (*Test-Time Training Done Right*, Zhang et al., MIT & Adobe, `arXiv:2505.23884`, 2025)

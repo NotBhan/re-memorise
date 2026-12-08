@@ -1,6 +1,6 @@
 # Paper Audit — *Test-Time Training with KV Binding Is Secretly Linear Attention* (`arXiv:2602.21204`)
 
-- **Citation:** Junchen Liu, Sven Elflein, Or Litany, Zan Gojcic, Ruilong Li. *Test-Time Training with KV Binding Is Secretly Linear Attention*. **ICML 2026** (`arXiv:2602.21204`, submitted Feb 24, 2026; v4 May 12, 2026).
+- **Citation:** Junchen Liu, Sven Elflein, Or Litany, Zan Gojcic, Ruilong Li. *Test-Time Training with KV Binding Is Secretly Linear Attention*. **ICML 2026** (`PMLR 306:76116–76135`, `arXiv:2602.21204`, submitted Feb 24, 2026; v4 May 12, 2026; [PMLR](https://proceedings.mlr.press/v306/liu26ai.html)).
 
 ## 1. Methodological Contribution
 - Analyzes Test-Time Training (TTT) layers that adapt fast inner weights via key-value binding loss during sequence processing.

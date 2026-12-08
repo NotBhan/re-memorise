@@ -31,7 +31,7 @@ Summary: **1 Accepted**, **5 Frozen (`ADR-009`)**, **5 Verified/Drafted (Pending
 | 1 | Research charter reviewed and frozen | [`CHARTER.md`](CHARTER.md) | **FROZEN (`v1.0`, `ADR-009`)** |
 | 2 | Central research question formally defined | [`RESEARCH_QUESTIONS.md`](RESEARCH_QUESTIONS.md) & `Research Questions/CRQ...` | **FROZEN (`v1.0`, `ADR-009`)** |
 | 3 | Research hypotheses operationalized (`H1`–`H6`) | [`HYPOTHESES.md`](HYPOTHESES.md) & `p00_metric_operationalization.md` | **Calibration Rules FROZEN (`v1.0`, `ADR-009`)** |
-| 4 | Literature review covers all 7 major research areas | `docs/foundations/*` & `docs/literature/papers/*` (`29` verified ledger rows / `31` indexed works) | **Verified (`RPT-011`, `RPT-012`, `RPT-013 §5.3`)** |
+| 4 | Literature review covers all 7 major research areas | `docs/foundations/*` & `VERIFIED_LITERATURE_LEDGER.md` (`29` rows / `31` indexed IDs, epistemic tiers separated) | **Verified (`RPT-011`–`RPT-013`)** |
 | 5 | Comparative architecture matrix completed | [`COMPARATIVE_MATRIX.md`](literature/COMPARATIVE_MATRIX.md) & [`ARCHITECTURE_CLASSIFICATION.md`](literature/ARCHITECTURE_CLASSIFICATION.md) | **Verified** |
 | 6 | Research gaps reviewed against existing literature | [`RESEARCH_GAPS.md`](RESEARCH_GAPS.md) & `RPT-006`, `RPT-009` | **Verified** |
 | 7 | Mathematical vocabulary & metric operationalization documented | `RPT-003` & [`p00_metric_operationalization.md`](specifications/p00_metric_operationalization.md) | **FROZEN (`v1.0`, `ADR-009`)** |

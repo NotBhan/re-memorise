@@ -21,6 +21,6 @@ linked_rqs:
 
 # Deep Research Additions (`GLM-5.4`, `LaCT`, `CogNGen`)
 
-- **`GLM-5.4` (Zhipu AI, Nov 2026):** Loops a 28-layer block twice from a ~750B GLM-5 base with per-token gating and sparse KV cache reuse. Strictly intra-prompt depth refinement; zero cross-session memory.
+- **`GLM-5.4` (Zhipu AI, Nov 2026 — *Provisional, Vendor Docs Only*):** Vendor releases describe looping a 28-layer block twice from a ~750B base (`1M` context); architecture details remain provisional pending a primary technical paper. Strictly intra-prompt depth refinement; zero cross-session memory.
 - **`LaCT` (`Zhang et al., 2025`, `arXiv:2505.23884`):** Large-chunk (`2K–1M` tokens) test-time fast-weight training up to ~40% of parameters using `Muon`; discards fast weights across independent sessions.
 - **`CogNGen` (`Ororbia & Kelly`, `arXiv:2204.00619`):** Predictive coding (`NGC`) + hyperdimensional/VSA episodic-procedural memory achieving single-trial recall on small synthetic grid/maze tasks (`ADR-002` relevant).
