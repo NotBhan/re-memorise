@@ -25,6 +25,7 @@
 | **`RPT-014`** | *`E00.5` `H6` Probe-Fixture Ratification Review & Owner Decision Packet* | Ratification Review | Pending Owner Approval | [RPT-014](RPT-014_E00_5_H6_Fixture_Ratification_Review.md) |
 | **`RPT-015`** | *`E00.3` `N_nov` Sampling Hierarchy, Negative Hardness & AUROC Precision Analysis* | Fixture Analysis | Pending Owner Approval (`N_nov` Symbolic) | [RPT-015](RPT-015_E00_3_N_nov_Sampling_and_Precision_Analysis.md) |
 | **`RPT-016`** | *Independent Evidence-Based Audit of `RPT-008` (`#4, #5, #6, #8, #9, #11`)* | Gate Audit | `HOLD` Verdict (`Step 3`) | [RPT-016](RPT-016_RPT008_Independent_Evidence_Audit.md) |
+| **`RPT-017`** | *Controlled Evidence Reconciliation Pass (`Criterion #4, #5, #6, #8, #9, #11`)* | Reconciliation | Executed (`P00 HOLD` Preserved) | [RPT-017](RPT-017_Day002_Controlled_Evidence_Reconciliation.md) |
 
 ---
 

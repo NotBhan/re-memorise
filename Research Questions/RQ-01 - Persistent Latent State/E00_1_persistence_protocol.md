@@ -6,12 +6,13 @@
 4. **Data Generation Procedure:** Seeded synthetic sampler generates conflict-free triples per episode; inserts $G \in \{0, 5, 20, 50\}$ distractor sessions containing orthogonal random-entity observations from a disjoint symbol pool $\mathcal{E}_{\text{dist}}$.
 5. **Training & Evaluation Separation:**
    - Outer transition parameters $(\theta, \phi, \psi)$ are meta-trained/calibrated on **Training Worlds** (`world_ids 0–99`).
-   - Evaluation runs strictly on **Held-Out Worlds** (`world_ids 100–149`) with zero shared entities or attribute mappings.
+   - Evaluation runs strictly on **Held-Out Worlds** (`world_ids 100–149`) with zero shared entities or attribute mappings; under `ADR-007` and draft [`p00_synthetic_task_schemas.md §1.1`](../../docs/specifications/p00_synthetic_task_schemas.md) (`Pending Gate #9`), `100–124` maps to Pilot Calibration (`seeds 0–4`) and `125–149` maps to Confirmatory Evaluation (`seeds 5–14`).
    - **Hard Boundary Rule:** Between $\mathcal{S}_1$, distractors, and $\mathcal{S}_{\text{probe}}$, all input buffers and non-persistent activations are zeroed; only $(z_t, M_t)$ carries forward.
-6. **Baselines:** `BL-01` (Stateless), `BL-02` (GRU / Selective-SSM recurrent state), `BL-03` (External KV slot bank matched in persistent float32 bytes).
+6. **Baselines:** `BL-01` (Stateless), `BL-02` (GRU / Selective-SSM / `DeltaNet` recurrent state), `BL-03` (External KV slot bank matched in persistent float32 bytes, plus `Engram`-style static lookup negative control per `ADR-008` / `RPT-013 §2`).
 7. **Negative Controls:**
    - **State-Scramble Control:** Randomly permute $(z_t, M_t)$ at session boundary to confirm gains require structured state rather than capacity/bias leakage.
    - **Distractor-Only Control:** Omit $\mathcal{S}_1$ entirely to confirm $\mathcal{S}_{\text{probe}}$ cannot be guessed from distractor statistics.
+   - *(Draft Schema Guard Pending Gate `#9`:* `p00_synthetic_task_schemas.md §3.1` adds a per-world Hadamard/equiangular codebook margin check `max |<u_i, u_j>| <= 0.35` alongside `64d` observation vectors.)*
 8. **Random Seeds:** Pilot calibration `seeds 0–4`; confirmatory evaluation `seeds 5–14` ($N=10$ confirmatory seeds).
 9. **Metrics:** $\Delta_{\text{persist}}(G)$, State Consistency $C_{\text{state}}(G)$, State Efficiency (bits/KB), Predictive Accuracy on incomplete cues (`p00_metric_operationalization.md`).
 10. **Falsification Criteria:** `H1` is falsified if $\Delta_{\text{persist}}(G) \le \delta_{\text{persist}}$ for $G \ge 20$ (collapsing to `BL-01` or state-scramble control). `H6` is falsified if incomplete-cue accuracy fails to beat `BL-01`.
