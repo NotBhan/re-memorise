@@ -11,10 +11,10 @@ This directory holds the **authoritative governance documents, scientific founda
 | [`HYPOTHESES.md`](HYPOTHESES.md) | H1–H6 falsifiable hypotheses & methodological rules | `research/hypotheses/H1_to_H6_registry.md` |
 | [`RESEARCH_GAPS.md`](RESEARCH_GAPS.md) | GAP-01–GAP-05 candidate gaps & novelty caveats | `RE:Memorise - Obsidian Vault/RE:Memorise/02 - Hypotheses & Gaps/` |
 | [`DECISIONS.md`](DECISIONS.md) | Append-only architectural & research decisions (ADR-000+) | `RE:Memorise - Obsidian Vault/RE:Memorise/00 - Governance & Charter/` |
-| [`RESEARCH_STATUS.md`](RESEARCH_STATUS.md) | Live P00 work-package status & 12-item P00 Completion Gate | `RE:Memorise - Research Reports and Documents/RPT-008_P00_Completion_Gate_Assessment.md` |
+| [`RESEARCH_STATUS.md`](RESEARCH_STATUS.md) | Live P00 work-package status & 12-item P00 Completion Gate | `RE:Memorise - Research Reports and Documents/RPT-008_P00_Completion_Gate_Assessment.md`, `RPT-018_P00_Gate12_Owner_Decision_Packet.md` |
 | [`foundations/`](foundations/) | 7 domain synthesis modules (`P00.1`–`P00.4`) | `RE:Memorise - Research Reports and Documents/RPT-001`..`RPT-004` |
 | [`literature/`](literature/) | `LITERATURE_INDEX.md`, `VERIFIED_LITERATURE_LEDGER.md`, `COMPARATIVE_MATRIX.md`, `ARCHITECTURE_CLASSIFICATION.md`, `papers/` | `RE:Memorise - Obsidian Vault/RE:Memorise/04 - Literature/` |
-| [`specifications/`](specifications/) | P00 master spec, baseline/evaluation spec, metric operationalization, synthetic task schemas, `E00.5 H6` probe fixture spec (draft), compute feasibility | `RE:Memorise - Research Reports and Documents/RPT-006`, `RPT-013` |
+| [`specifications/`](specifications/) | P00 master spec, baseline/evaluation spec, metric operationalization, synthetic task schemas, `E00.5 H6` probe fixture spec (draft), compute feasibility | `RE:Memorise - Research Reports and Documents/RPT-006`, `RPT-013`–`RPT-018` |
 
 ## Maintenance Rules
 

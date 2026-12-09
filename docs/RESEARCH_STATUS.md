@@ -1,8 +1,8 @@
 # RE:Memorise — Research Status, Traceability & P00 Completion Gate
 
-> **Last Updated:** 2026-12-09 (`Day 002` / Day 3 Step 3.5 `RPT-017` Controlled Evidence Reconciliation -> `P00` Remains `HOLD`)  
-> **Active Phase:** `P00: Scientific Foundation` (`P00.0` Established; `P00.1`–`P00.6` Reconciled, Owner Decisions Pending)  
-> **P00 Gate:** **UNACCEPTED (`HOLD` per `RPT-016` & `RPT-017`: Owner Decisions on `#9` Fixtures/Drafts & `#4`/`#8` Scope Pending)**  
+> **Last Updated:** 2026-12-09 (`Day 002` / Day 3 Step 4 Decision Packet `RPT-018` -> `HOLD` Recommended)  
+> **Active Phase:** `P00: Scientific Foundation` (`P00.0` Established; `P00.1`–`P00.6` Reconciled; Gate `#12` Decision-Ready)  
+> **P00 Gate:** **UNACCEPTED (`HOLD` Recommended via `RPT-018`: Owner Ballot `D1`..`D6` Pending)**  
 > **Implementation Scope:** **FROZEN (`src/` and `tests/` intentionally empty; separate authorization required even after any `P01` phase transition)**
 
 ---
@@ -24,7 +24,7 @@
 ## 2. P00 Completion Gate Checklist (12 Required Criteria)
 
 Maturity levels distinguish: **Drafted** → **Verified** → **Frozen** → **Accepted**.  
-Summary: **1 Accepted (`#10`)**, **4 Frozen (`ADR-009` / `ADR-010`: `#1, #2, #3, #7`)**, **3 Satisfied / Synchronized (`#5` 21-system inventory [`2` Abstract-Only, `0` Direct Validation]; `#6` caveats back-ported; `#11` stale framing updated)**, **3 Incomplete / Partial / Unratified (`#4, #8, #9` per `RPT-017`)**, **1 Pending (`#12`: `HOLD` / `P00` Gate UNACCEPTED; `P01` Locked; `Implementation Scope: FROZEN`)**. *(Counts sum to `12 / 12`.)*
+Summary: **1 Accepted (`#10`)**, **4 Frozen (`ADR-009` / `ADR-010`: `#1, #2, #3, #7`)**, **3 Satisfied / Synchronized (`#5` 21-system inventory [`2` Abstract-Only, `0` Direct Validation]; `#6` caveats back-ported; `#11` stale framing updated)**, **3 Incomplete / Partial / Unratified (`#4, #8, #9` per `RPT-017`)**, **1 Decision-Ready Pending Owner Vote (`#12`: `HOLD` Recommended via `RPT-018` / `P00` Gate UNACCEPTED; `P01` Locked; `Implementation Scope: FROZEN`)**. *(Counts sum to `12 / 12`.)*
 
 | # | Gate Criterion | Artifact Location | Maturity |
 | :---: | :--- | :--- | :---: |
@@ -39,7 +39,7 @@ Summary: **1 Accepted (`#10`)**, **4 Frozen (`ADR-009` / `ADR-010`: `#1, #2, #3,
 | 9 | Evaluation metrics, schemas & `E00.1`–`E00.6` fixtures | `Research Questions/RQ-*/E00_*.md`, [`p00_synthetic_task_schemas.md`](specifications/p00_synthetic_task_schemas.md), `e00_5_h6_probe_fixture_spec.md`, `RPT-014`, `RPT-015`, `RPT-017` | **Partial / Unratified (`RPT-017 §2`):** Child `ADR` drift fixed; `E00.3` `(a,b,c)` vs. `A_w` & `N_nov`, `RPT-014`, and `[Pending Gate #9]` draft controls await owner approval; exec readiness `No` |
 | 10 | Compute feasibility assessment completed | [`p00_compute_feasibility.md`](specifications/p00_compute_feasibility.md) | **Accepted (`AMD Ryzen 7 5800H`, Hardware Feasibility Only)** |
 | 11 | Research limitations & unresolved questions documented | `RPT-008`, `RPT-010`, `RPT-013`–`RPT-017`, `ADR-010`, & `Research Questions/*/open_questions.md` | **Satisfied (`Stale Framing Updated`):** `RQ-09` deferral header & `RQ-05` #3 draft note synced; unresolved questions preserved |
-| 12 | P00 foundation report accepted | [`RPT-008`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-008_P00_Completion_Gate_Assessment.md), [`RPT-016`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-016_RPT008_Independent_Evidence_Audit.md), & [`RPT-017`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-017_Day002_Controlled_Evidence_Reconciliation.md) | **Pending (`UNACCEPTED` / `HOLD` / `P01` Locked; `Implementation Scope: FROZEN`)** |
+| 12 | P00 foundation report accepted | [`RPT-008`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-008_P00_Completion_Gate_Assessment.md), [`RPT-016`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-016_RPT008_Independent_Evidence_Audit.md), [`RPT-017`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-017_Day002_Controlled_Evidence_Reconciliation.md), & [`RPT-018`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-018_P00_Gate12_Owner_Decision_Packet.md) | **Decision-Ready (`UNACCEPTED` / `HOLD` Recommended; `P01` Locked; `Implementation Scope: FROZEN`)** |
 
 ---
 

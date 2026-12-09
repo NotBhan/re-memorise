@@ -17,8 +17,8 @@ phase: P00-Foundation
 > [!abstract] Project Mission
 > **RE:Memorise** (*Refined Engine*) investigates whether a neural computational system can continuously learn from observations, maintain persistent latent representations, and perform inference directly through internal state evolution—without depending on autoregressive token prediction as its primary computational substrate.
 
-> [!warning] Active Phase Gate (`P00 — Scientific Foundation`)
-> **P00 Gate: UNACCEPTED (Pending Owner Authorization) | Implementation Scope: FROZEN (`ADR-000`):** No neural model implementation or training is authorized during `P00`. Complete and freeze all 12 criteria in [[P00 Completion Gate]] before unlocking `src/`.
+> [!warning] Active Phase Gate (`P00: Scientific Foundation`, Day 3 Closure)
+> **P00 Gate: UNACCEPTED (`HOLD` Recommended via `RPT-018`; Decision-Ready) | P01: LOCKED | Implementation Scope: FROZEN (`ADR-000`):** No neural model implementation or training is authorized during `P00`. Complete owner ballot `D1`..`D6` in `RPT-018` and [[P00 Completion Gate]] before `P01` unlocks; `src/` remains separately frozen even after `P01` transition.
 > **200-Day Goal (`2026-12-07` → `2027-06-25`):** Cover **≥ 4 of 8 Research Questions** rigorously on CPU (`AMD Ryzen 7 5800H`, 14 GiB RAM). See [[200-Day Research Plan]].
 
 ---

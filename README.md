@@ -1,9 +1,9 @@
 # RE:Memorise — Persistent Intelligence Through Continual Latent-State Evolution
 
 > **Parent Initiative:** Refined Engine (RE)  
-> **Current Phase:** `P00 — Scientific Foundation` (Active Milestone: `P00.0` Research Intake & Foundation Establishment)  
-> **Research Horizon:** 200 Real-Life Days (`2026-12-07` → `2027-06-25`) — Target: Rigorously establish and experimentally cover **≥ 4 of 8 Research Questions**  
-> **P00 Gate:** **UNACCEPTED (Pending)** | **Implementation Scope:** **FROZEN (`src/` intentionally empty during P00)** — No neural model implementation or training before P00 Completion Gate approval.  
+> **Current Phase:** `P00: Scientific Foundation` (`P00.0` Established; `P00.1..P00.6` Reconciled, Step 4 Decision-Ready)  
+> **Research Horizon:** 200 Real-Life Days (`2026-12-07` → `2027-06-25`), target to establish and test **>= 4 of 8 Research Questions**  
+> **P00 Gate:** **UNACCEPTED (`HOLD` Recommended via `RPT-018`)** | **P01:** **LOCKED** | **Implementation Scope:** **FROZEN (`src/` empty during P00; no model code or training before authorization)**  
 > **Verified Compute Environment:** CPU-first reproducibility (`AMD Ryzen 7 5800H`, 8 cores / 16 threads, 14 GiB RAM, Linux, Python 3.14.10, no discrete NVIDIA GPU).
 
 ---
@@ -39,7 +39,7 @@
 | **RQ-07** | Can persistent state evolution replace some functions handled via context reconstruction/retrieval? | **Tier 3 (Synthesis)** | Literature + Baseline Contrast | H1, H2, H4 | [`RQ-07`](Research%20Questions/RQ-07%20-%20State%20Evolution%20vs%20Context%20Retrieval/README.md) |
 | **RQ-08** | What computational and representational trade-offs emerge compared with token-centric systems? | **Tier 3 (Synthesis)** | Cross-Experiment Telemetry | H1–H6 | [`RQ-08`](Research%20Questions/RQ-08%20-%20Computational%20and%20Representational%20Trade-offs/README.md) |
 
-By Day 200 (`2027-06-25`), the program is structured to definitively cover **at least 4/8 RQs** (`RQ-01`, `RQ-02`, `RQ-04`, `RQ-05`) with theoretical foundations, pre-registered synthetic benchmarks (`E00.1`–`E00.6`), controlled baselines, and reproducible evidence—while advancing `RQ-03` and `RQ-06` into initial controlled probes. See [`RPT-007_200_Day_Research_Execution_Roadmap.md`](RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-007_200_Day_Research_Execution_Roadmap.md).
+By Day 200 (`2027-06-25`), the program is structured to definitively cover **at least 4/8 RQs** (`RQ-01`, `RQ-02`, `RQ-04`, `RQ-05`) with theoretical foundations, pre-registered synthetic benchmarks (`E00.1`–`E00.6`), controlled baselines, and reproducible evidence, while advancing `RQ-03` and `RQ-06` into initial controlled probes. See [`RPT-007_200_Day_Research_Execution_Roadmap.md`](RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-007_200_Day_Research_Execution_Roadmap.md).
 
 ---
 
@@ -61,7 +61,7 @@ re-memorise/
 │   ├── foundations/                                # 7 scientific foundation domain syntheses
 │   ├── literature/                                 # Literature index, verified ledger, comparative matrix & paper notes
 │   └── specifications/                             # P00 master spec, baseline/eval/metric/task schema specs, compute feasibility
-├── RE:Memorise - Research Reports and Documents/   # Formal numbered research reports (RPT-000..RPT-013)
+├── RE:Memorise - Research Reports and Documents/   # Formal numbered research reports (RPT-000..RPT-018)
 ├── Research Questions/                             # Dedicated folder per CRQ & RQ-01..RQ-08 with child docs
 ├── RE:Memorise - Obsidian Vault/RE:Memorise/       # Live Obsidian knowledge graph, .base views & canvas
 ├── research/                                       # Hypotheses trackers, BibTeX, math models, proposals
