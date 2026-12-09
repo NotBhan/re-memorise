@@ -1,8 +1,8 @@
 # RE:Memorise — Research Status, Traceability & P00 Completion Gate
 
-> **Last Updated:** 2026-12-09 (`Day 002` / Day 3 Step 1 `RPT-014` + Step 2 `RPT-015` Fixture Analyses)  
-> **Active Phase:** `P00 — Scientific Foundation` (`P00.0` Established; `P00.1`–`P00.6` Under Stabilization & Verification)  
-> **P00 Gate:** **UNACCEPTED (Step 1 `RPT-014` & Step 2 `RPT-015` Completed as Analytical Reviews; Pending Step 3 `RPT-008` Substance Audit & Owner Authorization)**  
+> **Last Updated:** 2026-12-09 (`Day 002` / Day 3 Step 3 `RPT-016` Independent Evidence Audit -> `HOLD`)  
+> **Active Phase:** `P00: Scientific Foundation` (`P00.0` Established; `P00.1`–`P00.6` Under Evidence Audit)  
+> **P00 Gate:** **UNACCEPTED (`HOLD` per `RPT-016`: Child Protocol Sync, Matrix Sync & Owner Decisions Pending)**  
 > **Implementation Scope:** **FROZEN (`src/` and `tests/` intentionally empty; separate authorization required even after any `P01` phase transition)**
 
 ---
@@ -24,22 +24,22 @@
 ## 2. P00 Completion Gate Checklist (12 Required Criteria)
 
 Maturity levels distinguish: **Drafted** → **Verified** → **Frozen** → **Accepted**.  
-Summary: **1 Accepted (`#10`)**, **4 Frozen (`ADR-009` / `ADR-010`: `#1, #2, #3, #7`)**, **1 Partial / Calibration Frozen, Not Execution-Ready (`#9`)**, **5 Verified/Ready (`#4, #5, #6, #8, #11`)**, **1 Pending Final Acceptance (`#12`: `P00` Gate UNACCEPTED; `P01` Locked; `Implementation Scope: FROZEN`)**. *(Note: Documentation-status totals do not establish scientific completeness or execution readiness.)*
+Summary: **1 Accepted (`#10`)**, **4 Frozen (`ADR-009` / `ADR-010`: `#1, #2, #3, #7`)**, **2 Satisfied With Caveats (`#6, #11`)**, **4 Incomplete / Contradictory Child Artifacts (`#4, #5, #8, #9` per `RPT-016`)**, **1 Pending (`#12`: `HOLD` / `P00` Gate UNACCEPTED; `P01` Locked; `Implementation Scope: FROZEN`)**. *(Audited directly against repository files in `RPT-016`.)*
 
 | # | Gate Criterion | Artifact Location | Maturity |
 | :---: | :--- | :--- | :---: |
 | 1 | Research charter reviewed and frozen | [`CHARTER.md`](CHARTER.md) | **FROZEN (`v1.0`, `ADR-009`)** |
 | 2 | Central research question formally defined | [`RESEARCH_QUESTIONS.md`](RESEARCH_QUESTIONS.md) & `Research Questions/CRQ...` | **FROZEN (`v1.0`, `ADR-009`)** |
 | 3 | Research hypotheses operationalized (`H1`–`H6`) | [`HYPOTHESES.md`](HYPOTHESES.md), [`DECISIONS.md` (`ADR-010`)](DECISIONS.md), & `p00_metric_operationalization.md` | **Calibration Rules FROZEN (`ADR-009`; `ADR-010` Option B)** |
-| 4 | Literature review covers all 7 major research areas | `docs/foundations/*` & `VERIFIED_LITERATURE_LEDGER.md` (`29` rows / `31` indexed IDs, epistemic tiers separated) | **Verified (`RPT-011`–`RPT-013`)** |
-| 5 | Comparative architecture matrix completed | [`COMPARATIVE_MATRIX.md`](literature/COMPARATIVE_MATRIX.md) & [`ARCHITECTURE_CLASSIFICATION.md`](literature/ARCHITECTURE_CLASSIFICATION.md) | **Verified** |
-| 6 | Research gaps reviewed against existing literature | [`RESEARCH_GAPS.md`](RESEARCH_GAPS.md) & `RPT-006`, `RPT-009` | **Verified** |
+| 4 | Literature review covers all 7 major research areas | `docs/foundations/*` & `VERIFIED_LITERATURE_LEDGER.md` (`29` rows / `31` IDs) | **Incomplete Evidence (`RPT-016`):** `7` areas & `5` full audits done; ~23 rows `Abstract/Partial`, `GLM-5.4` provisional |
+| 5 | Comparative architecture matrix completed | [`COMPARATIVE_MATRIX.md`](literature/COMPARATIVE_MATRIX.md) (`18` rows) & `ARCHITECTURE_CLASSIFICATION.md` (`19` rows) | **Incomplete / Sync Lag (`RPT-016`):** Misses `LaCT`/`CogNGen`/`GLM-5.4`/`GEM`/`DER++`/`SI`; Vault holds `11` rows |
+| 6 | Research gaps reviewed against existing literature | [`RESEARCH_GAPS.md`](RESEARCH_GAPS.md), `RPT-006`, `RPT-009`–`RPT-012` | **Satisfied With Caveats (`RPT-016`):** Back-port `TTT-KV`/`LaCT`/`CogNGen` notes into `RESEARCH_GAPS.md` |
 | 7 | Mathematical vocabulary & metric operationalization documented | `RPT-003` & [`p00_metric_operationalization.md`](specifications/p00_metric_operationalization.md) | **FROZEN (`v1.0`, `ADR-009`)** |
-| 8 | Baseline families identified (`BL-01`–`BL-05`) | [`p00_baseline_and_evaluation_spec.md`](specifications/p00_baseline_and_evaluation_spec.md) | **Verified** |
-| 9 | Evaluation metrics, schemas & `E00.1`–`E00.6` fixtures | `Research Questions/RQ-*/E00_*.md`, `p00_metric_operationalization.md`, [`p00_synthetic_task_schemas.md`](specifications/p00_synthetic_task_schemas.md), [`e00_5_h6_probe_fixture_spec.md`](specifications/e00_5_h6_probe_fixture_spec.md), `RPT-014`, & `RPT-015` | **Partial (Not Execution-Ready):** Calibration rules frozen (`ADR-009`); I/O schemas & leakage controls specified; `E00.5 H6` (`RPT-014`) & `E00.3 N_nov` (`RPT-015`, symbolic) analyzed pending joint owner ratification; execution readiness `No` |
+| 8 | Baseline families identified (`BL-01`–`BL-05`) | [`p00_baseline_and_evaluation_spec.md`](specifications/p00_baseline_and_evaluation_spec.md) & `RPT-013 §2` | **Incomplete Evidence (`RPT-016`):** Conceptual families mapped; operational `<= +/- 5%` sizing & child list sync pending |
+| 9 | Evaluation metrics, schemas & `E00.1`–`E00.6` fixtures | `Research Questions/RQ-*/E00_*.md`, [`p00_synthetic_task_schemas.md`](specifications/p00_synthetic_task_schemas.md), `e00_5_h6_probe_fixture_spec.md`, `RPT-014`, `RPT-015` | **Partial + Contradictory Child Protocols (`RPT-016`):** Frozen calibration & schema leakage rules; stale `E00_1..6` child protocols & unratified fixtures; exec readiness `No` |
 | 10 | Compute feasibility assessment completed | [`p00_compute_feasibility.md`](specifications/p00_compute_feasibility.md) | **Accepted (`AMD Ryzen 7 5800H`, Hardware Feasibility Only)** |
-| 11 | Research limitations & unresolved questions documented | `RPT-008`, `RPT-010`, `RPT-013 §3` & `§5`, `ADR-010`, & `Research Questions/*/open_questions.md` | **Verified** |
-| 12 | P00 foundation report accepted | [`RPT-008`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-008_P00_Completion_Gate_Assessment.md) | **Pending Final Review (`UNACCEPTED` / `P01` Locked; `Implementation Scope: FROZEN` remains until separately lifted)** |
+| 11 | Research limitations & unresolved questions documented | `RPT-008`, `RPT-010`, `RPT-013`–`RPT-016`, `ADR-010`, & `Research Questions/*/open_questions.md` | **Satisfied as Docs (`RPT-016`):** Minor stale framing in `RQ-09`/`RQ-05` `open_questions.md` |
+| 12 | P00 foundation report accepted | [`RPT-008`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-008_P00_Completion_Gate_Assessment.md) & [`RPT-016`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-016_RPT008_Independent_Evidence_Audit.md) | **Pending (`UNACCEPTED` / `HOLD` per `RPT-016` / `P01` Locked; `Implementation Scope: FROZEN`)** |
 
 ---
 

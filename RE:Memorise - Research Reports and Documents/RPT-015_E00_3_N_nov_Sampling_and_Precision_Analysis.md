@@ -16,9 +16,9 @@ Evaluating `N_nov` starts with establishing what constitutes an independent stat
 | **1. Observation / Query Item** | `8` contradictions (`E_A`), `16` confirmations (`E_B`), `N_nov` novel (`E_C`) per episode | All items inside an episode pass through one evolving model state `(z_t, M_t)`, Phase-1 history, and arrival permutation (`ICC_ep > 0`). | Determines **within-episode discrimination resolution** (`1 / (8 * N_nov)` discrete grid) and Hanley-McNeil single-episode SE. |
 | **2. World / Episode (`world_id`)** | `25` pilot (`100-124`), `25` confirmatory (`125-149`), disjoint from `0-99` outer train | Distinct per-world entity codebooks `(E_A, E_B, E_C)` and attribute bindings; independent world sampling modulo shared frozen outer weights $(\theta, \phi, \psi)$. | **Primary aggregate precision unit across held-out worlds** (`N_worlds = 25`, paired across models per world; between-world std $\tau_w > 0$). |
 | **3. Run Seed (`seed_id`)** | `5` pilot (`0-4`), `10` confirmatory (`5-14`) per `ADR-009` / `ADR-010` | Multiple seeds re-run across the same `25` world codebooks with fresh init and Phase-1/Phase-2 order permutations (`ICC_world > 0`). | Governs **within-world Monte Carlo variance** and provides seed-level replication (`N_seeds = 5` in `ADR-007` Eq. 1). |
-| **4. Repeated Phase Measurements** | Phase-2 online surprise scores vs. Phase-3 query accuracy | Both phases probe the identical triple `(g_k, c, u_k)` inside the same episode; Phase-2 and Phase-3 are paired longitudinal readouts, not independent samples. | Evaluated separately per `ADR-004` (`AUROC_contra` vs. Phase-3 novel recall), never summed into `N_eff`. |
+| **4. Repeated Phase Measurements** | Phase-2 online surprise scores vs. Phase-3 query accuracy | Both phases probe the identical triple `(g_k, c, u_k)` inside the same episode; Phase-2 and Phase-3 are paired longitudinal readouts, not independent samples. | Analyzed as paired within-episode outcomes (`(detected_novel_P2, recalled_P3)` contingency / joint conditional retention given detection); **never** pooled into `N_eff`. |
 
-**Critical Implication:** Because `N_worlds = 25` held-out worlds (`125-149`) and fixed positive count `n_+ = N_A = 8` cap cross-world statistical precision, increasing `N_nov` inside one episode yields sharply diminishing returns once single-episode Mann-Whitney noise drops well below between-world heterogeneity $\tau_w$.
+**Critical Implication:** Because `N_worlds = 25` held-out worlds (`125-149`) and fixed positive count `n_+ = N_A = 8` cap cross-world statistical precision, increasing `N_nov` inside one episode yields sharply diminishing returns once single-episode Mann-Whitney noise drops well below between-world heterogeneity $\tau_w$. Phase-2 classification (`AUROC_contra`) and Phase-3 acquisition accuracy (`Acc(u_k)`) must be reported jointly at the paired `(world, seed, item)` level inside telemetry without inflating denominator counts across phases.
 
 ---
 
@@ -50,9 +50,15 @@ Two distinct discrimination quantities govern `E00.3` precision:
 - **Overall `AUROC_contra`:** Positive contradictions (`n_+ = 8`) vs. all non-contradictions (`n_- = 16 + N_nov`). Confirmations (`E_B`) typically have low surprise $\varsigma_t$, making them easy negatives.
 - **Bottleneck `AUROC_{contra vs nov}`:** Positive contradictions (`n_+ = 8`) vs. novel items (`n_- = N_nov`) alone. Both contradictions and novelty elicit **high predictive surprise $\varsigma_t$**, so prior uncertainty $U_{t-1}$ carries all separation here. This bottleneck determines how `N_nov` limits estimator precision.
 
-### 3.2 Exact Sensitivity Matrix (`n_+ = 8`, Hanley-McNeil & World-Clustered SE)
+### 3.2 Exact Sensitivity Matrix (`n_+ = 8`, Hanley-McNeil Floor & Illustrative World-Clustered SE)
 
-Exact discrete grid resolution (`1 / (8 * N_nov)`), Hanley-McNeil single-episode SE (`SE_ep`), conservative `25`-world cluster SE (`sqrt(SE_ep^2 / 25 + tau_w^2 / 25)` at between-world std $\tau_w \in \{0.05, 0.10\}$), total active stored triples (`24 + N_nov`), and episode steps (`120` Phase-1 + `2*(24 + N_nov)` at `K_rep = 5`):
+Exact discrete grid resolution (`1 / (8 * N_nov)`), Hanley-McNeil observation-level SE (`SE_ep`, an optimistic lower bound assuming independent within-episode item scores; true single-episode SE scales up by $\sqrt{\text{DEFF}_{\text{ep}}}$ under `ICC_ep > 0`), illustrative `25`-world random-effects cluster SE:
+
+$$\text{SE}_{\text{cluster}} = \sqrt{\frac{\text{SE}_{\text{ep}}^2 + \tau_w^2}{M_w}}, \qquad M_w = 25 \text{ confirmatory worlds}$$
+
+total active stored triples (`24 + N_nov`), and episode steps (`120` Phase-1 + `2*(24 + N_nov)` at `K_rep = 5`) across `N_nov in {4, 8, 12, 16, 24, 32}`:
+
+*(Assumption Note: **$\tau_w \in \{0.05, 0.10\}$ is an illustrative between-world heterogeneity sensitivity parameter, NOT an empirically measured constant**, because `P00` prohibits code execution. Its exact empirical value must be verified on pilot `seeds 0-4` / `worlds 100-124` in `P01`.)*
 
 | Candidate `N_nov` | Pair Grid `1/(8*N_nov)` | `SE_ep` (`AUC=0.70 / 0.80 / 0.90`, `contra vs nov`) | `25`-World Cluster SE (`AUC=0.80`, $\tau_w=0.05 / 0.10$) | Combined Negative `SE_ep` (`n_- = 16 + N_nov`, `AUC=0.80`) | Total Stored Facts (`24 + N_nov`) | Total Episode Steps (`K_rep=5`) |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -68,7 +74,7 @@ Exact discrete grid resolution (`1 / (8 * N_nov)`), Hanley-McNeil single-episode
 ### 3.3 Competing Design Constraints on Candidate Range
 
 1. **Lower Floor (`N_nov <= 4` Disfavored):** Coarse `1/32 = 0.0312` AUROC grid and `+/- 25%` single-item quantization on Phase-3 novel recall make individual episodes too noisy (`SE_ep = 0.1323` at `AUC=0.80`).
-2. **Upper Capacity Confound (`N_nov >= 24` Risk):** `E00.3` runs under the fixed `ADR-002` / byte-matched persistent state envelope (`64-4096` float32 elements, matching `E00.1`'s `N_facts in {8, 16, 24}`). Increasing total active Phase-3 triples (`24 + N_nov`) to `48-56` (`2x-2.3x` `E00.1`'s maximum load) risks saturating compact latent buffers (`BL-02`, slot-capped `BL-03`/`BL-04`), confounding collateral forgetting of `B` with pure byte overflow rather than poor contradiction selectivity.
+2. **Raw Fact-Count Capacity-Pressure Warning (`N_nov >= 24` Risk, Not Proof of Saturation):** In raw float32 input geometry (`[entity (24d), attr (8d), value (24d)] = 56` float32 dims = `224` bytes per raw triple), `24 + N_nov` active Phase-3 triples span `7.17 KB` (`32` facts at `N_nov = 8`), `8.96 KB` (`40` facts at `N_nov = 16`), vs. `12.54 KB` (`56` facts at `N_nov = 32`) compared with `E00.1`'s `1.79 KB–5.38 KB` (`8–24` facts) before metadata headers or compressed slot encodings (`0.25 KB–16 KB` cap in `ADR-002`). Because actual saturation depends on concrete `P01` representation compression and KV/slot metadata overhead, this difference (`48–56` facts vs. `24` in `E00.1`) is flagged strictly as a **capacity-pressure warning** against confounding collateral `B` retention with tight persistent byte caps, not a proof of saturation.
 3. **CPU Budget (`AMD Ryzen 7 5800H`, `ADR-002`):** Across `10` confirmatory seeds x `25` worlds x `2` repetition settings (`K_rep in {3, 5}`) = `500` episodes per model, staying inside **`8 <= N_nov <= 16`** limits incremental step overhead to `+9.5%..+19.0%` (`184..200` total steps per episode, well inside CPU minutes).
 
 ---

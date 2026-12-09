@@ -16,12 +16,12 @@ status: open
 - [x] 1. [[Research Charter]] reviewed and frozen (`ADR-009`)
 - [x] 2. [[CRQ - Persistent Non-Autoregressive Computation]] formally defined (`ADR-009`)
 - [x] 3. Hypotheses (`H1`–`H6`) operationalized with pilot-calibrated rules (`ADR-007`, `ADR-009`, `ADR-010`; 5-property audit in `RPT-013 §1`; `E00.3` decoupled from `H6` under Option B)
-- [x] 4. Literature review covers all 7 major research areas ([[Literature Synthesis MOC]]; `29` verified ledger rows / `31` indexed works across `RPT-011`–`RPT-013`)
-- [x] 5. [[Comparative Architecture Matrix]] completed and reconciled (18 rows + architecture classification)
-- [x] 6. Research gaps (`GAP-01`–`GAP-05`) verified against secondary literature
+- [ ] 4. Literature review covers all 7 major research areas (`Incomplete Evidence` per `RPT-016`: `7` foundation modules & `5` full equation audits complete; ~23 secondary ledger rows remain `Abstract/Partial`, `GLM-5.4` provisional)
+- [ ] 5. [[Comparative Architecture Matrix]] completed and reconciled (`Incomplete / Sync Lag` per `RPT-016`: `18` rows miss `LaCT`/`CogNGen`/`GLM-5.4`/`GEM`/`DER++`/`SI`; Vault holds `11` rows)
+- [x] 6. Research gaps (`GAP-01`–`GAP-05`) reviewed against secondary literature (`Satisfied With Caveats`: back-port `TTT-KV`/`LaCT`/`CogNGen` into `RESEARCH_GAPS.md` §2 per `RPT-016`)
 - [x] 7. [[Mathematical Formulation]] & calibration protocol frozen (`ADR-009`)
-- [x] 8. [[Baseline Families Control Matrix]] verified (`RPT-013 §2` alignment)
-- [ ] 9. [[Evaluation Metrics Framework]] & [[E00 Experimental Suite Overview]] (`Partial: Not Execution-Ready`): calibration rules frozen (`ADR-009`), I/O & leakage schemas specified (`p00_synthetic_task_schemas.md`), `E00.5 H6` probe fixture spec drafted (`docs/specifications/e00_5_h6_probe_fixture_spec.md`), `E00.3 N_nov` pending Step 2, execution readiness `No`
+- [ ] 8. [[Baseline Families Control Matrix]] operational parity (`Incomplete Evidence` per `RPT-016`: families mapped in `RPT-013 §2`; concrete `<= +/- 5%` sizing tables & child `E00_*` parity lists incomplete)
+- [ ] 9. [[Evaluation Metrics Framework]] & [[E00 Experimental Suite Overview]] (`Partial + Child Contradictions` per `RPT-016`): calibration frozen & `d_obs=64` schemas specified; stale `E00_1..6` child protocols carry `100-149`/`(a,b,c)`/`RQ-09` drift; `RPT-014` & `RPT-015` pending owner approval; execution readiness `No`
 - [x] 10. Compute feasibility verified (`AMD Ryzen 7 5800H`, 14 GiB RAM, CPU-only, `ADR-002`; hardware feasibility only, not statistical power)
-- [x] 11. Research limitations & unresolved questions documented (`RPT-008`, `RPT-010`, `RPT-013 §3` & `§5`, `ADR-010`)
-- [ ] 12. Formal `P00` Foundation Gate Report (`RPT-008`) formally accepted (**`UNACCEPTED` per `ADR-010`: `E00.5 H6` draft fixtures under review, `N_nov` pending Step 2, `P01` locked, `Implementation Scope: FROZEN`**)
+- [x] 11. Research limitations & unresolved questions documented (`Satisfied as Docs`: minor `RQ-09`/`RQ-05` `open_questions.md` sync lag noted in `RPT-016`)
+- [ ] 12. Formal `P00` Foundation Gate Report (`RPT-008`) formally accepted (**`HOLD` / `UNACCEPTED` per `RPT-016`: resolve child contradictions, sync matrices, and approve `RPT-014` + `RPT-015` before Step 4 decision packet; `P01` locked; `Implementation Scope: FROZEN`**)
