@@ -18,4 +18,4 @@ aliases:
 | **2. Memory Adaptation** | Learning | Incorporates new info without losing plasticity or old facts? | [[E00.2 Sequential Observation Incorporation]], [[E00.5 Distribution Shift Continual Learning]] |
 | **3. Latent Inference** | Computation | Computes novel conclusions directly inside latent space? | [[E00.4 Compressed Latent Inference]] |
 
-See [[CRQ - Persistent Non-Autoregressive Computation]] and [[ADR-003 Tripartite Mechanism Separation]].
+See [[CRQ - Persistent Non-Autoregressive Computation]], [[ADR-003 Tripartite Mechanism Separation]], and [[Paper-to-Component Provenance Map]].

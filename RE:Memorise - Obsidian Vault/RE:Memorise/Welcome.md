@@ -70,9 +70,9 @@ See [[Tripartite Mechanism Model]] and [[Mathematical Formulation]] for formal e
 - **Foundations:** [[Tripartite Mechanism Model]] · [[Mathematical Formulation]] · [[Conceptual Distinctions]] · [[Loss of Plasticity vs Catastrophic Forgetting]] · [[Predictive Sufficiency vs Reconstruction]]
 
 ### Literature & Experiments
-- [[Literature Synthesis MOC]] · [[Comparative Architecture Matrix]]
+- [[Literature Synthesis MOC]] · [[Paper-to-Component Provenance Map]] · [[Comparative Architecture Matrix]]
 - [[E00 Experimental Suite Overview]] · [[Evaluation Metrics Framework]] · [[Baseline Families Control Matrix]]
-- **Latest Journal:** [[2026-12-08 - Day 001 - Hypotheses Audit and E00 Schemas]] (prev: [[2026-12-07 - Day 000 - P00 Initialization & Intake]])
+- **Latest Journal:** [[2026-12-09 - Day 002 - E00.5 H6 Ratification Review and Provenance Map]] (prev: [[2026-12-08 - Day 001 - Hypotheses Audit and E00 Schemas]])
 
 ---
 

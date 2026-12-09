@@ -1,7 +1,7 @@
 # `RPT-008`: P00 Foundation Completion Gate Assessment & Independent Audit
 
 - **Document ID:** `RPT-008`
-- **Date:** 2026-12-08 (`Day 001` Stabilization & Fixture Audit)
+- **Date:** 2026-12-09 (`Day 002` Stabilization & Ratification Review)
 - **P00 Gate Verdict:** **UNACCEPTED (`10` complete + `#9` partial of `12` criteria documented; `#12` pending; `P01` Locked)**
 - **Implementation Scope:** **FROZEN (`src/` and `tests/` intentionally empty; separate authorization required to unlock implementation even after `P01` phase transition)**
 
@@ -31,7 +31,7 @@
 | 6 | **Research gaps reviewed against literature** | **Verified** | `GAP-01`–`GAP-05` documented (`RPT-009`, `RPT-010`) with explicit novelty caveat on `GAP-03` (`Hope` CMS). |
 | 7 | **Mathematical vocabulary & operationalization** | **FROZEN (`ADR-009`)** | `RPT-003` + `p00_metric_operationalization.md` define all 8 required metrics, measurement procedures, and MPME formulas. |
 | 8 | **Baseline families identified** | **Verified** | `BL-01`–`BL-05` reconciled in `RPT-013 §2` with `Engram`, `TTT-KV`, `UT`, `EWC`, `SI`, `A-GEM`, `DER++`, and `CBP` under strict parameter & mutable-byte parity. |
-| 9 | **Evaluation metrics & protocols specified** | **Partial (Not Execution-Ready)** | Five sub-states tracked explicitly: (1) **Calibration rules frozen:** Yes (`ADR-007` / `ADR-009`); (2) **Input/output schemas specified:** Yes (`p00_synthetic_task_schemas.md`, `d_obs=64`); (3) **Fixture generation specified:** Partial (`E00.5 H6` draft in [`e00_5_h6_probe_fixture_spec.md`](../docs/specifications/e00_5_h6_probe_fixture_spec.md) pending owner review; `E00.3 N_nov` pending Step 2 analysis); (4) **Leakage controls specified:** Yes (`model_input`/`verifier_oracle` split, fresh reload, `N_adapt=0` isolated probe replay); (5) **Execution readiness established:** **No (`Locked`)**. |
+| 9 | **Evaluation metrics & protocols specified** | **Partial (Not Execution-Ready)** | Five sub-states tracked explicitly: (1) **Calibration rules frozen:** Yes (`ADR-007` / `ADR-009`); (2) **Input/output schemas specified:** Yes (`p00_synthetic_task_schemas.md`, `d_obs=64`); (3) **Fixture generation specified:** Partial (`E00.5 H6` reviewed in `RPT-014` pending owner ratification of regimes, counts, and $\gamma_{\text{MPME}}^{H6}$; `E00.3 N_nov` pending Step 2 analysis); (4) **Leakage controls specified:** Yes (`model_input`/`verifier_oracle` split, fresh reload, `N_adapt=0` isolated probe replay); (5) **Execution readiness established:** **No (`Locked`)**. |
 | 10 | **Compute feasibility assessment completed** | **Accepted (`Hardware Feasibility`)** | Local CPU hardware verified (`AMD Ryzen 7 5800H`, `ADR-010` seed wording aligned); feasibility assessment does **not** establish statistical power or experimental validity. |
 | 11 | **Limitations & unresolved questions documented** | **Verified** | Tracked below, in `ADR-010`, `RPT-013 §3` & `§5`, and `Research Questions/*/open_questions.md`. |
 | 12 | **P00 foundation report accepted** | **Pending (`UNACCEPTED`)** | **`P01` Locked / `Implementation Scope: FROZEN` (`ADR-010`)** pending Step 1 (`E00.5 H6` fixture review), Step 2 (`E00.3 N_nov` analysis), and final 12-item audit. Accepting Gate `#12` will authorize transitioning only to `P01`; `Implementation Scope: FROZEN` remains active until separately authorized. |
