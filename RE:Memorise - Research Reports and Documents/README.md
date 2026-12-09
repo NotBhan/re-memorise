@@ -23,6 +23,7 @@
 | **`RPT-012`** | *Deep Research Analysis: GLM-5.4, LaCT, CogNGen & Cross-Session Synthesis* | Deep Research | Verified (`P00`) | [RPT-012](RPT-012_Deep_Research_Analysis_GLM54_LaCT_CogNGen.md) |
 | **`RPT-013`** | *Day 001 Hypotheses Audit, Baseline Alignment, and `E00` Schema Readiness* | Stabilization | Verified (`P00`) | [RPT-013](RPT-013_Day001_Hypotheses_Audit_and_E00_Task_Schemas.md) |
 | **`RPT-014`** | *`E00.5` `H6` Probe-Fixture Ratification Review & Owner Decision Packet* | Ratification Review | Pending Owner Approval | [RPT-014](RPT-014_E00_5_H6_Fixture_Ratification_Review.md) |
+| **`RPT-015`** | *`E00.3` `N_nov` Sampling Hierarchy, Negative Hardness & AUROC Precision Analysis* | Fixture Analysis | Pending Owner Approval (`N_nov` Symbolic) | [RPT-015](RPT-015_E00_3_N_nov_Sampling_and_Precision_Analysis.md) |
 
 ---
 

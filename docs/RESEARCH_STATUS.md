@@ -1,8 +1,8 @@
 # RE:Memorise — Research Status, Traceability & P00 Completion Gate
 
-> **Last Updated:** 2026-12-09 (`Day 002` / Day 3 Step 1 `E00.5 H6` Ratification Review & Vault Provenance Map)  
+> **Last Updated:** 2026-12-09 (`Day 002` / Day 3 Step 1 `RPT-014` + Step 2 `RPT-015` Fixture Analyses)  
 > **Active Phase:** `P00 — Scientific Foundation` (`P00.0` Established; `P00.1`–`P00.6` Under Stabilization & Verification)  
-> **P00 Gate:** **UNACCEPTED (Pending Step 1 `E00.5 H6` Review, Step 2 `N_nov` Analysis & Owner Authorization)**  
+> **P00 Gate:** **UNACCEPTED (Step 1 `RPT-014` & Step 2 `RPT-015` Completed as Analytical Reviews; Pending Step 3 `RPT-008` Substance Audit & Owner Authorization)**  
 > **Implementation Scope:** **FROZEN (`src/` and `tests/` intentionally empty; separate authorization required even after any `P01` phase transition)**
 
 ---
@@ -36,7 +36,7 @@ Summary: **1 Accepted (`#10`)**, **4 Frozen (`ADR-009` / `ADR-010`: `#1, #2, #3,
 | 6 | Research gaps reviewed against existing literature | [`RESEARCH_GAPS.md`](RESEARCH_GAPS.md) & `RPT-006`, `RPT-009` | **Verified** |
 | 7 | Mathematical vocabulary & metric operationalization documented | `RPT-003` & [`p00_metric_operationalization.md`](specifications/p00_metric_operationalization.md) | **FROZEN (`v1.0`, `ADR-009`)** |
 | 8 | Baseline families identified (`BL-01`–`BL-05`) | [`p00_baseline_and_evaluation_spec.md`](specifications/p00_baseline_and_evaluation_spec.md) | **Verified** |
-| 9 | Evaluation metrics, schemas & `E00.1`–`E00.6` fixtures | `Research Questions/RQ-*/E00_*.md`, `p00_metric_operationalization.md`, [`p00_synthetic_task_schemas.md`](specifications/p00_synthetic_task_schemas.md), [`e00_5_h6_probe_fixture_spec.md`](specifications/e00_5_h6_probe_fixture_spec.md), & `RPT-014` | **Partial (Not Execution-Ready):** Calibration rules frozen (`ADR-009`); I/O schemas & leakage controls specified; `E00.5 H6` ratification packet `RPT-014` pending owner decision; `N_nov` pending Step 2; execution readiness `No` |
+| 9 | Evaluation metrics, schemas & `E00.1`–`E00.6` fixtures | `Research Questions/RQ-*/E00_*.md`, `p00_metric_operationalization.md`, [`p00_synthetic_task_schemas.md`](specifications/p00_synthetic_task_schemas.md), [`e00_5_h6_probe_fixture_spec.md`](specifications/e00_5_h6_probe_fixture_spec.md), `RPT-014`, & `RPT-015` | **Partial (Not Execution-Ready):** Calibration rules frozen (`ADR-009`); I/O schemas & leakage controls specified; `E00.5 H6` (`RPT-014`) & `E00.3 N_nov` (`RPT-015`, symbolic) analyzed pending joint owner ratification; execution readiness `No` |
 | 10 | Compute feasibility assessment completed | [`p00_compute_feasibility.md`](specifications/p00_compute_feasibility.md) | **Accepted (`AMD Ryzen 7 5800H`, Hardware Feasibility Only)** |
 | 11 | Research limitations & unresolved questions documented | `RPT-008`, `RPT-010`, `RPT-013 §3` & `§5`, `ADR-010`, & `Research Questions/*/open_questions.md` | **Verified** |
 | 12 | P00 foundation report accepted | [`RPT-008`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-008_P00_Completion_Gate_Assessment.md) | **Pending Final Review (`UNACCEPTED` / `P01` Locked; `Implementation Scope: FROZEN` remains until separately lifted)** |

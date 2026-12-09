@@ -8,7 +8,7 @@
    - **Phase 1 (Entrenchment):** Present $N_A=8$ target facts $(e_i, a, v_i^{(1)})$ repeated $K_{\text{rep}} \in \{3, 5\}$ times (low prior uncertainty) alongside $N_B=16$ unrelated facts $(f_j, b, w_j)$ and $N_{\text{nov}}$ unseen novel facts reserved for Phase 2.
    - **Phase 2 (Controlled Perturbation):** Inject: (a) **Contradictions** $(e_i, a, v_i^{(2)})$ with $v_i^{(2)} \neq v_i^{(1)}$; (b) **Confirmations** repeating $(f_j, b, w_j)$; and (c) **Genuine Novelty** $(g_k, c, u_k)$ never seen in Phase 1.
    - **Phase 3 (Probe):** Query revised facts $e_i$ (must return $v_i^{(2)}$), unrelated facts $f_j$ (must still return $w_j$), and novel facts $g_k$.
-4. **Data Generation Procedure:** Seeded entity-attribute generator ensuring disjoint entity IDs across groups $A, B, C$ and randomized Phase-2 stream interleaving.
+4. **Data Generation Procedure:** Seeded entity-attribute generator ensuring disjoint entity IDs across groups $A, B, C$ drawn from the shared equiangular `R^24` world codebook and shared attribute pool $\mathcal{A}_w$ (avoiding group-specific `(a, b, c)` attribute leaks flagged in `RPT-015 §2.2`), with randomized Phase-2 stream interleaving (`N_nov` symbolic per `ADR-010` / `RPT-015`).
 5. **Training & Evaluation Separation:** Outer transition weights pre-fit on disjoint training worlds (`0–99`); pilot calibration runs on `world_ids 100–124` (`seeds 0–4`) and confirmatory evaluation runs on `world_ids 125–149` (`seeds 5–14`). No gradient access to Phase-3 ground truth during Phase 2.
 6. **Baselines:** `BL-02` (Recurrent GRU/SSM), `BL-03` (External KV slot bank — tests naive append vs. stale-slot conflict), `BL-04` (Replay + `EWC` / `A-GEM`).
 7. **Negative Controls:**
