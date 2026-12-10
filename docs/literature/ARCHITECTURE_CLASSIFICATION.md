@@ -10,25 +10,25 @@
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`Titans` (`LMM` / Hybrids)** | Architecture (`Full Text + Eqns`) | ✅ $\mathcal{M}_t$ (single stream) | ⚠️ Persistent tokens | ✅ Surprise + decay | ✅ Chunked recurrence | ⚠️ Hybrid Attn (`MAC`/`MAG`/`MAL`) | ❌ |
 | **`Nested Learning / Hope`** | Architecture (`Full Text + Eqns`) | ✅ Multi-rate CMS blocks | ❌ | ✅ Self-modifying | ✅ Multi-frequency | ⚠️ Evaluated in AR LM | ❌ |
-| **`LaCT` (`Zhang et al., 2025`)** | Architecture (`Abstract Only`) | ⚠️ Fast weights (per run) | ❌ | ✅ 2K–1M chunk Muon | ✅ Fast-weight recurrence | ⚠️ Multi-D / sequence | ❌ |
-| **`CogNGen` (`Ororbia & Kelly`)** | Cognitive Architecture (`Abstract Only`) | ✅ Episodic VSA + NGC | ❌ | ✅ Local NGC + single-trial | ✅ Hierarchical PC loops | ✅ Latent/VSA control | ⚠️ Holographic episodic |
+| **`LaCT` (`Zhang et al., 2025`)** | Architecture (`Full Text + Eqns`) | ⚠️ Fast weights (per run) | ❌ | ✅ 2K–1M chunk Muon | ✅ Fast-weight recurrence | ⚠️ Multi-D / sequence | ❌ |
+| **`CogNGen` (`Ororbia & Kelly`)** | Cognitive Architecture (`Full Text + Eqns`) | ✅ Episodic VSA + NGC | ❌ | ✅ Local NGC + single-trial | ✅ Hierarchical PC loops | ✅ Latent/VSA control | ⚠️ MINERVA 2 table |
 | **`Mamba / S6`** | Sequence Architecture (`Full Text + Eqns`) | ⚠️ Within-sequence $h_t$ | ❌ | ❌ | ✅ Linear SSM | ⚠️ Sequence step | ❌ |
-| **`DeltaNet`** | Sequence Recurrence (`Partial Eqns`) | ⚠️ Sequence matrix $\mathbf{S}_t$ | ❌ | ⚠️ Within-stream delta | ✅ Matrix recurrence | ⚠️ Matrix query | ❌ |
-| **`TTT-KV Binding` (`2602.21204`)** | Sequence Layer (`Partial Eqns`) | ⚠️ Equivalent linear state | ❌ | ⚠️ Equivalent linear attn | ✅ Parallelizable attn | ❌ (Sequence layer) | ❌ |
-| **`RMT`** | Memory Transformer (`Partial Eqns`) | ⚠️ Segment tokens only | ❌ | ❌ | ✅ Segment carry | ❌ (AR tokens) | ❌ |
-| **`DNC`** | External-RAM Arch (`Partial Eqns`) | ⚠️ Episode RAM matrix | ❌ | ⚠️ Controller writes | ✅ LSTM controller | ❌ | ✅ Content/link RAM |
+| **`DeltaNet`** | Sequence Recurrence (`Full Text + Eqns`) | ⚠️ Sequence matrix $\mathbf{S}_t$ | ❌ | ⚠️ Within-stream delta | ✅ Matrix recurrence | ⚠️ Matrix query | ❌ |
+| **`TTT-KV Binding` (`2602.21204`)** | Sequence Layer (`Full Text + Eqns`) | ⚠️ Equivalent linear state | ❌ | ⚠️ Equivalent linear attn | ✅ Parallelizable attn | ❌ (Sequence layer) | ❌ |
+| **`RMT`** | Memory Transformer (`Full Text + Eqns`) | ⚠️ Segment tokens only | ❌ | ❌ | ✅ Segment carry | ❌ (AR tokens) | ❌ |
+| **`DNC`** | External-RAM Arch (`Core Eqns`) | ⚠️ Episode RAM matrix | ❌ | ⚠️ Controller writes | ✅ LSTM controller | ❌ | ✅ Content/link RAM |
 | **`MoE + Sparse Attn` (`GLM-4.5/4.6`, `DeepSeek-V3.2/V4`)** | Token-Scaling Arch (`Partial Eqns`) | ❌ KV cache only | ❌ | ❌ | ❌ | ❌ (AR / Token CoT) | ❌ |
-| **`I-JEPA / JEPA`** | Latent Predictive Control (`Partial Eqns`) | ❌ Static weights | ❌ | ❌ | ❌ | ✅ Latent target pred | ❌ |
-| **`Modern Hopfield / DeepRC`** | Associative Attractor (`Partial Eqns`) | ⚠️ Static stored $\mathbf{X}$ | ❌ | ❌ | ✅ Energy settling | ✅ Attractor settling | ⚠️ Explicit pattern matrix |
-| **`Predictive Coding`** | Hierarchical Energy (`Partial Eqns`) | ⚠️ Settled activities $r_l$ | ❌ | ⚠️ Local error plasticity | ✅ Iterative settling | ⚠️ Sensory reconstruction | ❌ |
-| **`Predictive State Representations`** | Observable Test State (`Partial Eqns`) | ⚠️ Test vector $p(t\mid h)$ | ❌ | ⚠️ Trajectory estimation | ✅ State transition | ✅ Observable test pred | ❌ |
-| **`Universal Transformer`** | Depth-Loop Control (`Partial Eqns`) | ❌ Resets per input | ❌ | ❌ | ✅ Tied depth steps | ⚠️ Token-slot refinement | ❌ |
+| **`I-JEPA / JEPA`** | Latent Predictive Control (`Full Text + Eqns`) | ❌ Static weights | ❌ | ❌ | ❌ | ✅ Latent target pred | ❌ |
+| **`Modern Hopfield / DeepRC`** | Associative Attractor (`Full Text + Eqns`) | ⚠️ Static stored $\mathbf{X}$ | ❌ | ❌ | ✅ Energy settling | ✅ Attractor settling | ⚠️ Explicit pattern matrix |
+| **`Predictive Coding`** | Hierarchical Energy (`Full Text + Eqns`) | ⚠️ Settled activities $r_l$ | ❌ | ⚠️ Local error plasticity | ✅ Iterative settling | ⚠️ Sensory reconstruction | ❌ |
+| **`Predictive State Representations`** | Observable Test State (`Core Eqns`) | ⚠️ Test vector $p(t\mid h)$ | ❌ | ⚠️ Trajectory estimation | ✅ State transition | ✅ Observable test pred | ❌ |
+| **`Universal Transformer`** | Depth-Loop Control (`Full Text + Eqns`) | ❌ Resets per input | ❌ | ❌ | ✅ Tied depth steps | ⚠️ Token-slot refinement | ❌ |
 | **`Standard Transformer`** | Token-Window Control (`Reference`) | ❌ Ephemeral KV cache | ❌ | ❌ | ❌ | ❌ (AR tokens) | ❌ |
-| **`DeepSeek Engram`** | Static Lookup Control (`Partial Eqns`) | ❌ Table frozen post-train | ✅ $O(1)$ N-gram | ❌ | ❌ | ❌ (AR tokens) | ⚠️ Static hash table |
+| **`DeepSeek Engram`** | Static Lookup Control (`Full Text + Eqns`) | ❌ Table frozen post-train | ✅ $O(1)$ N-gram | ❌ | ❌ | ❌ (AR tokens) | ⚠️ Static hash table |
 | **`CBP` (`Dohare et al.`)** | CL Plasticity Method (`Full Text + Eqns`) | ❌ Tracks stream | ❌ | ✅ Unit renewal | ❌ (Method) | ❌ (Method) | ❌ |
-| **`EWC`** | CL Stiffness Method (`Partial Eqns`) | ✅ Anchored weights | ❌ | ✅ Fisher-penalized SGD | ❌ (Method) | ❌ (Method) | ❌ |
-| **`A-GEM`** | CL Projection Method (`Abstract + Eqns`) | ✅ Consolidated weights | ❌ | ✅ Projected SGD | ❌ (Method) | ❌ (Method) | ⚠️ Episodic ref buffer |
-| **`CL Replay & Stiffness` (`GEM`, `DER++`, `SI`)** | CL Methods (`Partial Eqns`, `RPT-011`) | ✅ Consolidated / buffered | ❌ | ✅ Distilled / regularized | ❌ (Method) | ❌ (Method) | ⚠️ Raw/logit buffer (`GEM`/`DER++`) |
+| **`EWC`** | CL Stiffness Method (`Full Text + Eqns`) | ✅ Anchored weights | ❌ | ✅ Fisher-penalized SGD | ❌ (Method) | ❌ (Method) | ❌ |
+| **`A-GEM`** | CL Projection Method (`Full Text + Eqns`) | ✅ Consolidated weights | ❌ | ✅ Projected SGD | ❌ (Method) | ❌ (Method) | ⚠️ Episodic ref buffer |
+| **`CL Replay & Stiffness` (`GEM`, `DER++`, `SI`)** | CL Methods (`Full Text + Eqns`) | ✅ Consolidated / buffered | ❌ | ✅ Distilled / regularized | ❌ (Method) | ❌ (Method) | ⚠️ Raw/logit buffer (`GEM`/`DER++`) |
 
 ### Provisional Entry (Excluded From `21`-Row Verified Inventory)
 

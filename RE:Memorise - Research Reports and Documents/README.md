@@ -26,7 +26,9 @@
 | **`RPT-015`** | *`E00.3` `N_nov` Sampling Hierarchy, Negative Hardness & AUROC Precision Analysis* | Fixture Analysis | Pending Owner Approval (`N_nov` Symbolic) | [RPT-015](RPT-015_E00_3_N_nov_Sampling_and_Precision_Analysis.md) |
 | **`RPT-016`** | *Independent Evidence-Based Audit of `RPT-008` (`#4, #5, #6, #8, #9, #11`)* | Gate Audit | `HOLD` Verdict (`Step 3`) | [RPT-016](RPT-016_RPT008_Independent_Evidence_Audit.md) |
 | **`RPT-017`** | *Controlled Evidence Reconciliation Pass (`Criterion #4, #5, #6, #8, #9, #11`)* | Reconciliation | Executed (`P00 HOLD` Preserved) | [RPT-017](RPT-017_Day002_Controlled_Evidence_Reconciliation.md) |
-| **`RPT-018`** | *`P00` Gate `#12` Accept-or-Hold Owner Decision Packet (`Day 3 Closure`)* | Gate Decision | Decision-Ready (`HOLD` Recommended) | [RPT-018](RPT-018_P00_Gate12_Owner_Decision_Packet.md) |
+| **`RPT-018`** | *`P00` Gate `#12` Accept-or-Hold Owner Decision Packet (`Day 3 Closure` + Day 4 Addendum)* | Gate Decision | Decision-Ready (`HOLD` Recommended; `#4`/`#8` Spec-Closed) | [RPT-018](RPT-018_P00_Gate12_Owner_Decision_Packet.md) |
+| **`RPT-019`** | *Day 4 Secondary & Baseline Equation Audits (`Criterion #4` Closing Record)* | Literature Audit | Verified (`22 Full+Eqns, 2 Core Eqs, 0 Abstract-Only`) | [RPT-019](RPT-019_Day003_Secondary_Baseline_Equation_Audits.md) |
+| **`RPT-020`** | *Day 4 Baseline Operational Parity Specification (`Criterion #8` Closing Record)* | Parity Spec | `Spec Verified` (`100K +/- 1%`, `ADR-005` Packing, FLOPs; Code Unbuilt) | [RPT-020](RPT-020_Day003_Baseline_Operational_Parity_Spec.md) |
 
 ---
 

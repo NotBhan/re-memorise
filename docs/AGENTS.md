@@ -14,7 +14,7 @@ This directory holds the **authoritative governance documents, scientific founda
 | [`RESEARCH_STATUS.md`](RESEARCH_STATUS.md) | Live P00 work-package status & 12-item P00 Completion Gate | `RE:Memorise - Research Reports and Documents/RPT-008_P00_Completion_Gate_Assessment.md`, `RPT-018_P00_Gate12_Owner_Decision_Packet.md` |
 | [`foundations/`](foundations/) | 7 domain synthesis modules (`P00.1`–`P00.4`) | `RE:Memorise - Research Reports and Documents/RPT-001`..`RPT-004` |
 | [`literature/`](literature/) | `LITERATURE_INDEX.md`, `VERIFIED_LITERATURE_LEDGER.md`, `COMPARATIVE_MATRIX.md`, `ARCHITECTURE_CLASSIFICATION.md`, `papers/` | `RE:Memorise - Obsidian Vault/RE:Memorise/04 - Literature/` |
-| [`specifications/`](specifications/) | P00 master spec, baseline/evaluation spec, metric operationalization, synthetic task schemas, `E00.5 H6` probe fixture spec (draft), compute feasibility | `RE:Memorise - Research Reports and Documents/RPT-006`, `RPT-013`–`RPT-018` |
+| [`specifications/`](specifications/) | P00 master spec, baseline/evaluation spec, operational parity (`p00_baseline_operational_parity_spec.md`), metric operationalization, synthetic task schemas, `E00.5 H6` probe fixture spec (draft), compute feasibility | `RE:Memorise - Research Reports and Documents/RPT-006`, `RPT-013`..`RPT-020` |
 
 ## Maintenance Rules
 

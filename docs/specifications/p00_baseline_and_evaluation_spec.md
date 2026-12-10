@@ -20,8 +20,8 @@ Every experimental evaluation (`E00.1`–`E00.6`) must compare candidate native 
 
 ### Parity & Fairness Controls
 
-- **Parameter Parity:** Candidate model and controls matched within $\le \pm 5\%$ trainable parameters.
-- **Memory Byte Parity:** When comparing latent state $(z_t, M_t)$ against replay (`BL-04`) or external KV slots (`BL-03`), total persistent state byte footprint (`sizeof(float32) * state_dims`) is explicitly matched or plotted as a capacity-efficiency frontier.
+- **Parameter Parity:** Candidate model and controls matched within $\le \pm 5\%$ trainable parameters (`P_target = 100,000`, verified integer topologies within `[-0.68%, +0.11%]` in [`p00_baseline_operational_parity_spec.md`](p00_baseline_operational_parity_spec.md) and [`RPT-020`](../../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-020_Day003_Baseline_Operational_Parity_Spec.md)).
+- **Memory Byte Parity:** When comparing latent state $(z_t, M_t)$ against replay (`BL-04`) or external KV slots (`BL-03`), total persistent state byte footprint (`sizeof(float32) * state_dims` under `ADR-005` joint accounting, including ring buffers, `r_{t-1}`, adapted test-time weights, and replay/Fisher buffers across `0.25 / 1 / 4 / 16 KB`) is explicitly matched or plotted as a capacity-efficiency frontier, with exact per-method packing and `<= 1 KB` `BL-04` infeasibility boundaries specified in [`p00_baseline_operational_parity_spec.md`](p00_baseline_operational_parity_spec.md).
 - **Data & Seed Parity (`ADR-009` / `ADR-010`):** Identical deterministic synthetic episodes evaluated with `5` pilot seeds (`0–4`: debugging, calibration, protocol validation) and `10` confirmatory seeds (`5–14`: frozen evaluation). *(Alignment note: `10` confirmatory seeds do not automatically establish adequate statistical power; precision and error bounds still depend on sampling units, cross-world variance, and uncertainty estimation.)*
 
 ---

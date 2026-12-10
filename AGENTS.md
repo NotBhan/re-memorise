@@ -64,8 +64,8 @@ re-memorise/
 │   ├── RESEARCH_STATUS.md                          # Live P00 status & completion gate checklist
 │   ├── foundations/                                # 7 core domain syntheses
 │   ├── literature/                                 # LITERATURE_INDEX, VERIFIED_LITERATURE_LEDGER, COMPARATIVE_MATRIX, ARCHITECTURE_CLASSIFICATION & papers/
-│   └── specifications/                             # P00 master spec, baseline/eval/metric/task/E00.5-H6 probe specs, compute feasibility
-├── RE:Memorise - Research Reports and Documents/   # Formal research reports (RPT-000..RPT-018)
+│   └── specifications/                             # P00 master spec, baseline/eval/operational-parity/metric/task/E00.5-H6 probe specs, compute feasibility
+├── RE:Memorise - Research Reports and Documents/   # Formal research reports (RPT-000..RPT-020)
 ├── Research Questions/                             # Separate folders per CRQ & RQ-01..RQ-08
 ├── RE:Memorise - Obsidian Vault/RE:Memorise/       # Living Obsidian vault (.md, .base, .canvas)
 ├── research/                                       # Hypotheses, BibTeX, math models, logs, proposals

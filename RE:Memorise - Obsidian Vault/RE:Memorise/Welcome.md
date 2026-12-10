@@ -17,8 +17,8 @@ phase: P00-Foundation
 > [!abstract] Project Mission
 > **RE:Memorise** (*Refined Engine*) investigates whether a neural computational system can continuously learn from observations, maintain persistent latent representations, and perform inference directly through internal state evolution—without depending on autoregressive token prediction as its primary computational substrate.
 
-> [!warning] Active Phase Gate (`P00: Scientific Foundation`, Day 3 Closure)
-> **P00 Gate: UNACCEPTED (`HOLD` Recommended via `RPT-018`; Decision-Ready) | P01: LOCKED | Implementation Scope: FROZEN (`ADR-000`):** No neural model implementation or training is authorized during `P00`. Complete owner ballot `D1`..`D6` in `RPT-018` and [[P00 Completion Gate]] before `P01` unlocks; `src/` remains separately frozen even after `P01` transition.
+> [!warning] Active Phase Gate (`P00: Scientific Foundation`, Day 4 Spec Closure)
+> **P00 Gate: UNACCEPTED (`HOLD` Recommended via `RPT-018` + `RPT-019` + `RPT-020`; `10 / 12` Criteria Closed/Spec-Verified) | P01: LOCKED | Implementation Scope: FROZEN (`ADR-000`):** Criteria `#4` (`RPT-019`) and `#8` (`RPT-020`) are closed in spec form with `0` `.py` files written. Complete critical owner decisions `D1`..`D3` (`RPT-014`, `RPT-015` `N_nov`/`A_w`, `#9` draft controls) & `D6` in `RPT-018` and [[P00 Completion Gate]] before `P01` unlocks; `src/` remains separately frozen even after `P01` transition.
 > **200-Day Goal (`2026-12-07` → `2027-06-25`):** Cover **≥ 4 of 8 Research Questions** rigorously on CPU (`AMD Ryzen 7 5800H`, 14 GiB RAM). See [[200-Day Research Plan]].
 
 ---
@@ -72,7 +72,7 @@ See [[Tripartite Mechanism Model]] and [[Mathematical Formulation]] for formal e
 ### Literature & Experiments
 - [[Literature Synthesis MOC]] · [[Paper-to-Component Provenance Map]] · [[Comparative Architecture Matrix]]
 - [[E00 Experimental Suite Overview]] · [[Evaluation Metrics Framework]] · [[Baseline Families Control Matrix]]
-- **Latest Journal:** [[2026-12-09 - Day 002 - E00.5 H6 Ratification Review and Provenance Map]] (prev: [[2026-12-08 - Day 001 - Hypotheses Audit and E00 Schemas]])
+- **Latest Journal:** [[2026-12-10 - Day 003 - Baseline Equation Audits and Operational Parity Spec]] (prev: [[2026-12-09 - Day 002 - E00.5 H6 Ratification Review and Provenance Map]])
 
 ---
 
