@@ -1,9 +1,9 @@
 # RE:Memorise — Research Status, Traceability & P00 Completion Gate
 
-> **Last Updated:** 2026-12-10 (`Day 003` / Day 4 `RPT-019` & `RPT-020`: `#4` & `#8` Spec-Closed; `P00` Gate `#12` -> `HOLD` on `D1`..`D3`, `D6`)  
-> **Active Phase:** `P00: Scientific Foundation` (`P00.0` Established; `P00.1`..`P00.6` Audited & Spec-Verified; Gate `#12` Decision-Ready)  
-> **P00 Gate:** **UNACCEPTED (`HOLD` Recommended via `RPT-018` + `RPT-019` + `RPT-020`: Critical Owner Ballot `D1`..`D3` & `D6` Pending)**  
-> **Implementation Scope:** **FROZEN (`src/` and `tests/` intentionally empty; separate authorization required even after any `P01` phase transition)**
+> **Last Updated:** 2026-12-11 (`Day 004` / Day 5: `ADR-011` Recorded, Criterion `#9` Audit Passed `9/9`, Gate `#12` Applied)  
+> **Active Phase:** `P01 Preparation` (`P00` Exit Gate `G0` Accepted for Pre-Code Preparation Only via `ADR-011`)  
+> **P00 Gate:** **`ACCEPTED FOR P01 PREPARATION ONLY` (`ADR-011`; `12 / 12` Criteria Closed/Ratified)**  
+> **Implementation Scope:** **FROZEN (`0` `.py` files in `src/`, `tests/`, `experiments/`; separate explicit owner authorization required to lift code freeze)**
 
 ---
 
@@ -17,14 +17,14 @@
 | **`P00.3`** | Latent representation & predictive mathematical operationalization | `latent_representations.md`, `p00_metric_operationalization.md`, `RPT-003` | **Verified Draft** |
 | **`P00.4`** | Memory, DeltaNet, Titans App C, Hope CMS, predictive coding, Hopfield | `neural_memory.md`, `state_dynamics.md`, `associative_memory.md`, `RPT-004` | **Verified Draft** |
 | **`P00.5`** | Comparative architecture matrix (`18` systems) & 3-way paper audits | `docs/literature/COMPARATIVE_MATRIX.md`, `docs/literature/papers/*`, `RPT-005` | **Verified Draft** |
-| **`P00.6`** | Gap validation, hypotheses, 11-part `E00.1`–`E00.6` protocols & calibration | `RESEARCH_GAPS.md`, `HYPOTHESES.md`, `Research Questions/RQ-*/E00_*.md`, `RPT-006` | **Verified Draft** |
+| **`P00.6`** | Gap validation, hypotheses, 11-part `E00.1`–`E00.6` protocols & calibration | `RESEARCH_GAPS.md`, `HYPOTHESES.md`, `Research Questions/RQ-*/E00_*.md`, `RPT-006`, `ADR-011` | **Owner-Ratified (`ADR-011`, Code Frozen)** |
 
 ---
 
 ## 2. P00 Completion Gate Checklist (12 Required Criteria)
 
-Maturity levels distinguish: **Drafted** → **Verified** → **Frozen** → **Accepted**.  
-Summary: **1 Accepted (`#10`)**, **4 Frozen (`ADR-009` / `ADR-010`: `#1, #2, #3, #7`)**, **5 Satisfied / Synchronized / Spec Verified (`#4` via `RPT-019`; `#5` 21-system inventory [`0 Abstract-Only, 0 Direct Validation`]; `#6` caveats back-ported; `#8` via `p00_baseline_operational_parity_spec.md` & `RPT-020`; `#11` stale framing updated)**, **1 Partial / Unratified (`#9` awaiting `D1`..`D3`)**, **1 Decision-Ready Pending Owner Vote (`#12`: `HOLD` Recommended via `RPT-018` / `P00` Gate UNACCEPTED; `P01` Locked; `Implementation Scope: FROZEN`)**. *(Counts sum to `12 / 12`.)*
+Maturity levels distinguish: **Specification Complete** -> **Owner-Ratified** -> **Execution-Ready (`No`, code frozen)** -> **Experimentally Validated (`None in P00`)**.  
+Summary: **1 Accepted (`#10`)**, **4 Frozen (`ADR-009` / `ADR-010`: `#1, #2, #3, #7`)**, **6 Satisfied / Synchronized / Spec Verified / Owner-Ratified (`#4` via `RPT-019`; `#5` 21-system inventory [`0 Abstract-Only, 0 Direct Validation`]; `#6` caveats back-ported; `#8` via `RPT-020`; `#9` via `ADR-011` + `9/9` audit; `#11` stale framing updated)**, **1 Accepted for P01 Preparation Only (`#12`: `ADR-011`; `Implementation Scope: FROZEN`)**. *(Counts sum to `12 / 12`.)*
 
 | # | Gate Criterion | Artifact Location | Maturity |
 | :---: | :--- | :--- | :---: |
@@ -36,10 +36,10 @@ Summary: **1 Accepted (`#10`)**, **4 Frozen (`ADR-009` / `ADR-010`: `#1, #2, #3,
 | 6 | Research gaps reviewed against existing literature | [`RESEARCH_GAPS.md`](RESEARCH_GAPS.md), `RPT-006`, `RPT-009`–`RPT-012`, `RPT-017` | **Satisfied (`Caveats Back-Ported`):** `TTT-KV`, `LaCT`, and `CogNGen` narrowing caveats back-ported preserving 3-tier evidence separation |
 | 7 | Mathematical vocabulary & metric operationalization documented | `RPT-003` & [`p00_metric_operationalization.md`](specifications/p00_metric_operationalization.md) | **FROZEN (`v1.0`, `ADR-009`)** |
 | 8 | Baseline families identified (`BL-01`..`BL-05`) | [`p00_baseline_and_evaluation_spec.md`](specifications/p00_baseline_and_evaluation_spec.md), [`p00_baseline_operational_parity_spec.md`](specifications/p00_baseline_operational_parity_spec.md), & [`RPT-020`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-020_Day003_Baseline_Operational_Parity_Spec.md) | **Spec Verified (`Code Unbuilt Pending P01`):** Exact `100K +/- 1%` topologies, `ADR-005` joint mutable-byte packing, `BL-04` `<= 1 KB` cutoffs, and analytical FLOP formulas verified in spec |
-| 9 | Evaluation metrics, schemas & `E00.1`–`E00.6` fixtures | `Research Questions/RQ-*/E00_*.md`, [`p00_synthetic_task_schemas.md`](specifications/p00_synthetic_task_schemas.md), `e00_5_h6_probe_fixture_spec.md`, `RPT-014`, `RPT-015`, `RPT-017` | **Partial / Unratified (`RPT-017 §2`):** Child `ADR` drift fixed; `E00.3` `(a,b,c)` vs. `A_w` & `N_nov`, `RPT-014`, and `[Pending Gate #9]` draft controls await owner approval; exec readiness `No` |
+| 9 | Evaluation metrics, schemas & `E00.1`–`E00.6` fixtures | `Research Questions/RQ-*/E00_*.md`, [`p00_synthetic_task_schemas.md`](specifications/p00_synthetic_task_schemas.md), `e00_5_h6_probe_fixture_spec.md`, [`ADR-011`](DECISIONS.md), `RPT-014`, `RPT-015` | **Owner-Ratified (`ADR-011`, `9/9` Audit Passed; Execution-Ready: No):** Shared `A_w` + symbolic `N_nov` `[8,16]` (`{8,12,16}` pilot sweep), `E00.5` `1A`/`2A`/`Delta_1factor` pilot cal, all 6 hardened controls ratified; code stays frozen |
 | 10 | Compute feasibility assessment completed | [`p00_compute_feasibility.md`](specifications/p00_compute_feasibility.md) | **Accepted (`AMD Ryzen 7 5800H`, Hardware Feasibility Only)** |
 | 11 | Research limitations & unresolved questions documented | `RPT-008`, `RPT-010`, `RPT-013`–`RPT-017`, `ADR-010`, & `Research Questions/*/open_questions.md` | **Satisfied (`Stale Framing Updated`):** `RQ-09` deferral header & `RQ-05` #3 draft note synced; unresolved questions preserved |
-| 12 | P00 foundation report accepted | [`RPT-008`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-008_P00_Completion_Gate_Assessment.md), [`RPT-018`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-018_P00_Gate12_Owner_Decision_Packet.md), [`RPT-019`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-019_Day003_Secondary_Baseline_Equation_Audits.md), & [`RPT-020`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-020_Day003_Baseline_Operational_Parity_Spec.md) | **Decision-Ready (`UNACCEPTED` / `HOLD` Recommended on `D1`..`D3`, `D6`; `P01` Locked; `Implementation Scope: FROZEN`)** |
+| 12 | P00 foundation report accepted | [`RPT-008`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-008_P00_Completion_Gate_Assessment.md), [`RPT-018`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-018_P00_Gate12_Owner_Decision_Packet.md), [`ADR-011`](DECISIONS.md), [`p01_software_architecture_and_interface_spec.md`](specifications/p01_software_architecture_and_interface_spec.md) | **`ACCEPTED FOR P01 PREPARATION ONLY` (`ADR-011`; `Implementation Scope: FROZEN`, zero `.py` code)** |
 
 ---
 

@@ -16,17 +16,17 @@
 | **`RPT-005`** | *Comparative Architecture Audit: Published Evidence vs. Claims* | `P00.5` | Draft for Review | [RPT-005](RPT-005_Comparative_Architecture_Audit.md) |
 | **`RPT-006`** | *Research Gaps, Falsifiable Hypotheses & P00 Experimental Agenda* | `P00.6` | Draft for Review | [RPT-006](RPT-006_Research_Gaps_and_Experimental_Agenda.md) |
 | **`RPT-007`** | *200-Day Active Research Execution Roadmap (`2026-12-07` → `2027-06-25`)* | Governance | Active Plan (`v1.0`) | [RPT-007](RPT-007_200_Day_Research_Execution_Roadmap.md) |
-| **`RPT-008`** | *P00 Foundation Completion Gate Assessment & Open Questions* | Gate Review | Decision-Ready (`HOLD` Recommended) | [RPT-008](RPT-008_P00_Completion_Gate_Assessment.md) |
+| **`RPT-008`** | *P00 Foundation Completion Gate Assessment & Open Questions* | Gate Review | **`ACCEPTED FOR P01 PREP ONLY` (`ADR-011`)** | [RPT-008](RPT-008_P00_Completion_Gate_Assessment.md) |
 | **`RPT-009`** | *Literature Reconciliation & Alignment Audit (Output 03)* | Reconciliation | Draft for Owner Review | [RPT-009](RPT-009_Literature_Reconciliation_and_Alignment_Audit.md) |
 | **`RPT-010`** | *P00 Scientific Reconciliation (Output 04)* | Reconciliation | Draft for Owner Review | [RPT-010](RPT-010_P00_Scientific_Reconciliation.md) |
 | **`RPT-011`** | *Deep Reading Verification: Titans App C, Hope §§7–8, CL & PC* | Deep Reading | Verified (`P00`) | [RPT-011](RPT-011_Deep_Reading_Verification_Titans_Hope_CL_PC.md) |
 | **`RPT-012`** | *Deep Research Analysis: GLM-5.4, LaCT, CogNGen & Cross-Session Synthesis* | Deep Research | Verified (`P00`) | [RPT-012](RPT-012_Deep_Research_Analysis_GLM54_LaCT_CogNGen.md) |
 | **`RPT-013`** | *Day 001 Hypotheses Audit, Baseline Alignment, and `E00` Schema Readiness* | Stabilization | Verified (`P00`) | [RPT-013](RPT-013_Day001_Hypotheses_Audit_and_E00_Task_Schemas.md) |
-| **`RPT-014`** | *`E00.5` `H6` Probe-Fixture Ratification Review & Owner Decision Packet* | Ratification Review | Pending Owner Approval | [RPT-014](RPT-014_E00_5_H6_Fixture_Ratification_Review.md) |
-| **`RPT-015`** | *`E00.3` `N_nov` Sampling Hierarchy, Negative Hardness & AUROC Precision Analysis* | Fixture Analysis | Pending Owner Approval (`N_nov` Symbolic) | [RPT-015](RPT-015_E00_3_N_nov_Sampling_and_Precision_Analysis.md) |
+| **`RPT-014`** | *`E00.5` `H6` Probe-Fixture Ratification Review & Owner Decision Packet* | Ratification Review | **Owner-Ratified (`ADR-011 D1`; Code Frozen)** | [RPT-014](RPT-014_E00_5_H6_Fixture_Ratification_Review.md) |
+| **`RPT-015`** | *`E00.3` `N_nov` Sampling Hierarchy, Negative Hardness & AUROC Precision Analysis* | Fixture Analysis | **Owner-Ratified (`ADR-011 D2`: `A_w`, Symbolic `N_nov` `[8,16]`)** | [RPT-015](RPT-015_E00_3_N_nov_Sampling_and_Precision_Analysis.md) |
 | **`RPT-016`** | *Independent Evidence-Based Audit of `RPT-008` (`#4, #5, #6, #8, #9, #11`)* | Gate Audit | `HOLD` Verdict (`Step 3`) | [RPT-016](RPT-016_RPT008_Independent_Evidence_Audit.md) |
 | **`RPT-017`** | *Controlled Evidence Reconciliation Pass (`Criterion #4, #5, #6, #8, #9, #11`)* | Reconciliation | Executed (`P00 HOLD` Preserved) | [RPT-017](RPT-017_Day002_Controlled_Evidence_Reconciliation.md) |
-| **`RPT-018`** | *`P00` Gate `#12` Accept-or-Hold Owner Decision Packet (`Day 3 Closure` + Day 4 Addendum)* | Gate Decision | Decision-Ready (`HOLD` Recommended; `#4`/`#8` Spec-Closed) | [RPT-018](RPT-018_P00_Gate12_Owner_Decision_Packet.md) |
+| **`RPT-018`** | *`P00` Gate `#12` Accept-or-Hold Owner Decision Packet (`Day 3` + `ADR-011` Outcome)* | Gate Decision | **`ACCEPTED FOR P01 PREP ONLY` (`ADR-011`)** | [RPT-018](RPT-018_P00_Gate12_Owner_Decision_Packet.md) |
 | **`RPT-019`** | *Day 4 Secondary & Baseline Equation Audits (`Criterion #4` Closing Record)* | Literature Audit | Verified (`22 Full+Eqns, 2 Core Eqs, 0 Abstract-Only`) | [RPT-019](RPT-019_Day003_Secondary_Baseline_Equation_Audits.md) |
 | **`RPT-020`** | *Day 4 Baseline Operational Parity Specification (`Criterion #8` Closing Record)* | Parity Spec | `Spec Verified` (`100K +/- 1%`, `ADR-005` Packing, FLOPs; Code Unbuilt) | [RPT-020](RPT-020_Day003_Baseline_Operational_Parity_Spec.md) |
 

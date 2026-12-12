@@ -10,8 +10,8 @@ status: open
 
 # P00 Completion Gate Checklist
 
-> [!warning] Gate Status: DECISION-READY (`HOLD` Recommended via `RPT-018` + `RPT-019` + `RPT-020` | `P01` Locked | `Implementation Scope: FROZEN`)
-> Day 4 closed Criteria `#4` (`RPT-019`: `22` Full+Eqns, `2` PDF/SI Core Eqs, `0` Abstract Only) and `#8` (`RPT-020` & `p00_baseline_operational_parity_spec.md`: `100K +/- 1%` topologies, `ADR-005` byte packing, analytical FLOPs; code unbuilt). Gate `#12` stays **`UNACCEPTED` (`HOLD` Recommended)** solely on critical owner ballot items `D1`..`D3` (`RPT-014`, `RPT-015` `N_nov`/`A_w`, `#9` draft controls) and `D6` (Gate `#12` vote). Even after any `P01` transition, `Implementation Scope: FROZEN` (`src/`, `tests/`, `experiments/` free of `.py` code) remains active until separately authorized.
+> [!success] Gate Status: `ACCEPTED FOR P01 PREPARATION ONLY` (`ADR-011` | `9/9` Criterion `#9` Audit Passed | `Implementation Scope: FROZEN`)
+> Day 5 (`2026-12-11`) recorded owner rulings `D1`..`D3` inside [[ADR-011 Day 004 Owner Decision Record]], propagated them across all specs and child `E00_1`..`E00_6` protocols, corrected Criterion `#5` to `0 Abstract-Only`, and passed all `9 / 9` independent Criterion `#9` consistency checks cleanly. Under conditional verdict `D6`, Gate `#12` is **`ACCEPTED FOR P01 PREPARATION ONLY`**, authorizing pre-code `P01` Software Architecture & Interface design while keeping **`Implementation Scope: FROZEN`** (`0` `.py` files inside `src/`, `tests/`, `experiments/`) until separate owner authorization.
 
 - [x] 1. [[Research Charter]] reviewed and frozen (`ADR-009`)
 - [x] 2. [[CRQ - Persistent Non-Autoregressive Computation]] formally defined (`ADR-009`)
@@ -21,7 +21,7 @@ status: open
 - [x] 6. Research gaps (`GAP-01`–`GAP-05`) reviewed against literature (`Satisfied`: `TTT-KV`, `LaCT`, and `CogNGen` narrowing caveats back-ported into `RESEARCH_GAPS.md §2` per `RPT-017`)
 - [x] 7. [[Mathematical Formulation]] & calibration protocol frozen (`ADR-009`)
 - [x] 8. [[Baseline Families Control Matrix]] operational parity (`Spec Verified` via `p00_baseline_operational_parity_spec.md` & `RPT-020`: exact `100K +/- 1%` topologies, `ADR-005` joint mutable-byte packing, `BL-04` `<= 1 KB` cutoffs, and analytical FLOPs verified; code unbuilt pending `P01`)
-- [ ] 9. [[Evaluation Metrics Framework]] & [[E00 Experimental Suite Overview]] (`Partial / Unratified`): child `ADR` contradictions resolved, `E00.3` `(a,b,c)` vs. `A_w` flagged `[Pending Owner Approval]`, `N_nov` symbolic, `RPT-014` & `RPT-015` unratified (`D1`..`D3` pending); execution readiness `No`
+- [x] 9. [[Evaluation Metrics Framework]] & [[E00 Experimental Suite Overview]] (`Owner-Ratified` via [[ADR-011 Day 004 Owner Decision Record]] after `9/9` audit pass; `Execution-Ready: No`, `Experimentally Validated: None in P00`): `D1` `Option 1A` + `128` probes + pilot `gamma_MPME^H6`/`Delta_1factor`; `D2` shared `A_w` + symbolic `N_nov` `[8,16]` with `{8,12,16}` pilot sweep; all `D3` six controls ratified and synced across `E00_1`..`E00_6`
 - [x] 10. Compute feasibility verified (`AMD Ryzen 7 5800H`, 14 GiB RAM, CPU-only, `ADR-002`; hardware feasibility only, not statistical power)
 - [x] 11. Research limitations & unresolved questions documented (`Satisfied`: `RQ-09` `ADR-008` deferral header & `RQ-05` #3 draft annotation synced; open questions preserved)
-- [ ] 12. Formal `P00` Foundation Gate Report (`RPT-008`) formally accepted (**Decision-Ready via `RPT-018` + `RPT-019` + `RPT-020`: `HOLD` Recommended / `UNACCEPTED`; critical owner ballot `D1`..`D3` & `D6` pending on `RPT-014`, `RPT-015`, `#9` draft controls; `P01` locked; `Implementation Scope: FROZEN`**)
+- [x] 12. Formal `P00` Foundation Gate Report (`RPT-008`) formally accepted (**`ACCEPTED FOR P01 PREPARATION ONLY` via [[ADR-011 Day 004 Owner Decision Record]] on `2026-12-11`: `12 / 12` Criteria resolved; pre-code `P01` Software Architecture & Interface design authorized; `Implementation Scope: FROZEN` until separately unlocked**)

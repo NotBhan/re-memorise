@@ -1,9 +1,9 @@
 # `RPT-015`: `E00.3` `N_nov` Sampling Hierarchy, Negative Hardness & AUROC Precision Analysis
 
 - **Document ID:** `RPT-015`
-- **Date:** 2026-12-09 (`Day 002`, Working Session Day 3 Step 2)
+- **Date:** 2026-12-09 (`Day 002`, Working Session Day 3 Step 2; `ADR-011` owner rulings applied `2026-12-11` / `Day 004`)
 - **Target Specification:** [`docs/specifications/p00_synthetic_task_schemas.md §3.3`](../docs/specifications/p00_synthetic_task_schemas.md#L145-L162) & [`E00_3_contradiction_retention_protocol.md`](../Research%20Questions/RQ-06%20-%20Uncertainty%20Contradiction%20and%20Staleness%20Detection/E00_3_contradiction_retention_protocol.md)
-- **Governance Status:** **`N_nov` KEPT SYMBOLIC (`[PENDING OWNER DECISION]`):** Sensitivity and design analysis only; no numeric constant frozen or pre-selected; `P00` Gate `#12` stays `UNACCEPTED`; `P01` locked; `Implementation Scope: FROZEN`.
+- **Governance Status:** **`ADR-011 D2` RATIFIED (`2026-12-11`): Shared `A_w` Approved & `N_nov` Kept Symbolic in `[8, 16]` with Permitted `{8, 12, 16}` Pilot Sweep:** Replacing legacy `(a, b, c)` group tags with shared world pool `A_w` (`|A_w| = 4`) is approved; `N_nov` stays symbolic within `[8, 16]` under a permitted parameterized `P01` pilot sweep (`{8, 12, 16}`) on pilot `worlds 100-124` (`seeds 0-4`) prior to `Gate G1` freeze; **`Implementation Scope: FROZEN`**.
 
 ---
 
@@ -79,11 +79,11 @@ total active stored triples (`24 + N_nov`), and episode steps (`120` Phase-1 + `
 
 ---
 
-## 4. Analytical Conclusion & Candidate Options (No Numerical Freeze)
+## 4. Analytical Conclusion & Ratified `ADR-011 D2` Policy
 
-`N_nov` stays **strictly symbolic (`[PENDING OWNER DECISION]`)** pending joint owner review alongside [`RPT-014`](RPT-014_E00_5_H6_Fixture_Ratification_Review.md) under Gate `#9`:
+Under [`ADR-011`](../docs/DECISIONS.md) (`2026-12-11`), owner rulings `D2a` and `D2b` close the `E00.3` specification design while keeping `N_nov` unfixed prior to pilot measurement:
 
-- **Defensible Candidate Range:** **`8 <= N_nov <= 16`** (`e.g. {8, 12, 16}`) avoids the `N_nov <= 4` quantization/SE cliff, avoids the `N_nov >= 24` persistent-capacity overload (`48+` facts vs. `24` in `E00.1`), and achieves over `80%` of the asymptotic AUROC precision gain bounded by `n_+ = 8`.
-- **Two Concrete Owner Questions for Combined Gate `#9` Review:**
-  1. **Attribute Pool Anti-Shortcut Rule:** Confirm replacing disjoint attributes `(a, b, c)` in `E00.3` with shared world attributes drawn from `A_w` (`|A_w| = 4`) across `E_A`, `E_B`, and `E_C` (§2.2).
-  2. **Candidate Set Comparison (`8`, `12`, or `16`; `N_nov` Remains Symbolic):** Select `N_nov` only after combined review against `E00.5 H6` fixture memory/compute budgets (without adopting any default yet: `8` limits total load to `32` facts with `0.0156` grid resolution; `12` spans `36` facts with `0.0104` resolution; `16` spans `40` facts with `0.0078` resolution). None of these options relies on AUROC class-count balancing.
+- **Defensible Range Preserved (`8 <= N_nov <= 16`):** Avoids the `N_nov <= 4` quantization/SE cliff, avoids `N_nov >= 24` persistent-capacity overload (`48+` facts vs. `24` in `E00.1`), and captures over `80%` of the asymptotic AUROC precision gain bounded by `n_+ = 8`.
+- **Two Ratified `ADR-011 D2` Rules (`2026-12-11`):**
+  1. **Attribute Pool Anti-Shortcut Rule (`D2a Option A` -- Ratified):** Replaces disjoint attributes `(a, b, c)` in `E00.3` with shared world attributes drawn from `A_w` (`|A_w| = 4`) uniformly across `E_A`, `E_B`, and `E_C` (§2.2).
+  2. **Symbolic `N_nov` & Parameterized Pilot Sweep (`D2b` -- Ratified):** Keep `N_nov` symbolic within `[8, 16]` in `P00`, and permit a parameterized `P01` pilot sweep over `{8, 12, 16}` (`32`, `36`, or `40` stored facts) strictly on pilot `worlds 100-124` (`seeds 0-4`) to estimate empirical between-world heterogeneity `tau_w` and capacity pressure. The `N_nov` selection rule must be documented prior to confirmatory evaluation, confirmatory `worlds 125-149` must never be used for tuning, and the selected integer count must be frozen prior to `Gate G1` execution. None of these rules rely on AUROC class-count balancing.

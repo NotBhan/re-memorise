@@ -17,8 +17,8 @@ phase: P00-Foundation
 > [!abstract] Project Mission
 > **RE:Memorise** (*Refined Engine*) investigates whether a neural computational system can continuously learn from observations, maintain persistent latent representations, and perform inference directly through internal state evolution—without depending on autoregressive token prediction as its primary computational substrate.
 
-> [!warning] Active Phase Gate (`P00: Scientific Foundation`, Day 4 Spec Closure)
-> **P00 Gate: UNACCEPTED (`HOLD` Recommended via `RPT-018` + `RPT-019` + `RPT-020`; `10 / 12` Criteria Closed/Spec-Verified) | P01: LOCKED | Implementation Scope: FROZEN (`ADR-000`):** Criteria `#4` (`RPT-019`) and `#8` (`RPT-020`) are closed in spec form with `0` `.py` files written. Complete critical owner decisions `D1`..`D3` (`RPT-014`, `RPT-015` `N_nov`/`A_w`, `#9` draft controls) & `D6` in `RPT-018` and [[P00 Completion Gate]] before `P01` unlocks; `src/` remains separately frozen even after `P01` transition.
+> [!success] Active Phase Gate (`P00` Closed via `ADR-011` -> `P01` Pre-Code Prep; `Implementation Scope: FROZEN`)
+> **P00 Gate `#12`: `ACCEPTED FOR P01 PREPARATION ONLY` (`ADR-011`, `2026-12-11`, `9/9` Criterion `#9` Audit Passed) | P01: Pre-Code Preparation Authorized | Implementation Scope: FROZEN (`ADR-000`):** Owner rulings `D1`..`D3` are ratified (`12/12` P00 Criteria resolved), unlocking pre-code `P01` Software Architecture & Interface design (`p01_software_architecture_and_interface_spec.md`). **`0` `.py` files exist in `src/`, `tests/`, `experiments/`**; lifting code freeze requires a separate owner authorization.
 > **200-Day Goal (`2026-12-07` → `2027-06-25`):** Cover **≥ 4 of 8 Research Questions** rigorously on CPU (`AMD Ryzen 7 5800H`, 14 GiB RAM). See [[200-Day Research Plan]].
 
 ---
@@ -47,7 +47,7 @@ See [[Tripartite Mechanism Model]] and [[Mathematical Formulation]] for formal e
 
 ### Governance & Strategy
 - [[Research Charter]] · [[200-Day Research Plan]] · [[P00 Completion Gate]]
-- ADRs: [[ADR-000 P00 Foundation Freeze]] · [[ADR-001 Dual Repo & Obsidian Workflow]] · [[ADR-002 CPU-First Experimental Discipline]] · [[ADR-003 Tripartite Mechanism Separation]] · [[ADR-004 Unbundled Evaluation Metrics]] · [[ADR-006 Three-Form Learning & RQ-09]] · [[ADR-007 Pilot-Calibrated Thresholds]] · [[ADR-008 Reconciliation & Scope Containment]] · [[ADR-009 Charter & Calibration Freeze]] · [[ADR-010 Day 001 Owner Decision Record]]
+- ADRs: [[ADR-000 P00 Foundation Freeze]] · [[ADR-001 Dual Repo & Obsidian Workflow]] · [[ADR-002 CPU-First Experimental Discipline]] · [[ADR-003 Tripartite Mechanism Separation]] · [[ADR-004 Unbundled Evaluation Metrics]] · [[ADR-006 Three-Form Learning & RQ-09]] · [[ADR-007 Pilot-Calibrated Thresholds]] · [[ADR-008 Reconciliation & Scope Containment]] · [[ADR-009 Charter & Calibration Freeze]] · [[ADR-010 Day 001 Owner Decision Record]] · [[ADR-011 Day 004 Owner Decision Record]]
 
 ### Research Questions (`CRQ` & `RQ-01` – `RQ-08`, plus Deferred `RQ-09`)
 - **Central Question:** [[CRQ - Persistent Non-Autoregressive Computation]]
@@ -72,7 +72,7 @@ See [[Tripartite Mechanism Model]] and [[Mathematical Formulation]] for formal e
 ### Literature & Experiments
 - [[Literature Synthesis MOC]] · [[Paper-to-Component Provenance Map]] · [[Comparative Architecture Matrix]]
 - [[E00 Experimental Suite Overview]] · [[Evaluation Metrics Framework]] · [[Baseline Families Control Matrix]]
-- **Latest Journal:** [[2026-12-10 - Day 003 - Baseline Equation Audits and Operational Parity Spec]] (prev: [[2026-12-09 - Day 002 - E00.5 H6 Ratification Review and Provenance Map]])
+- **Latest Journal:** [[2026-12-11 - Day 004 - ADR-011 Criterion 9 Closure and P01 Prep Gate]] (prev: [[2026-12-10 - Day 003 - Baseline Equation Audits and Operational Parity Spec]])
 
 ---
 

@@ -1,9 +1,9 @@
 # `RPT-014`: `E00.5` `H6` Probe-Fixture Ratification Review & Owner Decision Packet
 
 - **Document ID:** `RPT-014`
-- **Date:** 2026-12-09 (`Day 002`, Working Session Day 3 Step 1)
+- **Date:** 2026-12-09 (`Day 002`, Working Session Day 3 Step 1; `ADR-011` owner rulings applied `2026-12-11` / `Day 004`)
 - **Target Reviewed:** [`docs/specifications/e00_5_h6_probe_fixture_spec.md`](../docs/specifications/e00_5_h6_probe_fixture_spec.md)
-- **Governance Status:** **PENDING OWNER RATIFICATION** (Nothing pre-frozen; Gate `#9` stays `Partial: Not Execution-Ready`; Gate `#12` stays `UNACCEPTED`; `P01` locked; `Implementation Scope: FROZEN`)
+- **Governance Status:** **OWNER-RATIFIED PER `ADR-011 D1` (`2026-12-11`)** (`Option 1A`, `Option 2A = 128`, `gamma_MPME^H6` unfixed and pilot-calibrated alongside `Delta_1factor` on `seeds 0-4` with `N_eff = 5`; **`Implementation Scope: FROZEN`**; calibration != confirmatory evidence).
 
 ---
 
@@ -66,20 +66,15 @@ $$\text{Threshold}_{\text{ADR-007}} = \max\!\Big(k_\alpha\,\frac{\hat{\sigma}_{\
 | **`0.35`** | `0.3281` | **`39.06%`** | Clears `25%` single-factor floor by `+14.06` pts | Stricter midpoint candidate |
 | **`0.50`** | `0.4688` | **`53.13%`** | Clears half the null-to-oracle span (`> 2x` single-factor floor) | Strong compositional margin above `25%` |
 
-*(Final selection of $\gamma_{\text{MPME}}^{H6}$ remains **DEFERRED** until Step 2 and Step 3 complete, alongside explicit verification of single-factor uncertainty $\hat{\sigma}_{\text{1factor}}$ and effective sample size alignment.)*
+*(Per `ADR-011 D1c` [`2026-12-11`], **`gamma_MPME^H6` is NOT fixed in `P00`**. It is calibrated during the `P01` pilot on `seeds 0-4` / `worlds 100-124` alongside `Delta_1factor`, preserving `N_eff = N_seeds = 5` strictly for seed-level summary means before confirmatory `seeds 5-14`. Pilot calibration remains calibration, not confirmatory evidence.)*
 
 ---
 
-## 3. Explicit Owner Decision Packet (Action Required for Ratification)
+## 3. Owner Decision Record (`ADR-011 D1` Applied `2026-12-11`)
 
-Please confirm your decision on each unratified item below (none are pre-frozen):
+The project owner ratified the following `D1` decisions inside [`ADR-011`](../docs/DECISIONS.md):
 
-1. **Four-Regime Specification (`e00_5_h6_probe_fixture_spec.md` §1–§4):**
-   - *Owner Posture:* Conceptual four-regime separation is provisionally sound subject to the statistical clarifications in §2.4; stays open for combined final ratification alongside `E00.3`.
-   - *Available Options:* Approve revised 4-regime spec (`Option 1A`, unused signal complement `W_sig \ span(U_w)`) or modify to intra-class convex interpolation (`Option 1B`).
-2. **Checkpoint Probe Counts:**
-   - *Owner Posture:* Provisionally favors **`128`** (`Option 2A`: full `P_seen` + `P_unseen` sweep) over **`96`** (`Option 2B`), pending explicit coverage/estimand verification in the combined Gate `#9` review.
-3. **$\gamma_{\text{MPME}}^{H6}$ Calibration Fraction & `N_eff` Rule:**
-   - **Deferred:** Numerical selection (`0.25`, `0.35`, `0.50`) stays open until the `ADR-007` single-factor ablation margin (`Delta_1factor`), seed-level `N_eff = N_seeds = 5` scope, and `E00.3` design review are finalized together.
-4. **Governance Posture (`RPT-014` Stays a Review Document):**
-   - `RPT-014` remains a review and decision-support document, **not** an approval record. **`P00` Gate `#12` stays UNACCEPTED**, **`P01` stays LOCKED**, and **`Implementation Scope: FROZEN`** until Step 2 (`E00.3 N_nov` analysis), Step 3 (`RPT-008` substance audit), and explicit owner acceptance complete.
+1. **Four-Regime Specification (`D1a` = `Option 1A`):** Approved four separated probe regimes retaining the unused core signal complement construction `W_sig \ span(U_w)` (`Option 1B` intra-class blend and `Option 1C` dropping `H6` rejected).
+2. **Checkpoint Probe Counts (`D1b` = `Option 2A`):** Approved **`128`** deterministic read-only queries per checkpoint (`32 + 16 + 16 + 32 + 32`), rejecting `96` (`Option 2B`).
+3. **$\gamma_{\text{MPME}}^{H6}$ Calibration & `N_eff` Rule (`D1c`):** Confirmed keeping numerical $\gamma_{\text{MPME}}^{H6}$ unfixed in `P00`; it will be calibrated during the `P01` pilot (`seeds 0-4`, `worlds 100-124`) alongside `Delta_1factor`, preserving **`N_eff = N_seeds = 5`** strictly for seed-level summaries (probes, checkpoints, and worlds are never treated as independent seed-level units).
+4. **Governance Posture:** Ratifying [`e00_5_h6_probe_fixture_spec.md`](../docs/specifications/e00_5_h6_probe_fixture_spec.md) establishes `Owner-Ratified` specification readiness (not execution readiness or experimental validation). **`Implementation Scope: FROZEN`** remains strictly in force (`0` `.py` files in `src/`, `tests/`, `experiments/`).

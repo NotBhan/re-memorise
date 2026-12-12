@@ -4,13 +4,13 @@ tags:
   - moc
   - experiment
   - phase/p00
-status: pre-registered-draft
+status: owner-ratified-code-frozen
 ---
 
 # E00 Pre-Registered Experimental Suite (`P00.6` → `P01+`)
 
-> [!warning] Freeze Enforcement (`ADR-000`)
-> Experiments below are pre-registered during `P00`. Zero execution occurs until [[P00 Completion Gate]] passes (`Day 025`).
+> [!note] Phase & Code Posture (`ADR-011` Applied `2026-12-11`)
+> Experiments below are **Owner-Ratified in Specification Form** (`ADR-011`), and `P00` Gate `#12` (`ACCEPTED FOR P01 PREPARATION ONLY`) unlocks pre-code architecture design only. Zero `.py` coding, training, or execution occurs until `Implementation Scope: FROZEN` is lifted by separate owner authorization.
 
 ## Live Experiment Tracker
 ![[Experiments & Protocols.base]]
