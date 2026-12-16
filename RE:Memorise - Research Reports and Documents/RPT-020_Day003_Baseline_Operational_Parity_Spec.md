@@ -10,7 +10,7 @@
 
 ## 1. Purpose & Methodology
 
-[`RPT-016`](RPT-016_RPT008_Independent_Evidence_Audit.md) and [`RPT-017`](RPT-017_Day002_Controlled_Evidence_Reconciliation.md) kept Gate Criterion `#8` marked **Incomplete Evidence** because `BL-01`..`BL-05`, their mechanistic negative controls (`Engram`, `TTT-KV`, `Universal Transformer`, `Edge-Swap`, `Fresh-Init`, `Hope-CMS Rate-Equalized`), and continual-learning comparators (`ER`, `DER++`, `A-GEM`, `EWC`, `SI`, `CBP`) lacked exact integer hidden sizes, `<= +/- 5%` parameter verification, unified `ADR-005` mutable-byte packing formulas, and analytical FLOP counts.
+[`RPT-016`](RPT-016_RPT008_Independent_Evidence_Audit.md) and [`RPT-017`](RPT-017_Day002_Controlled_Evidence_Reconciliation.md) kept Gate Criterion `#8` marked **Incomplete Evidence** because `BL-01`..`BL-05`, their mechanistic negative controls (`Engram`, `TTT-KV`, `Universal Transformer`, `Edge-Swap`, `Fresh-Init`, `Hope-CMS Rate-Equalized`), and continual-learning comparators (`ER`, `DER++`, `A-GEM`, `EWC`, `SI`, `CBP`) lacked exact integer hidden sizes, `<= +/- 5%` parameter verification, unified mutable-byte packing formulas, and analytical FLOP counts.
 
 During Day 4 (`2026-12-10`), exact closed-form layer sizing and arithmetic FLOP verification (`2 * MACs` + normalization/gating ops) were solved and verified via Python structural checks over `[obs_vec_f32 (64), obs_mask_f32 (64)] => d_in = 128`, common `d_out = 24`, and outer parameter target `P_target = 100,000` (`[95,000, 105,000]`). Zero `.py` files were written to `src/`, `tests/`, or `experiments/`.
 
@@ -18,7 +18,7 @@ During Day 4 (`2026-12-10`), exact closed-form layer sizing and arithmetic FLOP 
 
 ## 2. Executive Verification Summary
 
-| System Family | Verified Parameter Range | Band Deviation vs. `100,000` | Verified Mutable Byte Footprint (`ADR-005`) | Forward FLOPs / Step Range | Update FLOPs / Step Range |
+| System Family | Verified Parameter Range | Band Deviation vs. `100,000` | Verified Mutable Byte Footprint (`Byte Parity`) | Forward FLOPs / Step Range | Update FLOPs / Step Range |
 | :--- | :---: | :---: | :--- | :---: | :---: |
 | **`BL-01` (3H ResMLP)** | `100,069` | `+0.07%` | `0 B` (`0f`) | `200,488` | `0` |
 | **`BL-02a` (`GRU` `h=64/96/128`)** | `99,923`..`99,983` | `-0.08%`..`-0.02%` | `256 B`, `384 B`, `512 B` | `200,262`..`200,578` | `0` (state update inside fwd) |
@@ -38,8 +38,8 @@ Every specified configuration lies within **`[-0.68%, +0.11%]`** of `P_target = 
 
 ## 3. Three Structural Validity Findings Resolved by Operationalization
 
-1. **Mamba Causal-Conv Buffer (`+192f = 768 B`) Under `ADR-005`:** Keeping `d_conv = 4` on `d_inner = 64` retains `3 * 64 = 192` floats of raw short-horizon observations between steps, disqualifying `BL-02b` from `0.25 KB` (`64f`) parity and reducing maximum state rank `d_state` at `{1, 4, 16} KB` from `{4, 16, 64}` to `{1, 13, 61}`. Separating default **vector-step `d_conv = 1` (`NoConv`)** from an explicit `Conv4` short-window control keeps capacity curves clean across `0.25..16 KB`.
-2. **`BL-04` Small-Byte Infeasibility Discovery (`0.25 / 1 KB`):** Under honest `ADR-005` mutable accounting where both test-time adapted weights (`head = 408f`, `adp+head = 712f`) and replay/importance buffers share `C_byte`, **`ER`, `DER++`, `A-GEM`, `EWC`, and `SI` cannot execute inside `0.25 KB (64f)` or `1 KB (256f)`** on this `100K` trunk (`128->249->249->16->16->24`). Furthermore, `EWC (head 4,896 B)` and `SI (head 6,528 B)` only fit at **`16 KB`**, while `CBP` (`2,848 B`) fits at `4 KB`. Documenting these exact cutoffs stops replay/Fisher baselines from gaining covert capacity advantages.
+1. **Mamba Causal-Conv Buffer (`+192f = 768 B`) Under Joint Mutable-Byte Parity:** Keeping `d_conv = 4` on `d_inner = 64` retains `3 * 64 = 192` floats of raw short-horizon observations between steps, disqualifying `BL-02b` from `0.25 KB` (`64f`) parity and reducing maximum state rank `d_state` at `{1, 4, 16} KB` from `{4, 16, 64}` to `{1, 13, 61}`. Separating default **vector-step `d_conv = 1` (`NoConv`)** from an explicit `Conv4` short-window control keeps capacity curves clean across `0.25..16 KB`.
+2. **`BL-04` Small-Byte Infeasibility Discovery (`0.25 / 1 KB`):** Under honest joint mutable accounting where both test-time adapted weights (`head = 408f`, `adp+head = 712f`) and replay/importance buffers share `C_byte`, **`ER`, `DER++`, `A-GEM`, `EWC`, and `SI` cannot execute inside `0.25 KB (64f)` or `1 KB (256f)`** on this `100K` trunk (`128->249->249->16->16->24`). Furthermore, `EWC (head 4,896 B)` and `SI (head 6,528 B)` only fit at **`16 KB`**, while `CBP` (`2,848 B`) fits at `4 KB`. Documenting these exact cutoffs stops replay/Fisher baselines from gaining covert capacity advantages.
 3. **`BL-03b` Static LUT Inside `P` vs. Mutable `M_t`:** Including the frozen `512 x 32` (`16,384` float) lookup table inside outer parameter count `P = 99,947` preserves parameter parity (`-0.05%`) while maintaining strict `0 B` online adaptation (`BL-03b` cannot learn novel post-meta-train facts across `session_boundary`).
 
 ---

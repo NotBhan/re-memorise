@@ -148,3 +148,62 @@
      - **Strict Separation (`P01` Prep vs. Code Implementation):** `Implementation Scope: FROZEN` stays unconditionally in force under all outcomes (`0` `.py` files inside `src/`, `tests/`, and `experiments/`). Any authorized transition to `P01` preparation permits pre-code architecture/interface design only; lifting the code freeze requires separate, explicit owner authorization.
 - **Epistemic Guardrail:** Ratifying fixture specifications in `ADR-011` marks them **Owner-Ratified in Specification Form**, not execution-ready or experimentally validated. Pilot calibration (`seeds 0-4`, `worlds 100-124`) establishes threshold bounds only and never substitutes for confirmatory evidence (`seeds 5-14`, `worlds 125-149`). Frozen [`CHARTER.md`](CHARTER.md), [`RESEARCH_QUESTIONS.md`](RESEARCH_QUESTIONS.md), [`HYPOTHESES.md`](HYPOTHESES.md), [`p00_metric_operationalization.md`](specifications/p00_metric_operationalization.md), `ADR-009`, and `ADR-010` historical clauses remain untouched.
 - **Affected Documents:** `docs/DECISIONS.md`, `docs/RESEARCH_STATUS.md`, `docs/specifications/p00_synthetic_task_schemas.md`, `docs/specifications/e00_5_h6_probe_fixture_spec.md`, `Research Questions/RQ-*/E00_*.md`, `RPT-008`, `RPT-014`, `RPT-015`, `RPT-018`, Obsidian Governance & Experiment notes, execution logs, and (if `D6` audit passes) pre-code `docs/specifications/p01_software_architecture_and_interface_spec.md`.
+
+
+---
+
+## ADR-012: P01 v1.2 Engineering Specification Sign-Off and Continued Code Freeze (`Option B`)
+- **Date:** 2026-12-12 (`Day 005` on the 200-day research roadmap / Working Session Day `6`)
+- **Status:** Accepted (`Option B` Selected; **`Implementation Scope: FROZEN`**)
+- **Decision:** **`P01 v1.2: ACCEPTED AS FROZEN ENGINEERING SPECIFICATION.`**
+- **Disposition:** `DESIGN READY WITH EXPLICIT LIMITATIONS`
+- **Governance Summary:** Date `2026-12-12`, `Day 005`, Working Session Day `6`, Decision `Option B`, `Implementation Scope: FROZEN`, `P01 v1.2` accepted as frozen engineering specification, Execution readiness: **Not established**, Empirical validation: **Not established**.
+- **Context:** Following `ADR-011` (`P00` Exit Gate `G0` accepted for `P01` preparation only), Day 5 engineering review and design audit cycles produced [`p01_software_architecture_and_interface_spec.md`](specifications/p01_software_architecture_and_interface_spec.md) (`v1.2`), committed and pushed to `origin/main` in commit `f7966fb` (`docs(re-memorise): finalize P01 v1.2 design and governance`, `34` files, excluding and preserving the user-owned unstaged change in `docs/HYPOTHESES.md`). Day 6 governance signs off `P01 v1.2` as a frozen engineering specification while selecting **Option B** to keep all software implementation frozen.
+- **Scope Accepted (Historical `P01 v1.2` Baseline at `f7966fb`):**
+  1. `P01` software architecture and interface specification `v1.2` (committed in `f7966fb`).
+  2. Documented interface contracts (`ModelInputPacket`, `VerifierOracleRecord`, `StatefulAgent.step(packet, persistent_state_in)`, `PersistentStateBundle`, normalized `1:K:M` telemetry schemas `RunManifestRecord`, `BoundaryAuditRecord`, and `QueryEventRecord`, plus acyclic AST import boundaries).
+  3. Deterministic seed derivation design (`REM_SEED_V1` length-prefixed SHA-256 binary framing, domain-separated world, init, and episode streams, `13` known-answer test vectors, canonical `RunKey`, and split/world partition rules).
+  4. Serialization and persistent-state accounting design (`REMST01` binary framing and checksum, 3-tier reload verification, 5 separated byte categories `B_tensor`, `B_metadata + B_nonTensor`, `B_serialized`, transient working memory, and `B_process` RSS, binary `object_leakage_audit`, six object accounting rules, and `frozen_components_snapshot`).
+  5. `E00.1` to `E00.6` synthetic-world design (`E00_1Config` through `E00_6Config`, all six `ADR-011` controls, pre-registered `E00.3` `N_nov` in `{8, 12, 16}` pilot selection algorithm, `E00.5` `384`/`768` H6 checkpoint schedule, and `E00.6` `float64`/`float32` elementwise `Q_mix` norm checks).
+  6. Baseline integration architecture (`BL-01` through `BL-05` and `Hope-CMS` under the governing `<= +/- 5%` Charter parameter-parity ceiling `[95,000, 105,000]`, exact integer `P_exact` assertions `[99,320, 100,111]` across registered `11` baseline/control identifiers, and `BL-04` `INFEASIBLE_UNDER_CAP` reporting).
+  7. `Gate G1` test and acceptance architecture (`16` mandatory test groups in `tests/` and signed immutable `pilot_calibration_manifest.json` provenance).
+  8. Explicit CPU feasibility limitations (measured host hardware profile `AMD Ryzen 7 5800H`, `14 GiB` RAM, `Python 3.14.10`, CPU-only separated from unmeasured runtime projections, defaulting execution to `W = 1` sequential mode until measured).
+- **Explicit Limitations (Not Established):**
+  Accepting `P01 v1.2` as a frozen engineering specification establishes specification completeness only. The following are **not established**:
+  - Implementation correctness
+  - Runtime feasibility
+  - Empirical validity of `H1` to `H6`
+  - `Gate G1` execution readiness
+  - Successful baseline parity
+  - Successful experimental execution
+  - Actual memory-budget compliance under execution
+  - Actual CPU/RSS feasibility (all benchmark values currently marked `UNMEASURED`, including per-experiment peak RSS, `E00.5` `768`-probe peak RSS, per-seed wall-clock time, `W_max`, and concurrent RAM headroom, remain `UNMEASURED`)
+- **Code-Freeze Ruling (`Option B` Selected):**
+  - **`Implementation Scope: FROZEN`**. No implementation authorization is granted by `ADR-012`.
+  - Prohibited until a separate, explicit owner decision is recorded in an approved ADR:
+    - `P01` harness implementation (`src/`, `tests/`, `experiments/`)
+    - Synthetic generator implementation
+    - `BL-01` to `BL-05` implementation
+    - `Gate G1` execution
+    - Experimental training or sweeps
+    - `P02+` implementation
+  - Do not reinterpret `P00` acceptance (`ADR-011`) or `P01` design sign-off (`ADR-012`) as implementation permission.
+- **Epistemic Guardrail:** Frozen [`CHARTER.md`](CHARTER.md), [`RESEARCH_QUESTIONS.md`](RESEARCH_QUESTIONS.md), [`HYPOTHESES.md`](HYPOTHESES.md) (including the preserved user-owned unstaged edit), [`p00_metric_operationalization.md`](specifications/p00_metric_operationalization.md), and historical clauses `ADR-000` to `ADR-011` remain unmodified. Specification consistency does not substitute for software conformance (`Gate G1`), experimental execution, or scientific validation of `H1` to `H6`.
+
+### Post-Sign-Off Errata Reconciliation (`2026-12-12`)
+- **Original Decision:** `P01 v1.2` (committed verbatim at [`f7966fb`](specifications/p01_software_architecture_and_interface_spec.md)) accepted as a frozen engineering specification (`DESIGN READY WITH EXPLICIT LIMITATIONS`) under **Option B** (`Implementation Scope: FROZEN`). The committed `f7966fb` snapshot remains preserved as the historical `v1.2` acceptance baseline.
+- **Subsequent Discovery:** A post-sign-off repository inconsistency audit verified four internal defects in `P01 v1.2` (`f7966fb`):
+  1. `§2.1` lines 75 and 88 contained stale raw concatenation formulas (`uint64_le(s_parent) || domain_utf8 || "v1"` and `episode_root_seed || "fresh_init_task" || uint64_le(checkpoint_t) || "v1"`) that contradicted `derive_child_seed` (line 68) and the 10 literal child SHA-256 test vectors (lines 73–74);
+  2. `§5` line 177 carried a symbol typo (`P_persistent_payload`) above the `B_persistent_payload` equation;
+  3. `§6` / `§7.3` used ambiguous `"11 registered BL topologies"` wording for `11` registered baseline/control families spanning `21` Table 2.1 parameterized configurations (`p00_baseline_operational_parity_spec.md §2.1`) and omitted the `4 KB` `EWC`/`SI`/`A-GEM adp+head` cutoffs in `§7.3`;
+  4. `§1` (line 22) and `§5` (along with Day 4–5 parity specs and reports) misattributed unified Memory Byte Parity (`Charter Part II §7` / `ADR-003` / `p00_baseline_operational_parity_spec.md §1.3 & §3`) to `ADR-005` (`200-Day Research Scope Prioritization`).
+- **Errata Action:** Prepared non-architectural post-acceptance errata corrections inside [`docs/specifications/p01_software_architecture_and_interface_spec.md`](specifications/p01_software_architecture_and_interface_spec.md) (`Header/Preamble`, `§1`, `§2.1`, `§5`, `§6`, `§7.3`, plus `§9 Revision History`) alongside parity citation repairs across `p00_baseline_and_evaluation_spec.md`, `p00_baseline_operational_parity_spec.md`, `RPT-008`, `RPT-018`, `RPT-020`, `RESEARCH_STATUS.md`, Gate `G1` checklist, and Obsidian notes. No architectural design choices, frozen `P00` definitions, `ADR-000`–`ADR-011`, or frozen `E00` experimental protocols were altered.
+- **Current Proposed Authoritative Revision (As of `2026-12-12`):** `P01 v1.2.1 — ERRATA RECONCILIATION` awaited renewed project-owner approval following the `2026-12-12` inconsistency audit before superseding historical `v1.2` (`f7966fb`).
+
+### Renewed Owner Approval of `P01 v1.2.1` and Deferred `ADR-013` (`2026-12-16`, Calendar Day 009 / Working Session Day 7)
+- **Owner Decision (`2026-12-16`):** Following Stage 1 independent inspection of the full `10`-hunk working-tree diff against committed `P01 v1.2` (`f7966fb`) and verification of `13/13` `REM_SEED_V1` seed vectors, `11` baseline families / `21` Table 2.1 topologies, persistent-state accounting, `E00.3`/`E00.5`/`E00.6` parameters, untouched frozen `P00` files/`ADR-000`–`ADR-011`, and preserved unstaged `docs/HYPOTHESES.md` diff:
+  1. **`P01 v1.2.1 — ERRATA RECONCILIATION` is accepted as the current engineering specification** (`DESIGN READY WITH EXPLICIT LIMITATIONS`), **superseding `P01 v1.2` (`f7966fb`) as the active engineering baseline**.
+  2. **`P01 v1.2` (`f7966fb`) and its original `2026-12-12` `ADR-012` acceptance remain preserved historically** (history is not rewritten).
+  3. **`Implementation Scope: FROZEN`** (**Path B selected; `ADR-013` explicitly deferred**). **No software implementation, Wave 1 work, training, benchmark execution, or experimental sweep is authorized** (`0` `.py` files in `src/`, `tests/`, `experiments/`).
+  4. **Execution readiness and empirical validation remain not established.** Lifting `Implementation Scope: FROZEN` still requires a separate, explicit project-owner decision recorded in a future approved ADR (`ADR-013`) enumerating exact permitted paths, tests, dependencies, and prohibited scopes.
+- **Affected Documents:** `docs/DECISIONS.md`, `docs/RESEARCH_STATUS.md`, `README.md`, `AGENTS.md`, `docs/AGENTS.md`, `docs/specifications/p01_software_architecture_and_interface_spec.md` (`v1.2.1` accepted engineering spec), `docs/specifications/p00_baseline_and_evaluation_spec.md`, `docs/specifications/p00_baseline_operational_parity_spec.md`, `RE:Memorise - Research Reports and Documents/RPT-008`, `RPT-018`, `RPT-020`, `README.md`, `docs/checklists/p01_gate_g1_pre_code_benchmark_acceptance_checklist.md`, `logs/research_log.md`, `logs/daily_summary.md`, `logs/phase_log.md`, and Obsidian Governance, Baseline, & Day 005/Day 009 Journal notes.

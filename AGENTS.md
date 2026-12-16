@@ -1,6 +1,6 @@
 # RE:Memorise — Root Agent & Researcher Instructions
 
-> **Status:** Active Phase `P00 — Scientific Foundation` (`P00.0` Intake & Initial Foundation Establishments)  
+> **Status:** Active Phase `P01 Preparation` (`P00` Gate `#12: ACCEPTED FOR P01 PREPARATION ONLY` via `ADR-011`; `P01 v1.2.1 — ERRATA RECONCILIATION` accepted `2026-12-16` via `ADR-012` Renewed Approval superseding historical `v1.2` at `f7966fb`; `ADR-013` deferred; **`Implementation Scope: FROZEN`**)  
 > **Role Posture:** Every AI agent operating in this repository acts as an **active scientific researcher and research participator**, bound by experimental rigor, falsification discipline, and strict phase-gate governance.
 
 ---
@@ -17,12 +17,12 @@
 
 ---
 
-## 2. Phase Gate Discipline (P00 Freeze)
+## 2. Phase Gate Discipline (`P01 Preparation` & Continued Code Freeze)
 
-- **Current Phase:** `P00 — Scientific Foundation`.
-- **Hard Rule:** **NO production neural architecture implementation, model selection, or neural training is authorized during P00.**
-- `src/` and `tests/` MUST remain free of production architecture code until the 12-item **P00 Completion Gate** in [`docs/RESEARCH_STATUS.md`](docs/RESEARCH_STATUS.md) and [`RE:Memorise - Research Reports and Documents/RPT-008_P00_Completion_Gate_Assessment.md`](RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-008_P00_Completion_Gate_Assessment.md) is reviewed and explicitly marked accepted.
-- Any experimental code in `P01+` must target **small synthetic environments (`E00.1`–`E00.6`)** reproducible on the verified local CPU environment (`AMD Ryzen 7 5800H`, 16 threads, 14 GiB RAM, Python 3.14.10) before scaling.
+- **Current Phase:** `P01 Preparation` (`P00` Exit Gate `G0` accepted for pre-code preparation only via `ADR-011` on `2026-12-11`; [`p01_software_architecture_and_interface_spec.md`](docs/specifications/p01_software_architecture_and_interface_spec.md) `P01 v1.2.1 — ERRATA RECONCILIATION` accepted on `2026-12-16` via `ADR-012` Renewed Approval superseding historical `v1.2` at `f7966fb`; `ADR-013` explicitly deferred).
+- **Hard Rule (`Implementation Scope: FROZEN`, Option B):** **NO software implementation, synthetic generator code, baseline code, neural training, or experimental sweeps are authorized** until a separate, explicit project-owner decision recorded in an approved ADR lifts the code freeze.
+- `src/`, `tests/`, and `experiments/` MUST remain free of `.py` implementation files (`0` `.py` files authorized) until explicit implementation authorization is granted alongside [`docs/checklists/p01_gate_g1_pre_code_benchmark_acceptance_checklist.md`](docs/checklists/p01_gate_g1_pre_code_benchmark_acceptance_checklist.md).
+- Any future experimental code authorized after code unlock must target **small synthetic environments (`E00.1`–`E00.6`)** reproducible on the verified local CPU environment (`AMD Ryzen 7 5800H`, 16 threads, 14 GiB RAM, Python 3.14.10) before scaling, starting strictly with `W = 1` sequential execution until RSS and wall-clock time are measured.
 
 ---
 
@@ -60,8 +60,9 @@ re-memorise/
 │   ├── RESEARCH_QUESTIONS.md                       # Master index of CRQ & RQ-01..RQ-08
 │   ├── HYPOTHESES.md                               # Operationalized hypotheses H1..H6
 │   ├── RESEARCH_GAPS.md                            # Candidate gaps GAP-01..GAP-05
-│   ├── DECISIONS.md                                # Decision records (ADR-000..ADR-011)
+│   ├── DECISIONS.md                                # Decision records (ADR-000..ADR-012)
 │   ├── RESEARCH_STATUS.md                          # Live P00 status & completion gate checklist
+│   ├── checklists/                                 # Documentation-only pre-code gate checklists (Gate G1)
 │   ├── foundations/                                # 7 core domain syntheses
 │   ├── literature/                                 # LITERATURE_INDEX, VERIFIED_LITERATURE_LEDGER, COMPARATIVE_MATRIX, ARCHITECTURE_CLASSIFICATION & papers/
 │   └── specifications/                             # P00 specs, operational-parity/task/E00.5-H6 ratified specs, compute feasibility, P01 pre-code interface spec
@@ -70,8 +71,8 @@ re-memorise/
 ├── RE:Memorise - Obsidian Vault/RE:Memorise/       # Living Obsidian vault (.md, .base, .canvas)
 ├── research/                                       # Hypotheses, BibTeX, math models, logs, proposals
 ├── experiments/                                    # Frozen pre-P01 scaffolding for E00.1..E00.6
-├── src/                                            # Intentionally empty during P00
-├── tests/                                          # Intentionally empty during P00
+├── src/                                            # Intentionally empty until separate ADR lifts Implementation Scope: FROZEN
+├── tests/                                          # Intentionally empty until separate ADR lifts Implementation Scope: FROZEN
 └── logs/                                           # research_log.md, phase_log.md, daily_summary.md
 ```
 

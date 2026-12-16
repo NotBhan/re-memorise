@@ -18,7 +18,7 @@ All mandatory baseline families (`BL-01`..`BL-05`), mechanistic controls (`BL-02
 2. **Axis 1 -- Outer Parameter Parity (`P_target = 100,000`, Band `[95,000, 105,000]`):**
    - Every evaluated system must keep total outer trainable parameters (including embedding tables, lookup tables used by `BL-03b`, encoder, backbone, LayerNorm/RMSNorm affine terms, and readout head) within `<= +/- 5%` of `P_target = 100,000`.
    - When an architecture increases persistent state width (`d_state`, `d_mat`, `h`), feedforward width (`d_ff` or `h_mid`) is trimmed monotonically so total parameters remain within `[99,320, 100,111]` (`-0.68%` to `+0.11%`).
-3. **Axis 2 -- Unified Mutable State Byte Parity (`ADR-005`, `0.25 / 1 / 4 / 16 KB`):**
+3. **Axis 2 -- Unified Mutable State Byte Parity (`Charter Part II §7` / `ADR-003`, `0.25 / 1 / 4 / 16 KB`):**
    - Mutable float32 state counted at evaluation time includes:
      $$\text{Bytes}_{\text{mut}} = 4 \times \big(\dim(z_t) + \dim(M_t) + \dim(\Delta\theta_{\text{adapt}}) + \dim(B_{\text{opt/FIFO/linkage}})\big)$$
    - Any ring buffer (`BL-02b` causal `conv1d` state), previous-step read feedback vector (`BL-03a` `r_{t-1}`), fast-weight matrix (`BL-02c`/`BL-02d` `S_t`), Fisher/path-integral accumulator (`BL-04` `EWC`/`SI`), or raw replay item (`ER`/`DER++`/`A-GEM`) that persists across steps must sit inside the same `C_byte in {256, 1024, 4096, 16384}` bytes (`{64, 256, 1024, 4096}` float32 scalars), or else be explicitly labeled **Unconstrained Buffer Control**.
@@ -64,16 +64,16 @@ All exact parameter counts and FLOP totals below were verified directly via Pyth
 
 ### 2.2 Operational Notes on Specific Controls
 
-1. **`BL-02b` Causal `conv1d` Accounting Catch:** A standard Mamba block (`d_inner = 64`) with `d_conv = 4` holds `(d_conv - 1) * d_inner = 192` floats (`768 B`) in its persistent causal convolution buffer. Counting this buffer strictly under `ADR-005` excludes `0.25 KB (64f)` and trims `d_state` from `(4, 16, 64)` down to `(1, 13, 61)` at `(1, 4, 16) KB`. To test clean capacity matching at `0.25 KB` through `16 KB`, `BL-02b` defaults to **vector-step `d_conv = 1` (`NoConv`)** for single-vector synthetic observations and treats `d_conv = 4` (`N in {1, 13, 61}`) as an explicit short-window ablation.
+1. **`BL-02b` Causal `conv1d` Accounting Catch:** A standard Mamba block (`d_inner = 64`) with `d_conv = 4` holds `(d_conv - 1) * d_inner = 192` floats (`768 B`) in its persistent causal convolution buffer. Counting this buffer strictly under unified mutable-byte parity excludes `0.25 KB (64f)` and trims `d_state` from `(4, 16, 64)` down to `(1, 13, 61)` at `(1, 4, 16) KB`. To test clean capacity matching at `0.25 KB` through `16 KB`, `BL-02b` defaults to **vector-step `d_conv = 1` (`NoConv`)** for single-vector synthetic observations and treats `d_conv = 4` (`N in {1, 13, 61}`) as an explicit short-window ablation.
 2. **`BL-02d` `TTT-KV` vs. `BL-02c` `DeltaNet`:** Both share identical projection topology (`d_m = 96`) and `S_t in R^{d_mat x d_mat}`. `BL-02d` switches from fixed delta-rule projection (`S_{t-1} + beta_t (v_t - S_{t-1} k_t) k_t^T`) to inner-loop LayerNorm + L2 test-time gradient mode (`LIT-21` Theorem 3.1/3.2 affine equivalence), testing whether adaptive linear-attention normalization affects retention or calibration without changing parameter count.
 3. **`BL-03a` Boundary Read-Vector Rule:** The previous read vector `r_{t-1} in R^{16}` (`64 B`) is zeroed across `session_boundary` (matching stateless working buffer reset); during intra-session sequences it is either zeroed between episodes or billed as `+64 B` (`-2` KV slots) if retained.
 4. **`BL-03b` `Engram` Negative Control Scope:** The `512 x 32` (`16,384` float, `64 KB`) hash table is frozen at meta-eval time (`0` online write paths) and counted inside outer `P = 99,947` so capacity improvements cannot sneak in through uncounted external tables. Its hashed lookup indices operate on discretized `obs_vec_f32` quantization buckets derived strictly from `model_input` (never `verifier_oracle`).
 
 ---
 
-## 3. `BL-04` Joint Mutable Byte Packing & Update Cost (`ADR-005`)
+## 3. `BL-04` Joint Mutable Byte Packing & Update Cost (`Unified Mutable-Byte Parity`)
 
-Under strict **ADR-005** accounting on shared trunk `128 -> 249 -> 249 -> 16 -> 16 -> 24` (`P = 100,111`, forward FLOPs `= 200,198`), plastic weights changed at test time share the `C_byte` budget alongside buffers. Notice that `head-only` has `P_adapt = 408` floats (`Linear(16->24)` = `16*24+24`), `adp+head` has `P_adapt = 712` floats (`Linear(16->16)+LN(16)+head`), and `full-backbone` has `P_adapt = 100,111` floats. Each stored replay tuple `[x_f32(128), y_f32(24)]` takes `152` floats (`ER`/`A-GEM`), and `DER++` adds `logits(24)` for `176` floats/item.
+Under strict **unified mutable-byte** accounting on shared trunk `128 -> 249 -> 249 -> 16 -> 16 -> 24` (`P = 100,111`, forward FLOPs `= 200,198`), plastic weights changed at test time share the `C_byte` budget alongside buffers. Notice that `head-only` has `P_adapt = 408` floats (`Linear(16->24)` = `16*24+24`), `adp+head` has `P_adapt = 712` floats (`Linear(16->16)+LN(16)+head`), and `full-backbone` has `P_adapt = 100,111` floats. Each stored replay tuple `[x_f32(128), y_f32(24)]` takes `152` floats (`ER`/`A-GEM`), and `DER++` adds `logits(24)` for `176` floats/item.
 
 | Method | Plastic Scope | `0.25 KB` (`64f`) | `1 KB` (`256f`) | `4 KB` (`1,024f`) | `16 KB` (`4,096f`) | Online Update FLOPs Formula (`B_r = 4` Replay Batch) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |

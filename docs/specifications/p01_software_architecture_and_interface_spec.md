@@ -1,8 +1,9 @@
-# Specification: `P01` Software Architecture & Interface Contracts (Pre-Code Design, `v1.2`)
+# Specification: `P01` Software Architecture & Interface Contracts (`P01 v1.2.1 — ERRATA RECONCILIATION`)
 
-> **Work Package:** `P01` Gate `G1` Pre-Code Preparation (Unlocked via [`ADR-011`](../DECISIONS.md) on `2026-12-11`)  
-> **Governing Baseline:** [`CHARTER.md`](../CHARTER.md), [`DECISIONS.md` (`ADR-000`..`ADR-011`)](../DECISIONS.md), [`p00_baseline_and_evaluation_spec.md`](p00_baseline_and_evaluation_spec.md), [`p00_baseline_operational_parity_spec.md`](p00_baseline_operational_parity_spec.md), [`p00_synthetic_task_schemas.md`](p00_synthetic_task_schemas.md), [`e00_5_h6_probe_fixture_spec.md`](e00_5_h6_probe_fixture_spec.md), [`p00_metric_operationalization.md`](p00_metric_operationalization.md), [`p00_compute_feasibility.md`](p00_compute_feasibility.md)  
-> **Revision Posture (`v1.2`):** Resolves Audits 1–4 ambiguities (`B_persistent_payload` vs `B_serialized` vs transient vs `B_process` RSS, binary `object_leakage_audit`, shared-ref/container/optimizer/replay/RNG/buffer accounting rules, exact `hat_sigma_seed` + empirical `SE_cluster(n)` + `0.0015` `E00.3` sensitivity tolerance + `8 -> 12 -> 16` tie-break, `REM_SEED_V1` literal SHA-256 known-answer vectors, and explicit separation of measured host specs vs **unmeasured** CPU benchmark projections). Specification is **Design-Ready With Explicit Limitations** (CPU runtime RSS/wall-clock benchmarks remain unmeasured pending separate `Implementation Scope` unlock). **`Implementation Scope: FROZEN`** (`0` `.py` files authorized).
+> **Work Package:** `P01` Gate `G1` Pre-Code Preparation (Unlocked via [`ADR-011`](../DECISIONS.md) on `2026-12-11`; Historical `v1.2` Baseline Accepted at `f7966fb` via [`ADR-012`](../DECISIONS.md) on `2026-12-12`; `v1.2.1` Errata Accepted via `ADR-012` Renewed Owner Approval on `2026-12-16`)  
+> **Disposition & Approval Status:** **`P01 v1.2.1 — ERRATA RECONCILIATION` (`ACCEPTED AS CURRENT ENGINEERING SPECIFICATION — DESIGN READY WITH EXPLICIT LIMITATIONS`, superseding historical `v1.2` baseline at [`f7966fb`](../DECISIONS.md))**. **`Implementation Scope: FROZEN`** (`ADR-013` deferred; `0` `.py` files authorized).  
+> **Governing Baseline:** [`CHARTER.md`](../CHARTER.md), [`DECISIONS.md` (`ADR-000`..`ADR-012`)](../DECISIONS.md), [`p00_baseline_and_evaluation_spec.md`](p00_baseline_and_evaluation_spec.md), [`p00_baseline_operational_parity_spec.md`](p00_baseline_operational_parity_spec.md), [`p00_synthetic_task_schemas.md`](p00_synthetic_task_schemas.md), [`e00_5_h6_probe_fixture_spec.md`](e00_5_h6_probe_fixture_spec.md), [`p00_metric_operationalization.md`](p00_metric_operationalization.md), [`p00_compute_feasibility.md`](p00_compute_feasibility.md)  
+> **Revision Posture (`v1.2.1`, Errata Reconciled `2026-12-12`, Renewed Approval `2026-12-16`):** Preserves committed `P01 v1.2` (`commit f7966fb`, original `2026-12-12` `ADR-012` acceptance) as the historical baseline and preserves all `P00` approved research definitions, module architecture, and frozen experimental protocols unchanged. Incorporates four verified post-sign-off errata fixes (`§1` comment, `§2.1` canonical `derive_child_seed` alignment matching all 13 `REM_SEED_V1` golden test vectors, `§5` `B_persistent_payload` heading typo + Memory Byte Parity citation repair replacing misattributed `ADR-005` references, and `§6`/`§7.3` `11` families vs. `21` Table 2.1 topologies and `4 KB` cutoff clarity) without architectural changes. **`Implementation Scope: FROZEN`** (`0` `.py` files in `src/`, `tests/`, `experiments/`; no implementation, training, benchmark execution, or sweep authorized). Execution readiness and empirical validation remain **not established**.
 
 ---
 
@@ -19,7 +20,7 @@ src/
 ├── core/
 │   ├── seed_derivation.py  # Versioned SHA-256 domain-separated PRNG seed tree & canonical encoders
 │   ├── serialization.py    # Deterministic canonical binary encoder/decoder & bundle SHA-256 checksum
-│   └── byte_auditor.py     # ADR-005 B_tensor + B_nonTensor + B_metadata & attribute-diff inventory auditor
+│   └── byte_auditor.py     # Unified Memory Byte Parity (B_tensor + B_nonTensor + B_metadata) & attr-diff auditor
 ├── envs/
 │   ├── common.py           # Shared Haar/equiangular generators, PartitionGuard, World/Episode RNG streams
 │   └── e00_1.py ... e00_6.py  # Pure deterministic synthetic generators emitting (ModelInputPacket, VerifierOracleRecord)
@@ -72,7 +73,7 @@ Global `random`, `numpy.random`, or `torch.random` state is prohibited. Every ra
   - `episode_root_seed = 18076322530010751184` (`0xfadbff918eae60d0`)
   - World child streams (`v1`): `world_geometry = 14025414995880297875` (`0xc2a448a100e1c593`), `codebook = 5511393052245151752` (`0x4c7c66c7c8a0d008`), `graph_topology = 6457254142113987545` (`0x599cc66e251fbbd9`), `orthogonal_mixing = 2487117838822278447` (`0x2284047f418a052f`), `invariant_rules = 8852547355196865021` (`0x7ada90eaafd539fd`).
   - Episode child streams (`v1`): `presentation_order = 7392483903329153512` (`0x669760f169ba31e8`), `distractor_sampling = 16585212089752770389` (`0xe62a8285fe3a5755`), `shift_schedule = 8850983284389675868` (`0x7ad5026712f7835c`), `task_specific_randomness = 9621578499583932212` (`0x8586b6ab063c7734`), `fresh_init_task@t=50 = 8011706157675529735` (`0x6f2f4c4d750f4607`).
-- **Domain-Separated Child Streams (`s_child = SHA256_u64(uint64_le(s_parent) || domain_utf8 || "v1")`):**
+- **Domain-Separated Child Streams (`derive_child_seed(s_parent, domain, "v1")`):**
   - Under `world_seed` (invariant to `split`, `seed_id`, `condition_tag`, and `episode_id`):
     1. `world_geometry` (coordinate projections, entity/relation bases `Q_A`, `Q_B`)
     2. `codebook` (equiangular prototypes `U_w`, `V_w`, shared `A_w`)
@@ -85,7 +86,7 @@ Global `random`, `numpy.random`, or `torch.random` state is prohibited. Every ra
     3. `shift_schedule` (`T_shift` transitions and Dohare bit-flips in `E00.5`)
     4. `task_specific_randomness` (per-probe mask resampling, Phase-2 shuffling in `E00.3`, `E00.6` stream noise)
 - **Model Initialization Scope (`Explicit Rule`):**
-  - Outer pretrained parameters `(theta, phi, psi)` are initialized per `(exp_id, split, seed_id, condition_tag)` using `init_seed` and held **identical across all `world_id` instances inside a seed** (`25` pilot or `25` confirmatory worlds) during meta-training/evaluation, isolating world variance from init variance while preventing world-specific weight tuning. Inside `E00.5 Fresh-Init Single-Task` controls (`ADR-011 D3-5`), each fresh probe spawns from a domain-separated child seed `SHA256_u64(episode_root_seed || "fresh_init_task" || uint64_le(checkpoint_t) || "v1")`.
+  - Outer pretrained parameters `(theta, phi, psi)` are initialized per `(exp_id, split, seed_id, condition_tag)` using `init_seed` and held **identical across all `world_id` instances inside a seed** (`25` pilot or `25` confirmatory worlds) during meta-training/evaluation, isolating world variance from init variance while preventing world-specific weight tuning. Inside `E00.5 Fresh-Init Single-Task` controls (`ADR-011 D3-5`), each fresh probe spawns from `derive_child_seed(episode_root_seed, f"fresh_init_task@t={checkpoint_t}", "v1")` (matching the `t=50` vector above).
 
 ### 2.2 Canonical Run Identity & Exact Seed/World Partition Guard (`ADR-011 D3-1`)
 
@@ -162,19 +163,19 @@ Boundary state resets (`BL-02b NoConv` vs `Conv4 +192f`, `BL-03a` `r_{t-1}` wipe
 
 ---
 
-## 5. Generalized Persistent-State vs. Heap & Process Accounting (`ADR-005`)
+## 5. Generalized Persistent-State vs. Heap & Process Accounting (`Memory Byte Parity`)
 
-To prevent heap allocator jitter, serialization header framing, transient working tensors, or process RSS from contaminating [`ADR-005`](../DECISIONS.md) capacity comparisons, `ByteAuditor` (`src/core/byte_auditor.py`) separates **five distinct byte quantities**:
+To prevent heap allocator jitter, serialization header framing, transient working tensors, or process RSS from contaminating **Memory Byte Parity** capacity comparisons ([`CHARTER.md` Part II §7](../CHARTER.md), [`ADR-003`](../DECISIONS.md), and [`p00_baseline_operational_parity_spec.md §1.3 & §3`](p00_baseline_operational_parity_spec.md); note [`ADR-005`](../DECISIONS.md) governs 200-Day Research Scope Prioritization), `ByteAuditor` (`src/core/byte_auditor.py`) separates **five distinct byte quantities**:
 
-| Category | Exact Formula / Scope | Role (`ADR-005` Capacity vs. Leakage vs. Compute) |
+| Category | Exact Formula / Scope | Role (`Memory Byte Parity` Capacity vs. Leakage vs. Compute) |
 | :--- | :--- | :--- |
-| **1. Persistent Tensor State (`B_tensor`)** | Exact `sum(tensor.numel() * tensor.element_size())` over unique physical storages (`storage.data_ptr()`) for declared `z_t`, `M_t`, `Delta_theta_adapt`, carried regularization/optimizer buffers `S_t`, writable `nn.Module.buffers`, and tensor replay items (`float32` = `4 * numel`). | **Primary `ADR-005` mutable budget term.** |
-| **2. State Metadata & Non-Tensor Objects (`B_metadata + B_nonTensor`)** | `B_metadata = sum(fixed_le_bytes)` (`int64/uint64/float64 = 8 B`, `bool = 1 B`); `B_nonTensor = len(non_tensor_payload)` (canonical UTF-8 JSON bytes; must equal `0 B` for pure-tensor architectures). | **Included inside `ADR-005` mutable budget (`B_persistent_payload`)** alongside `B_tensor`. |
+| **1. Persistent Tensor State (`B_tensor`)** | Exact `sum(tensor.numel() * tensor.element_size())` over unique physical storages (`storage.data_ptr()`) for declared `z_t`, `M_t`, `Delta_theta_adapt`, carried regularization/optimizer buffers `S_t`, writable `nn.Module.buffers`, and tensor replay items (`float32` = `4 * numel`). | **Primary persistent mutable budget term.** |
+| **2. State Metadata & Non-Tensor Objects (`B_metadata + B_nonTensor`)** | `B_metadata = sum(fixed_le_bytes)` (`int64/uint64/float64 = 8 B`, `bool = 1 B`); `B_nonTensor = len(non_tensor_payload)` (canonical UTF-8 JSON bytes; must equal `0 B` for pure-tensor architectures). | **Included inside persistent mutable budget (`B_persistent_payload`)** alongside `B_tensor`. |
 | **3. Serialized State Bundle (`B_serialized`)** | `len(serialize(bundle)) = 12 B magic/len + len(header_json_utf8) + B_persistent_payload`. | Audited for serialization integrity; envelope header logged separately so framing strings do not shrink `256 B` caps. |
-| **4. Transient Working Memory** | Intra-step forward activations, autograd graphs released post-update, and temporary buffers cleared on `wipe_transient_buffers == true`. | **Excluded** from `ADR-005` cap (`0` cross-session carry enforced via Tier 2 fresh-instance reload `0.0`). |
-| **5. Process RSS (`B_process`)** | OS process resident set size measured externally by `psutil` / `/proc/self/status`. | **Compute feasibility & concurrency headroom only (`§8`); NEVER used inside `ADR-005` persistent byte accounting.** |
+| **4. Transient Working Memory** | Intra-step forward activations, autograd graphs released post-update, and temporary buffers cleared on `wipe_transient_buffers == true`. | **Excluded** from `C_byte` persistent cap (`0` cross-session carry enforced via Tier 2 fresh-instance reload `0.0`). |
+| **5. Process RSS (`B_process`)** | OS process resident set size measured externally by `psutil` / `/proc/self/status`. | **Compute feasibility & concurrency headroom only (`§8`); NEVER used inside persistent mutable byte accounting.** |
 
-- **Governing `ADR-005` Compliance Inequality (`P_persistent_payload`):**
+- **Governing Memory Byte Parity Compliance Inequality (`B_persistent_payload`):**
   $$B_{\text{persistent\_payload}}(t) = B_{\text{tensor}}(t) + B_{\text{metadata}}(t) + B_{\text{nonTensor}}(t) \le C_{\text{byte}}, \qquad C_{\text{byte}} \in \{256, 1024, 4096, 16384\}$$
 - **Binary Structural Leakage Diagnostic Only (`object_leakage_audit`):** Diffing `vars(agent)` and `vars(submodules)` before and after `step()` acts strictly as a **binary structural leak detector** verifying zero undeclared attributes, dynamic lists/dicts, or Python reference retention (`UnaccountedStateError` if violated). Python heap deltas (`sys.getsizeof`, `gc` counts, allocator fragmentation, container header bytes) are **never** substituted for `B_persistent_payload` or counted toward `C_byte`.
 - **Six Explicit Object Accounting Rules:**
@@ -192,8 +193,8 @@ To prevent heap allocator jitter, serialization header framing, transient workin
 
 Clarifying the two distinct tolerances in [`p00_baseline_and_evaluation_spec.md §1`](p00_baseline_and_evaluation_spec.md) and [`p00_baseline_operational_parity_spec.md`](p00_baseline_operational_parity_spec.md):
 1. **Charter Governing Parity Ceiling (`All Future Candidate & Baseline Systems`):** Total outer trainable parameters remain within **`<= +/- 5%`** of `P_target = 100,000` (**`[95,000, 105,000]`**).
-2. **Realized Registered Baseline Parity (`Exact P_exact in [99,320, 100,111]`, `[-0.68%, +0.11%]`):** Every registered `P00` baseline in [`p00_baseline_operational_parity_spec.md §2`](p00_baseline_operational_parity_spec.md) already satisfies the tighter **`+/- 1%`** (`[99,000, 101,000]`) band; `tests/parity/` asserts **exact integer equality** (`count_params(model) == P_exact`) for all `11` registered `BL` topologies and never relaxes `P_exact`:
-   - `BL-01`: `100,069` | `BL-02a` (`h=64/96/128`): `99,983 / 99,923 / 99,981` | `BL-02b` (`NoConv` / `Conv4`): `99,940..100,039` / `99,984..100,041` | `BL-02c/d` (`d_mat=8..64`): `99,565..99,694` | `BL-03a` (`KV` / `DNC`): `100,099` | `BL-03b` (`Engram`): `99,947` | `BL-04` (Shared trunk): `100,111` | `BL-05` (`JEPA`): `100,019` | `BL-05-UT` (`4x107`): `99,320` | `Hope-CMS` (`d_cms=182`): `99,952`.
+2. **Realized Registered Baseline Parity (`Exact P_exact in [99,320, 100,111]`, `[-0.68%, +0.11%]`):** Every registered `P00` baseline in [`p00_baseline_operational_parity_spec.md §2`](p00_baseline_operational_parity_spec.md) already satisfies the tighter **`+/- 1%`** (`[99,000, 101,000]`) band; `tests/parity/` asserts **exact integer equality** (`count_params(model) == P_exact`) across all `11` registered baseline/control families (`BL-01`, `BL-02a`, `BL-02b`, `BL-02c`, `BL-02d`, `BL-03a`, `BL-03b`, `BL-04`, `BL-05`, `BL-05-UT`, `Hope-CMS`), spanning all `21` Table 2.1 parameterized configurations, and never relaxes `P_exact`:
+   - `BL-01`: `100,069` | `BL-02a` (`h=64/96/128`): `99,983 / 99,923 / 99,981` | `BL-02b` (`NoConv` / `Conv4`): `99,940..100,039` / `99,984..100,041` | `BL-02c/d` (`d_mat=8..64`): `99,565..99,694` | `BL-03a` (`KV-NoLink` / `Full-DNC`): `100,099` | `BL-03b` (`Engram`): `99,947` | `BL-04` (Shared trunk): `100,111` | `BL-05` (`JEPA`): `100,019` | `BL-05-UT` (`4x107`): `99,320` | `Hope-CMS` (`d_cms=182`): `99,952`.
 
 ---
 
@@ -247,7 +248,7 @@ Executed strictly on pilot **`seeds 0-4` (`N_seeds = 5`)**, **`worlds 100-124` (
 | `serialization` | `test_same_env_reload_and_readonly` | Pinned CPU fresh-instance reload yields `max |diff| == 0.0`; `E00.5` `H6` queries assert unchanged `bundle_sha256` (`N_adapt = 0`). |
 | `accounting` | `test_mutable_state_inventory` | Inventories `B_persistent_payload = B_tensor + B_metadata + B_nonTensor`; catches unregistered PyTorch `register_buffer`, replay items, counters, or undeclared Python attribute/reference leaks via binary `object_leakage_audit` (`UnaccountedStateError`, excluding heap jitter and `B_process` RSS). |
 | `accounting` | `test_frozen_component_integrity` | Asserts zero mutation across all non-mutable parameters, non-mutable buffers, empty frozen optimizers, and agent attributes pre/post step. |
-| `parity` | `test_parameter_and_byte_parity` | All `11` registered `BL` baselines match `P_exact` (`[-0.68%, +0.11%]`); candidates stay in `[95000, 105000]`; `BL-04 <= 1 KB` emits `INFEASIBLE_UNDER_CAP`. |
+| `parity` | `test_parameter_and_byte_parity` | All `11` registered `BL` families (`21` Table 2.1 topologies) match `P_exact` (`[-0.68%, +0.11%]`); candidates stay in `[95000, 105000]`; `BL-04 <= 1 KB` (and `EWC`/`SI`/`A-GEM adp+head` at `4 KB`) emit `INFEASIBLE_UNDER_CAP`. |
 | `conformance` | `test_calibration_manifest_provenance` | Validates `software_git_sha`, `spec_sha256_map`, `seed_derivation_version`, and `pilot_run_ids`; blocks confirmatory split on any mismatch. |
 | `conformance` | `test_confirmatory_tuning_prohibition` | Enforces single `n_nov_frozen` and forbids reading `worlds 125-149` inside calibration or pilot runners. |
 | `conformance` | `test_failure_isolation` | Guarantees an invalid world, NaN episode, or failed baseline halts cleanly without contaminating sibling runs or overwriting frozen manifests. |
@@ -269,3 +270,14 @@ Executed strictly on pilot **`seeds 0-4` (`N_seeds = 5`)**, **`worlds 100-124` (
   $$W_{\max} = \max\!\Big(1,\; \min\!\big(\text{physical\_cores},\; \lfloor 0.70 \times \text{avail\_ram\_mb} / \text{measured\_peak\_rss\_mb} \rfloor\big)\Big)$$
 
 > *(Separation of Proof Levels: Specification consistency != Software conformance [`Gate G1`] != Experimental execution != Scientific validation of `H1`..`H6`.)*
+
+---
+
+## 9. Revision History
+
+| Version | Date | Status / Baseline | Sections Touched & Summary (`Zero Architectural or P00 Protocol Changes in v1.2.1`) |
+| :---: | :---: | :--- | :--- |
+| **`v1.0`** | `2026-12-11` | Initial Pre-Code Draft | Initial `P01` software architecture, module contracts, PRNG, serialization, and `Gate G1` design (`Implementation Scope: FROZEN`). |
+| **`v1.1`** | `2026-12-11` | Engineering Review Revision | Added `REM_SEED_V1` byte framing, canonical `RunKey`, unified `StatefulAgent.step`, 3-tier reload contract, AST DAG checks, `REMST01`, normalized telemetry, `E00.3` pilot selector, `E00.5` probe schedule, `E00.6` `float64`/`float32` `Q_mix` norms, benchmarked `W_max`, and `16` `Gate G1` test groups. |
+| **`v1.2`** | `2026-12-11` | **Historical Signed-Off Baseline** (Commit [`f7966fb`](../DECISIONS.md), Accepted via `ADR-012` on `2026-12-12`) | Audits 1 to 4 clarification pass (`B_persistent_payload` vs `B_serialized` vs `B_process` RSS, binary `object_leakage_audit`, exact `hat_sigma_seed` / `SE_cluster` / `0.0015` tolerance, `13` literal `REM_SEED_V1` golden vectors, and `W=1` unmeasured CPU default). Signed off by `ADR-012` under Option B (`DESIGN READY WITH EXPLICIT LIMITATIONS`). |
+| **`v1.2.1`** | `2026-12-12` / Approved `2026-12-16` | **`P01 v1.2.1 — ERRATA RECONCILIATION`** (**Accepted Current Engineering Baseline** via `ADR-012` Renewed Owner Approval on `2026-12-16`; supersedes historical `v1.2` at `f7966fb`) | Post-sign-off errata fixes only (zero architectural or protocol edits): `Header/Preamble`, `§1` (`byte_auditor.py` comment), `§2.1` (lines 75 & 88 child-seed notation aligned to canonical `derive_child_seed` matching all `13` verified vectors), `§5` (`B_persistent_payload` heading typo fixed; misattributed `ADR-005` citations replaced with `Charter Part II §7` / `ADR-003` / `p00_baseline_operational_parity_spec.md` Memory Byte Parity), `§6` & `§7.3` (clarified `11` registered families spanning `21` Table 2.1 topologies plus `4 KB` `EWC`/`SI`/`A-GEM adp+head` `INFEASIBLE_UNDER_CAP` coverage), and added `§9 Revision History`. `Implementation Scope: FROZEN` (`ADR-013` deferred). |

@@ -1,15 +1,15 @@
 ---
 title: RE:Memorise — Living Research Command Center
-date: 2026-12-08
+date: 2026-12-16
 tags:
   - moc
-  - phase/p00
+  - phase/p01
   - refined-engine
 aliases:
   - RE:Memorise Home
   - Research Dashboard
 status: active
-phase: P00-Foundation
+phase: P01-Preparation
 ---
 
 # RE:Memorise — Living Research Knowledge Graph
@@ -17,8 +17,8 @@ phase: P00-Foundation
 > [!abstract] Project Mission
 > **RE:Memorise** (*Refined Engine*) investigates whether a neural computational system can continuously learn from observations, maintain persistent latent representations, and perform inference directly through internal state evolution—without depending on autoregressive token prediction as its primary computational substrate.
 
-> [!success] Active Phase Gate (`P00` Closed via `ADR-011` -> `P01` Pre-Code Prep; `Implementation Scope: FROZEN`)
-> **P00 Gate `#12`: `ACCEPTED FOR P01 PREPARATION ONLY` (`ADR-011`, `2026-12-11`, `9/9` Criterion `#9` Audit Passed) | P01: Pre-Code Preparation Authorized | Implementation Scope: FROZEN (`ADR-000`):** Owner rulings `D1`..`D3` are ratified (`12/12` P00 Criteria resolved), unlocking pre-code `P01` Software Architecture & Interface design (`p01_software_architecture_and_interface_spec.md`). **`0` `.py` files exist in `src/`, `tests/`, `experiments/`**; lifting code freeze requires a separate owner authorization.
+> [!success] Active Phase Gate (`P00` Closed via `ADR-011` -> `P01 v1.2.1` Accepted via `ADR-012` Renewed Approval, Superseding Historical `v1.2` `f7966fb`; `ADR-013` Deferred; `Implementation Scope: FROZEN`)
+> **P00 Gate `#12`: `ACCEPTED FOR P01 PREPARATION ONLY` (`ADR-011`, `2026-12-11`, `12/12` Criteria Resolved) | P01 Spec: `P01 v1.2.1 — ERRATA RECONCILIATION` Accepted (`2026-12-16`, `ADR-012` Renewed Approval, superseding historical `v1.2` at `f7966fb`; `DESIGN READY WITH EXPLICIT LIMITATIONS`) | Implementation Scope: FROZEN (`Path B`, `ADR-013` deferred):** Execution readiness and empirical validation remain **not established** (`0` `.py` files inside `src/`, `tests/`, `experiments/` until a separate approved ADR lifts code freeze).
 > **200-Day Goal (`2026-12-07` → `2027-06-25`):** Cover **≥ 4 of 8 Research Questions** rigorously on CPU (`AMD Ryzen 7 5800H`, 14 GiB RAM). See [[200-Day Research Plan]].
 
 ---
@@ -47,7 +47,7 @@ See [[Tripartite Mechanism Model]] and [[Mathematical Formulation]] for formal e
 
 ### Governance & Strategy
 - [[Research Charter]] · [[200-Day Research Plan]] · [[P00 Completion Gate]]
-- ADRs: [[ADR-000 P00 Foundation Freeze]] · [[ADR-001 Dual Repo & Obsidian Workflow]] · [[ADR-002 CPU-First Experimental Discipline]] · [[ADR-003 Tripartite Mechanism Separation]] · [[ADR-004 Unbundled Evaluation Metrics]] · [[ADR-006 Three-Form Learning & RQ-09]] · [[ADR-007 Pilot-Calibrated Thresholds]] · [[ADR-008 Reconciliation & Scope Containment]] · [[ADR-009 Charter & Calibration Freeze]] · [[ADR-010 Day 001 Owner Decision Record]] · [[ADR-011 Day 004 Owner Decision Record]]
+- ADRs: [[ADR-000 P00 Foundation Freeze]] · [[ADR-001 Dual Repo & Obsidian Workflow]] · [[ADR-002 CPU-First Experimental Discipline]] · [[ADR-003 Tripartite Mechanism Separation]] · [[ADR-004 Unbundled Evaluation Metrics]] · [[ADR-005 200-Day Research Scope Prioritization]] · [[ADR-006 Three-Form Learning & RQ-09]] · [[ADR-007 Pilot-Calibrated Thresholds]] · [[ADR-008 Reconciliation & Scope Containment]] · [[ADR-009 Charter & Calibration Freeze]] · [[ADR-010 Day 001 Owner Decision Record]] · [[ADR-011 Day 004 Owner Decision Record]] · [[ADR-012 Day 005 Design Sign-Off and Code Freeze]]
 
 ### Research Questions (`CRQ` & `RQ-01` – `RQ-08`, plus Deferred `RQ-09`)
 - **Central Question:** [[CRQ - Persistent Non-Autoregressive Computation]]
@@ -72,7 +72,7 @@ See [[Tripartite Mechanism Model]] and [[Mathematical Formulation]] for formal e
 ### Literature & Experiments
 - [[Literature Synthesis MOC]] · [[Paper-to-Component Provenance Map]] · [[Comparative Architecture Matrix]]
 - [[E00 Experimental Suite Overview]] · [[Evaluation Metrics Framework]] · [[Baseline Families Control Matrix]]
-- **Latest Journal:** [[2026-12-11 - Day 004 - ADR-011 Criterion 9 Closure and P01 Prep Gate]] (prev: [[2026-12-10 - Day 003 - Baseline Equation Audits and Operational Parity Spec]])
+- **Latest Journal:** [[2026-12-12 - Day 005 - P01 v1.2 Sign-Off and Gate G1 Checklist]] (prev: [[2026-12-11 - Day 004 - ADR-011 Criterion 9 Closure and P01 Prep Gate]])
 
 ---
 
