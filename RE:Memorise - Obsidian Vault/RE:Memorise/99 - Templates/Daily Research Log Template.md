@@ -1,5 +1,5 @@
 ---
-title: Daily Research Log — {{date}}
+title: Daily Research Log - {{date}}
 date: {{date}}
 day_number:
 phase: P00-Foundation
@@ -8,7 +8,7 @@ tags:
   - daily-log
 ---
 
-# {{date}} — Day ___ of 200
+# {{date}} - Day ___ of 200
 
 ## Focus & Linked RQs
 - Active RQ(s): [[]]

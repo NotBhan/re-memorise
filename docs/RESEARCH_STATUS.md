@@ -1,4 +1,4 @@
-# RE:Memorise — Research Status, Traceability & P00 Completion Gate
+# RE:Memorise - Research Status, Traceability & P00 Completion Gate
 
 > **Last Updated:** 2026-12-16 (`Day 009` / Working Session Day 7: `ADR-012` Renewed Owner Approval of `P01 v1.2.1` Pushed at `7098eda`, Superseding Historical `v1.2` at `f7966fb`; `ADR-013` Deferred; Code Frozen)  
 > **Active Phase:** `P01 Preparation` (`P00` Gate `G0` Accepted for Pre-Code Preparation Only via `ADR-011`; historical `P01 v1.2` at `f7966fb` superseded by `P01 v1.2.1 — ERRATA RECONCILIATION` via `ADR-012` Renewed Approval on `2026-12-16`; `ADR-013` deferred)  

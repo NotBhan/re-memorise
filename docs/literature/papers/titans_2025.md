@@ -1,4 +1,4 @@
-# Paper Audit — *Titans: Learning to Memorize at Test Time* (NeurIPS 2025)
+# Paper Audit - *Titans: Learning to Memorize at Test Time* (NeurIPS 2025)
 
 - **Citation:** Ali Behrouz, Peilin Zhong, Vahab Mirrokni. *Titans: Learning to Memorize at Test Time*. NeurIPS 2025 (arXiv:2501.00663, submitted Dec 31, 2024).
 - **Verified URLs:** [NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/a4ca07aa108036f80cbb5b82285fd4b1-Abstract-Conference.html) · [arXiv:2501.00663](https://arxiv.org/abs/2501.00663)

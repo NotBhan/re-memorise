@@ -10,7 +10,7 @@
 
 ## 1. Literature-Grounded Gap Validation Summary (`GAP-01` – `GAP-05`)
 
-- **`GAP-01` (Persistent representation as computational substrate):** Confirmed as genuinely distinct from `RMT` (token slots) and `Titans MAC/MAG/MAL` (attention hybrids), though closely adjacent to standalone `Titans LMM` and `Hope` — requiring head-to-head comparison in non-token environments.
+- **`GAP-01` (Persistent representation as computational substrate):** Confirmed as genuinely distinct from `RMT` (token slots) and `Titans MAC/MAG/MAL` (attention hybrids), though closely adjacent to standalone `Titans LMM` and `Hope`, requiring head-to-head comparison in non-token environments.
 - **`GAP-02` (Unified memory and inference):** Confirmed relative to `DNC` (controller/RAM split) and `RAG` (frozen LLM + vector index). `Modern Hopfield` and `Hope` partially unify retrieval/update, leaving open whether *multi-hop compositional inference* works without token-space decoding.
 - **`GAP-03` (Multi-timescale state evolution):** **Partially addressed in 2025 literature** by `Nested Learning / Hope` Continuum Memory Systems (CMS). Therefore, RE:Memorise claims **no broad novelty** for multi-timescale memory itself; instead, `RQ-03` (`E00.6`) tests whether multi-timescale evolution produces measurable continual-learning gains over matched single-rate baselines in **non-autoregressive synthetic worlds with contradictions (`E00.3`) and shifts (`E00.5`)**.
 - **`GAP-04` (State plasticity):** Confirmed critical by `Dohare et al. (Nature, 2024)` and `Yang et al. (2026)` SLR. Maintaining adaptability *and* cross-session retention simultaneously remains unresolved.

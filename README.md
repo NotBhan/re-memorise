@@ -1,4 +1,4 @@
-# RE:Memorise — Persistent Intelligence Through Continual Latent-State Evolution
+# RE:Memorise - Persistent Intelligence Through Continual Latent-State Evolution
 
 > **Parent Initiative:** Refined Engine (RE)  
 > **Current Phase:** `P01 Preparation` (`P00` Gate `G0` Accepted for Pre-Code Preparation Only via `ADR-011`; `P01 v1.2.1` Accepted `2026-12-16` via `ADR-012` Renewed Approval, superseding historical `v1.2` at `f7966fb`; `ADR-013` deferred)  

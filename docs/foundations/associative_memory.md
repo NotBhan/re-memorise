@@ -1,4 +1,4 @@
-# P00.4 Foundation — Associative, Distributed & Attractor Memory
+# P00.4 Foundation - Associative, Distributed & Attractor Memory
 
 > **Work Package:** `P00.4 — Memory and State Evolution`  
 > **Primary Links:** [RQ-01](../../Research%20Questions/RQ-01%20-%20Persistent%20Latent%20State/README.md) · [RQ-04](../../Research%20Questions/RQ-04%20-%20Direct%20Latent-Space%20Inference/README.md) · [GAP-02](../RESEARCH_GAPS.md)

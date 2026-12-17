@@ -1,4 +1,4 @@
-# `CRQ` Child Note — Tripartite Decomposition of Persistent Intelligence
+# `CRQ` Child Note - Tripartite Decomposition of Persistent Intelligence
 
 Per `ADR-003`, `CRQ` explicitly separates three properties that existing models frequently satisfy only individually:
 

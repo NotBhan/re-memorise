@@ -1,4 +1,4 @@
-# Paper Audit — Predictive Coding (`Rao & Ballard, 1999` & `Millidge et al., 2021`)
+# Paper Audit - Predictive Coding (`Rao & Ballard, 1999` & `Millidge et al., 2021`)
 
 - **Citations:**
   1. Rajesh P. N. Rao, Dana H. Ballard. *Predictive coding in the visual cortex: a functional interpretation of some extra-classical receptive-field effects*. *Nature Neuroscience*, 2(1):79–87, 1999.
@@ -17,5 +17,5 @@
 - **Author Claims / Framing:**
   - Presents predictive coding as a unified, biologically plausible inference-and-learning algorithm minimizing variational free energy.
 - **RE:Memorise Relevance & Limitations:**
-  - **Crucial Distinction (Predictive Inference vs. Reconstruction):** Classical predictive coding minimizes reconstruction error at sensory layers ($r_0 = x$). By contrast, `JEPA` (`LeCun 2022`, `I-JEPA 2023`) predicts *abstract latent representations* rather than raw sensory details—avoiding wasted capacity on unpredictable pixel/token noise (`GAP-05`).
+  - **Crucial Distinction (Predictive Inference vs. Reconstruction):** Classical predictive coding minimizes reconstruction error at sensory layers ($r_0 = x$). By contrast, `JEPA` (`LeCun 2022`, `I-JEPA 2023`) predicts *abstract latent representations* rather than raw sensory details, avoiding wasted capacity on unpredictable pixel/token noise (`GAP-05`).
   - **What It Informs:** Provides a clear iterative latent settling mechanism for `H4` (`RQ-04`), while illustrating why predictive error $\varepsilon_t$ can drive surprise/uncertainty (`RQ-06`) and why `State-Level Adaptation` (activity settling) differs from `Structural Learning` (weight updates) (`RQ-09`).

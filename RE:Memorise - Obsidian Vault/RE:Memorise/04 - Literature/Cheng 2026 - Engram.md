@@ -22,4 +22,4 @@ linked_rqs:
 
 - **Link:** [arXiv:2601.07372](https://arxiv.org/abs/2601.07372)
 - **Verified Findings:** Static $O(1)$ hashed N-gram lookup table (`27B` params, host DRAM prefetchable) improves MoE reasoning/retrieval (`MMLU +3.4`, `BBH +5.0`, `NIAH 84.2→97.0`) under iso-parameter/FLOP parity.
-- **RE:Memorise Role (`Negative Control`):** Demonstrates static semantic lookup without online episodic learning—proving large lookup capacity $\neq$ continual state evolution ([[ADR-003 Tripartite Mechanism Separation]]).
+- **RE:Memorise Role (`Negative Control`):** Demonstrates static semantic lookup without online episodic learning, proving large lookup capacity $\neq$ continual state evolution ([[ADR-003 Tripartite Mechanism Separation]]).

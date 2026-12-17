@@ -1,4 +1,4 @@
-# P00.4 Foundation — Neural Memory & Multi-Timescale Learning
+# P00.4 Foundation - Neural Memory & Multi-Timescale Learning
 
 > **Work Package:** `P00.4 — Memory and State Evolution`  
 > **Primary Links:** [RQ-02](../../Research%20Questions/RQ-02%20-%20Experience%20Incorporation%20and%20State%20Modification/README.md) · [RQ-03](../../Research%20Questions/RQ-03%20-%20Multi-Timescale%20Knowledge%20Consolidation/README.md) · [GAP-02](../RESEARCH_GAPS.md) · [GAP-03](../RESEARCH_GAPS.md)
@@ -25,7 +25,7 @@ Existing neural memory approaches span four main architectural paradigms:
 4. **Multi-Timescale Nested Optimization & Continuum Memory (`Nested Learning / Hope`, Behrouz et al., NeurIPS 2025):**
    - Refuses the strict architecture vs. optimizer boundary: models learning systems as nested/parallel optimization problems with distinct context flows and update frequencies.
    - Shows classical optimizers (SGD with momentum, Adam) act as associative memory compressing gradient history.
-   - Proposes **Continuum Memory Systems (CMS)** — a spectrum of memory modules updated at distinct frequencies $C^{(1)}, C^{(2)}, \dots, C^{(K)}$, paired with self-modifying sequence updates in **Hope**.
+   - Proposes **Continuum Memory Systems (CMS)**, a spectrum of memory modules updated at distinct frequencies $C^{(1)}, C^{(2)}, \dots, C^{(K)}$, paired with self-modifying sequence updates in **Hope**.
    - *Relevance & Gap:* Directly informs `RQ-03` (`H3`). Open question: how CMS dynamics behave in non-autoregressive, synthetic continual-learning regimes with explicit contradiction (`E00.3`) and distribution shift (`E00.5`) under CPU-scale parameter parity.
 5. **Differentiable External RAM (`DNC`, Graves et al., Nature 2016):**
    - Decouples an RNN controller from a differentiable matrix $M_t \in \mathbb{R}^{N \times W}$ with content-based addressing, dynamic allocation, and temporal linkage.

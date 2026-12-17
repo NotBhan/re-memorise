@@ -1,4 +1,4 @@
-# Paper Audit — *Universal Transformers* (`Dehghani et al., ICLR 2019`)
+# Paper Audit - *Universal Transformers* (`Dehghani et al., ICLR 2019`)
 
 - **Citation:** Mostafa Dehghani, Stephan Gouws, Oriol Vinyals, Jakob Uszkoreit, Łukasz Kaiser. *Universal Transformers*. ICLR 2019 (`arXiv:1807.03819`, submitted Jul 2018; v3 Mar 2019).
 

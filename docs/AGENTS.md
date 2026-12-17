@@ -1,4 +1,4 @@
-# `docs/` — Documentation Workflow & Authoritative File Index
+# `docs/` - Documentation Workflow & Authoritative File Index
 
 This directory holds the **authoritative governance documents, scientific foundations, verified literature records, P00/P01 specifications, and pre-code gate checklists** for RE:Memorise.
 

@@ -1,4 +1,4 @@
-# `RQ-02` Child Note — Update Dynamics and Triggering Mechanisms
+# `RQ-02` Child Note - Update Dynamics and Triggering Mechanisms
 
 | Update Regime | Mechanism | Pros | Cons |
 | :--- | :--- | :--- | :--- |

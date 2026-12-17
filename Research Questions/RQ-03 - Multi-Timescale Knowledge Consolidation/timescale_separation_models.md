@@ -1,4 +1,4 @@
-# `RQ-03` Child Note — Timescale Separation Models
+# `RQ-03` Child Note - Timescale Separation Models
 
 | Stratum | Update Period | Primary Function | Candidate Mechanism |
 | :--- | :--- | :--- | :--- |

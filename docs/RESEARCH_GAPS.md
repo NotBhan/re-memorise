@@ -1,4 +1,4 @@
-# RE:Memorise — Preliminary Research Gaps
+# RE:Memorise - Preliminary Research Gaps
 
 > **Integrity Rule:** `GAP-01` through `GAP-05` are **candidate research gaps** established as a preliminary research agenda in `P00`. They are **not** claims of novelty. Each gap must be rigorously validated against wider continual learning, state-space, predictive representation, and neural memory literature during `P00.5`–`P00.6` before `P01`.
 

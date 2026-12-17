@@ -1,4 +1,4 @@
-# Paper Audit — *Recurrent Memory Transformer* (NeurIPS 2022)
+# Paper Audit - *Recurrent Memory Transformer* (NeurIPS 2022)
 
 - **Citation:** Aydar Bulatov, Yury Kuratov, Mikhail S. Burtsev. *Recurrent Memory Transformer*. NeurIPS 2022 (DOI: `10.52202/068431-0805`; arXiv:2207.06881).
 - **Verified URLs:** [NeurIPS 2022](https://proceedings.neurips.cc/paper_files/paper/2022/hash/47e288629a6996a17ce50b90a056a0e1-Abstract.html) · [arXiv:2207.06881](https://arxiv.org/abs/2207.06881)

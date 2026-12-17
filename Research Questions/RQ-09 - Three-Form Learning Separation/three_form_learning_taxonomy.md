@@ -1,4 +1,4 @@
-# `RQ-09` Child Note — Three-Form Learning Taxonomy
+# `RQ-09` Child Note - Three-Form Learning Taxonomy
 
 | Learning Form | Timescale | Mathematical Locus | What Changes | What Does *Not* Change Automatically |
 | :--- | :--- | :--- | :--- | :--- |

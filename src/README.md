@@ -1,4 +1,4 @@
-# `src/` — Intentionally Empty During `P00`
+# `src/` - Intentionally Empty During `P00`
 
 > **Charter Part III Governance Rule:**  
 > *"The `src/` directory remains intentionally empty during `P00`. No production architecture should be introduced before the scientific foundations are accepted."*

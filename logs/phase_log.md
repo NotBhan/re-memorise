@@ -1,4 +1,4 @@
-# RE:Memorise — Phase & Gate Transition Log
+# RE:Memorise - Phase & Gate Transition Log
 
 | Date | Day | Phase / Milestone | Event | Gate / Decision Reference |
 | :--- | :---: | :--- | :--- | :--- |

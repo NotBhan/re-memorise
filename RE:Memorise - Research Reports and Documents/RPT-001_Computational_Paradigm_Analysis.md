@@ -1,4 +1,4 @@
-# `RPT-001`: Computational Paradigm Analysis — Token-Centric vs. State-Centric Computation
+# `RPT-001`: Computational Paradigm Analysis - Token-Centric vs. State-Centric Computation
 
 - **Document ID:** `RPT-001`
 - **Work Package:** `P00.1`
@@ -12,7 +12,7 @@
 
 Most contemporary intelligent systems equate "cognition" with **autoregressive token sequence modeling**: every new interaction re-materializes past context inside a token prompt (optionally augmented by vector retrieval), runs parallel self-attention across that window, and emits discrete tokens one by one. Even multi-step "reasoning" typically relies on externalizing intermediate states as natural-language tokens (chain-of-thought).
 
-RE:Memorise investigates whether an alternative computational substrate—in which **evolving persistent latent state** is primary—can resolve five structural tensions of token-centric pipelines:
+RE:Memorise investigates whether an alternative computational substrate, in which **evolving persistent latent state** is primary, can resolve five structural tensions of token-centric pipelines:
 1. Ephemeral working inference vs. persistent knowledge incorporation.
 2. External retrieval/context-reconstruction overhead vs. native state continuity.
 3. Parameter overwriting vs. stability-plasticity preservation.
@@ -38,9 +38,9 @@ RE:Memorise investigates whether an alternative computational substrate—in whi
 `[INTERPRETATION]` A critical foundational finding of `P00.1` is that prior literature routinely blurs three separable properties. A Recurrent Neural Network or Mamba block exhibits **State Persistence** across tokens in a sequence, yet lacks online **Memory Adaptation** across sessions unless its weights or memory module adapt safely. Conversely, continual backpropagation maintains **Adaptation Plasticity**, yet is not designed to retain episodic cross-session knowledge or perform iterative **Latent Inference**.
 
 Therefore, RE:Memorise prohibits treating "memory" as a single scalar capability and mandates evaluating:
-1. **State Persistence** (Representation survival across independent episodes — tested in `E00.1`)
-2. **Memory Adaptation** (Replay-free update without forgetting or plasticity collapse — tested in `E00.2`, `E00.3`, `E00.5`)
-3. **Latent Inference** (Iterative latent computation independent of intermediate tokens — tested in `E00.4`)
+1. **State Persistence** (Representation survival across independent episodes, tested in `E00.1`)
+2. **Memory Adaptation** (Replay-free update without forgetting or plasticity collapse, tested in `E00.2`, `E00.3`, `E00.5`)
+3. **Latent Inference** (Iterative latent computation independent of intermediate tokens, tested in `E00.4`)
 
 ---
 

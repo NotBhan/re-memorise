@@ -1,4 +1,4 @@
-# `RQ-01` Child Note — Verified Literature Evidence
+# `RQ-01` Child Note - Verified Literature Evidence
 
 - **Mamba (`Gu & Dao, 2023/2024`):** `[VERIFIED SOURCE]` Input-dependent $\Delta(x_t)$ allows selective retention or flushing of a fixed hidden state $h_t$ across million-token streams, yet weights remain frozen post-training (`ADR-003`: within-sequence persistence $\neq$ continual lifelong state).
 - **RMT (`Bulatov et al., 2022`):** `[VERIFIED SOURCE]` Special memory tokens carry segment-level state across Transformer boundaries, outperforming Transformer-XL on long algorithmic sequences, yet remain coupled to token attention.

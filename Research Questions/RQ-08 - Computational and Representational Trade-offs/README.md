@@ -1,4 +1,4 @@
-# `RQ-08` — What Computational and Representational Trade-offs Emerge Compared With Token-Centric Systems?
+# `RQ-08` - What Computational and Representational Trade-offs Emerge Compared With Token-Centric Systems?
 
 - **Tier:** **Tier 3 (Cross-Cutting Telemetry Synthesis)**
 - **Linked Hypotheses:** `H1`–`H6`

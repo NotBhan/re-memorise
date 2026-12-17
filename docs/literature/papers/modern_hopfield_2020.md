@@ -1,4 +1,4 @@
-# Paper Audit — Modern Hopfield Networks (`Widrich et al., NeurIPS 2020` & `Ramsauer et al., 2020/ICLR 2021`)
+# Paper Audit - Modern Hopfield Networks (`Widrich et al., NeurIPS 2020` & `Ramsauer et al., 2020/ICLR 2021`)
 
 > **Bibliographic Clarification:** The P00 reading brief labeled #7 *"Modern Hopfield Networks and Attention for Immune Repertoire Classification (2021)"* while linking the **NeurIPS 2020** paper (`Widrich et al., 2020`). That paper relies directly on **Ramsauer et al. (arXiv:2008.02217 / ICLR 2021, *Hopfield Networks is All You Need*)**. Both are audited here for strict accuracy.
 

@@ -10,7 +10,7 @@ tags:
   - stabilization
 ---
 
-# 2026-12-08 — Day 001 of 200 (`P00` Stabilization & Schema Readiness)
+# 2026-12-08 - Day 001 of 200 (`P00` Stabilization & Schema Readiness)
 
 ## Focus & Governing Baseline
 - Active Milestone: `P00` Stabilization Audit under [[ADR-007 Pilot-Calibrated Thresholds]], [[ADR-008 Reconciliation & Scope Containment]], and [[ADR-009 Charter & Calibration Freeze]].

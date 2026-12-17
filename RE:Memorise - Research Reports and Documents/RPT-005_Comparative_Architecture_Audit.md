@@ -1,4 +1,4 @@
-# `RPT-005`: Comparative Architecture Audit — Published Evidence vs. Claims
+# `RPT-005`: Comparative Architecture Audit - Published Evidence vs. Claims
 
 - **Document ID:** `RPT-005`
 - **Work Package:** `P00.5`
@@ -10,7 +10,7 @@
 
 ## 1. Purpose of the Audit
 
-Per Charter Part V (**Research Integrity**), RE:Memorise must treat existing architectures as **baselines and sources of mechanisms**, not assumed building blocks—and must explicitly separate:
+Per Charter Part V (**Research Integrity**), RE:Memorise must treat existing architectures as **baselines and sources of mechanisms**, not assumed building blocks, and must explicitly separate:
 - `[VERIFIED SOURCE]` What the primary paper actually evaluated and reported,
 - `[AUTHOR CLAIM]` What conceptual framing the authors propose, and
 - `[INTERPRETATION]` What gaps remain relative to RE:Memorise's tripartite ambition (`Persistence`, `Adaptation`, `Latent Inference`).

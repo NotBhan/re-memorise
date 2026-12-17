@@ -1,4 +1,4 @@
-# P00.1 Foundation — Computational Paradigms: Token-Centric vs. State-Centric Systems
+# P00.1 Foundation - Computational Paradigms: Token-Centric vs. State-Centric Systems
 
 > **Work Package:** `P00.1 — Computational Paradigm Analysis`  
 > **Primary Links:** [CRQ](../CHARTER.md#3-central-research-question-crq) · [RQ-01](../../Research%20Questions/RQ-01%20-%20Persistent%20Latent%20State/README.md) · [RQ-07](../../Research%20Questions/RQ-07%20-%20State%20Evolution%20vs%20Context%20Retrieval/README.md) · [GAP-01](../RESEARCH_GAPS.md)

@@ -1,4 +1,4 @@
-# `RQ-02` — How Can New Experiences Modify an Existing Internal State?
+# `RQ-02` - How Can New Experiences Modify an Existing Internal State?
 
 - **Tier:** **Tier 1 (Core 200-Day Deliverable)**
 - **Linked Hypotheses:** `H2` (*Incorporation without full historical replay*)

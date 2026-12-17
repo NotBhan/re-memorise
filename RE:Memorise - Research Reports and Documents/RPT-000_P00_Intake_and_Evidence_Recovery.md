@@ -29,14 +29,14 @@ Every priority citation from Charter Part IV was independently checked against p
 
 | Ref | Verified Primary Record | Provenance Check Outcome |
 | :--- | :--- | :--- |
-| **Titans (2025)** | Behrouz, Zhong, & Mirrokni, NeurIPS 2025 (`arXiv:2501.00663`) | `[VERIFIED SOURCE]` — Exact abstract, equations (§3.1 surprise, momentum, decay), and Table 4 ablations recovered. |
-| **Nested Learning (2025)** | Behrouz, Razaviyayn, Zhong, & Mirrokni, NeurIPS 2025 (`DOI:10.52202/085713-1565`, `arXiv:2512.24695`) | `[VERIFIED SOURCE]` — Exact abstract, Hope + CMS formulation, and 760M/1.3B empirical comparison table recovered. |
-| **Loss of Plasticity (2024)** | Dohare et al., *Nature* 632:768–774 (`DOI:10.1038/s41586-024-07711-7`, `PMC11338828`) | `[VERIFIED SOURCE]` — Exact Continual ImageNet / CIFAR-100 / regression findings and CBP algorithm recovered. |
-| **I-JEPA (2023)** | Assran et al., CVPR 2023 (`arXiv:2301.08243`), paired with LeCun (2022) OpenReview | `[VERIFIED SOURCE]` — Exact non-generative latent prediction objective and EMA target mechanism verified. |
-| **Mamba (2023/2024)** | Gu & Dao, COLM 2024 (`arXiv:2312.00752`) | `[VERIFIED SOURCE]` — Exact selection mechanism ($\Delta, B, C$), Tables 6–8 ablations, and $O(N)$ scaling verified (`OpenReview: ALrtqnmuyA`). |
-| **RMT (2022)** | Bulatov, Kuratov, & Burtsev, NeurIPS 2022 (`arXiv:2207.06881`) | `[VERIFIED SOURCE]` — Exact memory-token recurrence and Transformer-XL comparisons verified. |
-| **Modern Hopfield (2020/2021)** | Widrich et al., NeurIPS 2020 (`DeepRC`) & Ramsauer et al., `arXiv:2008.02217` (ICLR 2021) | `[VERIFIED SOURCE]` — Caught minor Charter label discrepancy (`2021` label on NeurIPS `2020` link); both primary sources indexed accurately. |
-| **Continual Learning SLR (2026)** | Yang, Wang, Wicker, & Dobbie, *Neural Networks* 195:108226 (`PMID:41183437`, `DOI:10.1016/j.neunet.2025.108226`) | `[VERIFIED SOURCE]` — Exact 189-paper 2010–2025 systematic review identifying structural/functional causes of forgetting recovered. |
+| **Titans (2025)** | Behrouz, Zhong, & Mirrokni, NeurIPS 2025 (`arXiv:2501.00663`) | `[VERIFIED SOURCE]` - Exact abstract, equations (§3.1 surprise, momentum, decay), and Table 4 ablations recovered. |
+| **Nested Learning (2025)** | Behrouz, Razaviyayn, Zhong, & Mirrokni, NeurIPS 2025 (`DOI:10.52202/085713-1565`, `arXiv:2512.24695`) | `[VERIFIED SOURCE]` - Exact abstract, Hope + CMS formulation, and 760M/1.3B empirical comparison table recovered. |
+| **Loss of Plasticity (2024)** | Dohare et al., *Nature* 632:768–774 (`DOI:10.1038/s41586-024-07711-7`, `PMC11338828`) | `[VERIFIED SOURCE]` - Exact Continual ImageNet / CIFAR-100 / regression findings and CBP algorithm recovered. |
+| **I-JEPA (2023)** | Assran et al., CVPR 2023 (`arXiv:2301.08243`), paired with LeCun (2022) OpenReview | `[VERIFIED SOURCE]` - Exact non-generative latent prediction objective and EMA target mechanism verified. |
+| **Mamba (2023/2024)** | Gu & Dao, COLM 2024 (`arXiv:2312.00752`) | `[VERIFIED SOURCE]` - Exact selection mechanism ($\Delta, B, C$), Tables 6–8 ablations, and $O(N)$ scaling verified (`OpenReview: ALrtqnmuyA`). |
+| **RMT (2022)** | Bulatov, Kuratov, & Burtsev, NeurIPS 2022 (`arXiv:2207.06881`) | `[VERIFIED SOURCE]` - Exact memory-token recurrence and Transformer-XL comparisons verified. |
+| **Modern Hopfield (2020/2021)** | Widrich et al., NeurIPS 2020 (`DeepRC`) & Ramsauer et al., `arXiv:2008.02217` (ICLR 2021) | `[VERIFIED SOURCE]` - Caught minor Charter label discrepancy (`2021` label on NeurIPS `2020` link); both primary sources indexed accurately. |
+| **Continual Learning SLR (2026)** | Yang, Wang, Wicker, & Dobbie, *Neural Networks* 195:108226 (`PMID:41183437`, `DOI:10.1016/j.neunet.2025.108226`) | `[VERIFIED SOURCE]` - Exact 189-paper 2010–2025 systematic review identifying structural/functional causes of forgetting recovered. |
 
 Additional foundational works verified and indexed: `Littman et al. (2001)` (PSRs), `Ba et al. (2016)` (Fast Weights), `Graves et al. (2016)` (DNC), `Kirkpatrick et al. (2017)` (EWC), `Wang et al. (2024)` (IEEE TPAMI CL Survey), `Qamar et al. (Nov 2026)` (*Bioengineering* SLR), and `Artificial Intelligence Review (May 2026)` CIL survey.
 

@@ -1,4 +1,4 @@
-# `RQ-07` Child Note — Parametric/Latent State Evolution vs. Retrieval
+# `RQ-07` Child Note - Parametric/Latent State Evolution vs. Retrieval
 
 | Dimension | External Retrieval (`RAG / KV Bank / BL-03`) | Segment Token Carry (`RMT`) | Continual Latent State (`RE:Memorise`) |
 | :--- | :--- | :--- | :--- |

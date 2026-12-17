@@ -1,4 +1,4 @@
-# `RPT-012`: Deep Research Analysis — `GLM-5.4`, `LaCT`, `CogNGen` & Cross-Session Gap Synthesis
+# `RPT-012`: Deep Research Analysis - `GLM-5.4`, `LaCT`, `CogNGen` & Cross-Session Gap Synthesis
 
 - **Document ID:** `RPT-012`
 - **Date:** 2026-12-07
@@ -21,7 +21,7 @@ The submitted note correctly recognizes that no surveyed system unifies cross-se
 
 ## 2. Primary Verification of Newly Surfaced Systems (`LIT-28` – `LIT-30`)
 
-### A. `GLM-5.4` (Zhipu AI, Nov 23, 2026) — Loop Transformer Depth Trick (**Provisional — Vendor Release Only**)
+### A. `GLM-5.4` (Zhipu AI, Nov 23, 2026) - Loop Transformer Depth Trick (**Provisional - Vendor Release Only**)
 - **Provisional Mechanism (Vendor Announcements Only; No Formal Technical Paper):** Vendor releases and cloud model cards (Z.ai, Amazon Bedrock) describe adapting a ~750B `GLM-5` backbone by executing a 28-layer middle block through **two iterative passes** per forward pass (`1M` token context, `128K` output). Treated strictly as **provisional** until an official primary technical paper documents exact equations and gating details.
 - **RE:Memorise Classification:** Strictly **intra-prompt iterative depth** (weight-tied compute scaling akin to `Universal Transformer`, Dehghani et al. 2019). Carries **zero cross-session persistent state**, performs **zero inference-time weight updates**, and relies on autoregressive token output.
 
@@ -29,7 +29,7 @@ The submitted note correctly recognizes that no surveyed system unifies cross-se
 - **Verified Mechanism:** Replaces tiny 16–64 token TTT mini-batches (which suffered `<5%` GPU utilization and 1D causal rigidity) with **large-chunk updates (`2K–1M` tokens)**, scaling fast-weight states up to ~40% of model parameters in native PyTorch and supporting `Muon` online updates across 1D LM, video diffusion, and 3D novel-view synthesis.
 - **RE:Memorise Classification:** Strong **within-sequence / single-run fast-weight adaptation**, yet fast weights are **discarded between independent tasks/sessions**. Reinforces `TTT-KV (2602.21204)` and `Titans App C`: testing fast-weight persistence *across* session boundaries (`E00.1`) and under contradiction (`E00.3`) remains open.
 
-### C. `CogNGen` (Ororbia & Kelly, `arXiv:2204.00619`) — Embodied Predictive + VSA Cognitive Architecture
+### C. `CogNGen` (Ororbia & Kelly, `arXiv:2204.00619`) - Embodied Predictive + VSA Cognitive Architecture
 - **Verified Mechanism:** Integrates **Neural Generative Coding (NGC)** (predictive processing) with **Hyperdimensional / Vector-Symbolic Architectures (VSAs/HDC)** and MINERVA-inspired episodic/procedural memory modules.
 - **Verified Evidence & Relevance:** Demonstrated single-trial episodic recall and continual maze/grid-world adaptation without catastrophic forgetting at small compute scales. Directly validates `ADR-002`: **CPU-scale synthetic environments can isolate multi-store continual memory cleanly** without billion-parameter LLM budgets.
 
@@ -37,7 +37,7 @@ The submitted note correctly recognizes that no surveyed system unifies cross-se
 
 ## 3. Deep Synthesis for RE:Memorise Goals (`200-Day Tier 1: RQ-01, RQ-02, RQ-04, RQ-05`)
 
-Across all 30 audited works in `P00`, systems cluster into four disjoint islands—none bridging all three mechanisms required by `CRQ`:
+Across all 30 audited works in `P00`, systems cluster into four disjoint islands, none bridging all three mechanisms required by `CRQ`:
 
 ```text
   [1. Depth Looping: GLM-5.4, UT]       ──► Deeper per-query compute, ZERO cross-session persistence or adaptation

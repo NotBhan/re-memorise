@@ -1,4 +1,4 @@
-# `RQ-04` Child Note — Verified Literature Evidence
+# `RQ-04` Child Note - Verified Literature Evidence
 
 - **I-JEPA (`Assran et al., CVPR 2023`) & `LeCun (2022)`:** `[VERIFIED SOURCE]` Demonstrate that non-generative prediction in abstract latent representation space learns strong semantic features without pixel/token reconstruction.
 - **Modern Hopfield Networks (`Ramsauer et al., 2020/2021`; `Widrich et al., 2020`):** `[VERIFIED SOURCE]` Show continuous energy minimization retrieves patterns cleanly and exhibits metastable states averaging across related subsets of stored representations.

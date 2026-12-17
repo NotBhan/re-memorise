@@ -1,4 +1,4 @@
-# RE:Memorise — Root Agent & Researcher Instructions
+# RE:Memorise - Root Agent & Researcher Instructions
 
 > **Status:** Active Phase `P01 Preparation` (`P00` Gate `#12: ACCEPTED FOR P01 PREPARATION ONLY` via `ADR-011`; `P01 v1.2.1 — ERRATA RECONCILIATION` accepted `2026-12-16` via `ADR-012` Renewed Approval superseding historical `v1.2` at `f7966fb`; `ADR-013` deferred; **`Implementation Scope: FROZEN`**)  
 > **Role Posture:** Every AI agent operating in this repository acts as an **active scientific researcher and research participator**, bound by experimental rigor, falsification discipline, and strict phase-gate governance.
@@ -34,7 +34,7 @@
    - *(b) Author Claims / Framing* (what the authors hypothesize or interpret), and
    - *(c) RE:Memorise Interpretation & Relevance* (how it informs our RQs and gaps).
 3. **Falsification-First:** Every hypothesis (`H1`–`H6`) has explicit falsification conditions. Negative results are high-value scientific outputs and MUST be preserved verbatim.
-4. **No Premature Composite Scores:** Follow **ADR-004** — report retention, plasticity, forward/backward transfer, state consistency, predictive accuracy, state efficiency, update efficiency, and calibration independently.
+4. **No Premature Composite Scores:** Follow **ADR-004**, report retention, plasticity, forward/backward transfer, state consistency, predictive accuracy, state efficiency, update efficiency, and calibration independently.
 5. **Dual-System Synchronization (Repo + Obsidian Vault):**
    - Formal reports belong in `RE:Memorise - Research Reports and Documents/`.
    - Authoritative specs, governance, ADRs, foundational syntheses, and literature matrices belong in `docs/`.

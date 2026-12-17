@@ -1,4 +1,4 @@
-# `01` — Verified Literature Ledger (`P00` Reconciliation)
+# `01` - Verified Literature Ledger (`P00` Reconciliation)
 
 > **Purpose:** Primary-source bibliography containing all 29 ledger rows (`LIT-01`–`LIT-14`, `LIT-17`–`LIT-30` including `LIT-07a`/`LIT-07b`, spanning 34 individual papers/technical releases; secondary reviews `LIT-15` and `LIT-16` appear in `LITERATURE_INDEX.md`, making 31 indexed IDs total).  
 > **Epistemic Rule:** Bibliographic identity does **not** imply full equation-level verification. Each row separates (1) publication metadata verification, (2) primary-text access level, (3) depth of methodology/equation review, and (4) RE:Memorise claim relevance.

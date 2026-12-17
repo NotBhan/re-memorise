@@ -1,4 +1,4 @@
-# Paper Audit — *Engram: Conditional Memory via Scalable Lookup* (`arXiv:2601.07372`)
+# Paper Audit - *Engram: Conditional Memory via Scalable Lookup* (`arXiv:2601.07372`)
 
 - **Citation:** Xin Cheng, Rui Tian, Wangding Zeng, Damai Dai, Qinyu Chen, Bingxuan Wang, Zhenda Xie, Kezhao Huang, Xingkai Yu, Chengqi Deng, et al., Wenfeng Liang. *Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models*. `arXiv:2601.07372` (submitted Jan 12, 2026; v2 Jul 12, 2026).
 - **Official Code:** `github.com/deepseek-ai/Engram`

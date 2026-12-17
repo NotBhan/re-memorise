@@ -1,4 +1,4 @@
-# Paper Audit — *I-JEPA: Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture* (CVPR 2023)
+# Paper Audit - *I-JEPA: Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture* (CVPR 2023)
 
 - **Citation:** Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bojanowski, Pascal Vincent, Michael Rabbat, Yann LeCun, Nicolas Ballas. *Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture*. CVPR 2023 (arXiv:2301.08243).
 - **Verified URLs:** [Meta Research](https://ai.meta.com/research/publications/self-supervised-learning-from-images-with-a-joint-embedding-predictive-architecture/) · [arXiv:2301.08243](https://arxiv.org/abs/2301.08243)

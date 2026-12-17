@@ -1,4 +1,4 @@
-# Paper Audit — DeltaNet & Fast Weight Programmers (`Schlag et al., ICML 2021` & `Yang et al., NeurIPS 2024`)
+# Paper Audit - DeltaNet & Fast Weight Programmers (`Schlag et al., ICML 2021` & `Yang et al., NeurIPS 2024`)
 
 - **Citations:**
   1. Imanol Schlag, Kazuki Irie, Jürgen Schmidhuber. *Linear Transformers Are Secretly Fast Weight Programmers*. ICML 2021 (`arXiv:2102.11174`).

@@ -1,4 +1,4 @@
-# `RQ-08` Child Note — Quantified Trade-off Dimensions (`ADR-004`)
+# `RQ-08` Child Note - Quantified Trade-off Dimensions (`ADR-004`)
 
 Every `P01+` evaluation records unbundled computational and representational trade-offs:
 

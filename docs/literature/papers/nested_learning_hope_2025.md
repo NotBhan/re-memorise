@@ -1,4 +1,4 @@
-# Paper Audit — *Nested Learning: The Illusion of Deep Learning Architectures* (NeurIPS 2025)
+# Paper Audit - *Nested Learning: The Illusion of Deep Learning Architectures* (NeurIPS 2025)
 
 - **Citation:** Ali Behrouz, Meisam Razaviyayn, Peilin Zhong, Vahab Mirrokni. *Nested Learning: The Illusion of Deep Learning Architectures*. NeurIPS 2025 (DOI: `10.52202/085713-1565`; arXiv:2512.24695).
 - **Verified URLs:** [NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/hash/4309616aaed8e848009bc4a7ef73b493-Abstract-Conference.html) · [arXiv:2512.24695](https://arxiv.org/abs/2512.24695)

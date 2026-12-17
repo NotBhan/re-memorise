@@ -1,5 +1,5 @@
 ---
-title: RE:Memorise — Living Research Command Center
+title: RE:Memorise - Living Research Command Center
 date: 2026-12-16
 tags:
   - moc
@@ -12,10 +12,10 @@ status: active
 phase: P01-Preparation
 ---
 
-# RE:Memorise — Living Research Knowledge Graph
+# RE:Memorise - Living Research Knowledge Graph
 
 > [!abstract] Project Mission
-> **RE:Memorise** (*Refined Engine*) investigates whether a neural computational system can continuously learn from observations, maintain persistent latent representations, and perform inference directly through internal state evolution—without depending on autoregressive token prediction as its primary computational substrate.
+> **RE:Memorise** (*Refined Engine*) investigates whether a neural computational system can continuously learn from observations, maintain persistent latent representations, and perform inference directly through internal state evolution, without depending on autoregressive token prediction as its primary computational substrate.
 
 > [!success] Active Phase Gate (`P00` Closed via `ADR-011` -> `P01 v1.2.1` Accepted via `ADR-012` Renewed Approval, Superseding Historical `v1.2` `f7966fb`; `ADR-013` Deferred; `Implementation Scope: FROZEN`)
 > **P00 Gate `#12`: `ACCEPTED FOR P01 PREPARATION ONLY` (`ADR-011`, `2026-12-11`, `12/12` Criteria Resolved) | P01 Spec: `P01 v1.2.1 — ERRATA RECONCILIATION` Accepted (`2026-12-16`, `ADR-012` Renewed Approval, superseding historical `v1.2` at `f7966fb`; `DESIGN READY WITH EXPLICIT LIMITATIONS`) | Implementation Scope: FROZEN (`Path B`, `ADR-013` deferred):** Execution readiness and empirical validation remain **not established** (`0` `.py` files inside `src/`, `tests/`, `experiments/` until a separate approved ADR lifts code freeze).
@@ -51,7 +51,7 @@ See [[Tripartite Mechanism Model]] and [[Mathematical Formulation]] for formal e
 
 ### Research Questions (`CRQ` & `RQ-01` – `RQ-08`, plus Deferred `RQ-09`)
 - **Central Question:** [[CRQ - Persistent Non-Autoregressive Computation]]
-- **Tier 1 (Core 200-Day Targets — ≥ 4/8 Covered):**
+- **Tier 1 (Core 200-Day Targets, ≥ 4/8 Covered):**
   - [[RQ-01 Persistent Latent State]] (`E00.1`, `H1`, `H6`)
   - [[RQ-02 Experience Incorporation]] (`E00.2`, `H2`)
   - [[RQ-04 Direct Latent Inference]] (`E00.4`, `H4`, `H6`)

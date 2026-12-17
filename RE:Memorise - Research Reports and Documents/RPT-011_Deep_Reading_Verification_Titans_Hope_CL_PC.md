@@ -1,4 +1,4 @@
-# `RPT-011`: Deep Reading Verification — Titans Appendix C, Hope §§7–8, Continual Learning & Predictive Coding
+# `RPT-011`: Deep Reading Verification - Titans Appendix C, Hope §§7–8, Continual Learning & Predictive Coding
 
 - **Document ID:** `RPT-011`
 - **Date:** 2026-12-07
@@ -24,12 +24,12 @@ Extracted directly from `arXiv:2501.00663` HTML (`Appendix C: Long-term Memory M
 
 Extracted directly from `arXiv:2512.24695` HTML (`Section 7: Continuum Multi-Timescale Memory System` & `Section 8: Hope`):
 
-1. **Section 7 — Continuum Memory System (CMS, Eqs. 70–74):**
+1. **Section 7, Continuum Memory System (CMS, Eqs. 70–74):**
    - Replaces the static Transformer MLP block with a chain of frequency-stratified blocks $\texttt{MLP}^{(f_1)}, \dots, \texttt{MLP}^{(f_k)}$ where block $\ell$ updates only when $i \equiv 0 \pmod{C^{(\ell)}}$:
      $$\boldsymbol{\theta}_{i+1}^{(f_\ell)} = \boldsymbol{\theta}_i^{(f_\ell)} - \begin{cases}\sum_{t=i-C^{(\ell)}}^{i}\eta_t^{(\ell)} f(\boldsymbol{\theta}_t^{(f_\ell)}; \bm{x}_t) & \text{if } i \equiv 0 \pmod{C^{(\ell)}}\\ 0 & \text{otherwise}\end{cases}$$
    - Defines three CMS wiring topologies (**Nested**, **Sequential**, and **Independent Head-wise** aggregation) plus **Ad-hoc Level Stacking (§7.3)** initializing CMS blocks from pretrained LLM weights (`Llama3-8B/3B` in §9.1).
    - Argues forgetting is mitigated via a **time-dimension loop**: knowledge forgotten in fast block $\texttt{MLP}^{(f_s)}$ remains in slower block $\texttt{MLP}^{(f_{s'})}$ ($s' < s$) and feeds back into initial states.
-2. **Section 8 — `Hope` (Self-Referential Titans + CMS, Eqs. 76–97):**
+2. **Section 8, `Hope` (Self-Referential Titans + CMS, Eqs. 76–97):**
    - Unlike standard Transformers with frozen projections $W_{\bm{k}}, W_{\bm{v}}, W_{\bm{q}}$, `Hope` makes every projection and gating map adaptive in-context ($\mathcal{M}_\square$ for $\square \in \{\bm{k}, \bm{v}, \bm{q}, \eta, \alpha, \text{memory}\}$), generating its own targets $\hat{\bm{v}}_{\square, t} = \mathcal{M}_{\square, t-1}(\bm{v}_t)$ and applying delta+decay updates:
      $$\mathcal{M}_{\square, t} = \mathcal{M}_{\square, t-1}(\alpha_t \mathbf{I} - \eta_t \bm{k}_t \bm{k}_t^\top) - \eta_t \nabla \mathcal{L}_{\mathcal{M}_{\square, t-1}}(\mathcal{M}_{\square, t-1}; \bm{k}_t, \hat{\bm{v}}_{\square, t})$$
      followed by the CMS MLP chain.

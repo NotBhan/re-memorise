@@ -1,4 +1,4 @@
-# `RQ-06` Child Note — Epistemic Uncertainty, Contradiction & Staleness
+# `RQ-06` Child Note - Epistemic Uncertainty, Contradiction & Staleness
 
 ## Hypothesis on Novelty vs. Contradiction Separation (`RPT-003`)
 Let $\varsigma_t = D(s_t, \hat{s}_t)$ be latent predictive discrepancy (or gradient surprise $\|\nabla \ell\|$) and $U_{t-1}(q)$ be prior epistemic uncertainty:

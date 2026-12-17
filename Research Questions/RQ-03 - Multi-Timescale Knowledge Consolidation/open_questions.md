@@ -1,4 +1,4 @@
-# `RQ-03` Child Note — Open Unresolved Questions
+# `RQ-03` Child Note - Open Unresolved Questions
 
 1. Should timescale update periods $C^{(\ell)}$ be fixed schedules (`Hope`) or dynamically triggered by surprise/uncertainty stability (`RQ-02`, `RQ-06`)?
 2. How can slow memory consolidate genuine invariants without absorbing transient contradictions (`E00.3`)?

@@ -1,4 +1,4 @@
-# `RQ-09` Child Note — Open Unresolved Questions
+# `RQ-09` Child Note - Open Unresolved Questions
 
 > **Governance Status (`ADR-008`):** `RQ-09` is **Deferred / Subsumed** under `RQ-02`, `RQ-03`, and `RQ-05` (`P00` keeps `RQ-01`–`RQ-08` as the canonical eight Research Questions). The conceptual questions below are preserved for traceability without expanding `P01`–`P03` scope.
 

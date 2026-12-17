@@ -9,7 +9,7 @@ tags:
   - phase/p00
 ---
 
-# 2026-12-07 — Day 000 of 200 (`P00.0` Initialization)
+# 2026-12-07 - Day 000 of 200 (`P00.0` Initialization)
 
 ## Focus & Linked RQs
 - Active Milestone: `P00.0` Intake & Evidence Recovery + `P00.1`–`P00.6` Foundation Scaffolding

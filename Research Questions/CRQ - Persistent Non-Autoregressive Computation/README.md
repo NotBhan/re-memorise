@@ -1,4 +1,4 @@
-# `CRQ` — Central Research Question
+# `CRQ` - Central Research Question
 
 > **Question:** *Can we construct a neural computational system that continuously learns from observations, maintains persistent latent representations, and performs inference through the evolution of those representations, without depending on autoregressive token prediction as its primary computational mechanism?*
 

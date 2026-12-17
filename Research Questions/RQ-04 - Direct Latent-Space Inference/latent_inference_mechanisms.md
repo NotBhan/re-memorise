@@ -1,4 +1,4 @@
-# `RQ-04` Child Note — Latent Inference Mechanisms
+# `RQ-04` Child Note - Latent Inference Mechanisms
 
 Per Charter Part I §4 (`H4` methodological rule), boundary encoders/decoders are permitted, while intermediate reasoning steps must remain internal to $\mathcal{Z} \times \mathcal{M}$:
 

@@ -1,4 +1,4 @@
-# P00.4 Foundation — State-Space Models & Dynamical State Evolution
+# P00.4 Foundation - State-Space Models & Dynamical State Evolution
 
 > **Work Package:** `P00.4 — Memory and State Evolution`  
 > **Primary Links:** [RQ-01](../../Research%20Questions/RQ-01%20-%20Persistent%20Latent%20State/README.md) · [RQ-02](../../Research%20Questions/RQ-02%20-%20Experience%20Incorporation%20and%20State%20Modification/README.md) · [RQ-06](../../Research%20Questions/RQ-06%20-%20Uncertainty%20Contradiction%20and%20Staleness%20Detection/README.md)

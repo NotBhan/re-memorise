@@ -1,4 +1,4 @@
-# Paper Audit — Frontier Sparse & MoE Transformers (`GLM-4.5/4.6`, `DeepSeek-V3.2`, `DeepSeek-V4`)
+# Paper Audit - Frontier Sparse & MoE Transformers (`GLM-4.5/4.6`, `DeepSeek-V3.2`, `DeepSeek-V4`)
 
 - **Primary Sources:**
   1. `DeepSeek-V3.2`: DeepSeek-AI, Aixin Liu, et al. (*DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models*, `arXiv:2512.02556`, submitted Dec 2, 2025).

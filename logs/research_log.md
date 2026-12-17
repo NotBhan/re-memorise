@@ -1,10 +1,10 @@
-# RE:Memorise — Append-Only Research Log
+# RE:Memorise - Append-Only Research Log
 
 > **Rule:** Entries are strictly chronological and append-only. Never rewrite or delete historical hypotheses, negative results, or milestone verdicts.
 
 ---
 
-## `2026-12-07` (`Day 000`) — Initialization & `P00.0` Intake Completed
+## `2026-12-07` (`Day 000`) - Initialization & `P00.0` Intake Completed
 - **Phase / Milestone:** `P00 — Scientific Foundation` / `P00.0 — Research Intake & Evidence Recovery`
 - **Active Contributors:** User (`NotBhan`) + Antigravity Research Agent
 - **Verified Environment:** `AMD Ryzen 7 5800H` (8 cores / 16 threads), `14 GiB RAM`, Linux, `Python 3.14.10`, `uv 0.5.9`, no discrete GPU.
@@ -16,7 +16,7 @@
 
 ---
 
-## `2026-12-07` (`Day 000` — Stabilization Pass) — Literature Audits, Metric Operationalization, `E00` Protocols & `RQ-09`
+## `2026-12-07` (`Day 000` - Stabilization Pass) - Literature Audits, Metric Operationalization, `E00` Protocols & `RQ-09`
 - **Phase / Milestone:** `P00 — Scientific Foundation` (Stabilization & Verification Pass)
 - **Work Completed:**
   - **Workstream A:** Audited Titans Appendix C (`LMM = Generalized Gated DeltaNet`), Nested Learning / Hope §§7–9 (CMS vs. LM benchmarks), Predictive Coding (`Rao & Ballard 1999`, `Millidge et al. 2021`), `A-GEM` (`Chaudhry et al. 2019`), and `DeltaNet` (`Schlag et al. 2021`, `Yang et al. 2024`); expanded `COMPARATIVE_MATRIX.md` to 14 rows and updated `references.bib`.
@@ -27,7 +27,7 @@
 
 ---
 
-## `2026-12-07` (`Day 000` — Controlled Literature Reconciliation) — External Report Audit & Four Outputs
+## `2026-12-07` (`Day 000` - Controlled Literature Reconciliation) - External Report Audit & Four Outputs
 - **Phase / Milestone:** `P00 — Scientific Foundation` (Controlled Literature Reconciliation)
 - **Work Completed:**
   - Reviewed and **rejected** external Deep Research report due to misattributed/fabricated citations, wrong RQ framing, and arbitrary thresholding (`>90%`), while preserving verified leads (`Engram arXiv:2601.07372`, `TTT-KV Binding arXiv:2602.21204`, `DeepSeek-V3.2 arXiv:2512.02556`, `DeepSeek-V4 arXiv:2606.19348`, `GLM-4.5/4.6`, `Universal Transformer arXiv:1807.03819`).
@@ -41,7 +41,7 @@
 
 ---
 
-## `2026-12-08` (`Day 001`) — `H1`–`H6` Five-Property Audit, Baseline Alignment & Deterministic `E00` Task Schemas
+## `2026-12-08` (`Day 001`) - `H1`–`H6` Five-Property Audit, Baseline Alignment & Deterministic `E00` Task Schemas
 - **Phase / Milestone:** `P00 — Scientific Foundation` (P00 Stabilization & Gate Synchronization)
 - **Active Contributors:** User (`NotBhan`) + Antigravity Research Agent
 - **Governing Baseline:** `ADR-007`, `ADR-008` (`RQ-09` deferred), `ADR-009` (`CHARTER.md v1.0` & `p00_metric_operationalization.md §3` calibration rules frozen; `30` verified literature works in ledger)
@@ -54,7 +54,7 @@
 
 ---
 
-## `2026-12-08` (`Day 001` — Loopy Decision Audit & Bounded Repair Passes 1–3)
+## `2026-12-08` (`Day 001` - Loopy Decision Audit & Bounded Repair Passes 1–3)
 - **Phase / Milestone:** `P00 — Scientific Foundation` (Pre-Gate Audit & Anti-Leakage Hardening)
 - **Work Completed:**
   - Ran a 3-pass bounded audit-and-repair loop over `d873d04` resolving `14` baseline audit failures + `1` Pass-2 Obsidian relative-link failure without altering frozen `CHARTER.md`, `HYPOTHESES.md`, `p00_metric_operationalization.md §3`, or setting unapproved `N_nov` constants.
@@ -64,7 +64,7 @@
 
 ---
 
-## `2026-12-08` (`Day 001` — Primary-Source Re-Verification & Repository Citation Corrections)
+## `2026-12-08` (`Day 001` - Primary-Source Re-Verification & Repository Citation Corrections)
 - **Work Completed:**
   - Verified the pasted external report directly against primary records (`arXiv:2606.19348`, `2512.02556`, `2601.07372`, `2602.21204`, `2508.06471`, `2501.12948`, `2501.00663`, `2512.24695`, `2301.08243`, `1901.02860`, `2008.02217`, `2312.00752`, `2505.23884`, `2204.00619`, CVF Open Access CVPR 2023, OpenReview `ALrtqnmuyA`, `huggingface.co/zai-org/GLM-4.6`), confirming its rejection under `RPT-009` / `RPT-010` (`ADR-008`) and expanding `RPT-009 §1` to catalog all citation, architectural, and governance errors.
   - Corrected repository literature records where primary metadata was incomplete or misattributed: updated `Mamba` from `ICLR 2024` to **`COLM 2024`** (`OpenReview: ALrtqnmuyA`) across `LITERATURE_INDEX.md`, `VERIFIED_LITERATURE_LEDGER.md`, `papers/mamba_2023.md`, `RPT-000`, `references.bib`, and Obsidian `Gu & Dao 2023 - Mamba.md`; added **`arXiv:2508.06471`** (`GLM-4.5`), `GLM-4.6` (`355B` MoE / `~357B` HF safetensors), full `DeepSeek-V4` title (`Towards Highly Efficient Million-Token Context Intelligence`), and `DeepSeek-R1` (*Nature* 645, `10.1038/s41586-025-09422-z`); added **`ICML 2026`** venue for `TTT-KV Binding` (`2602.21204`); added **`arXiv:2505.23884`** (`LaCT`) and **`arXiv:2204.00619`** (`CogNGen`) to `LITERATURE_INDEX.md`, `VERIFIED_LITERATURE_LEDGER.md`, `RPT-012`, `references.bib`, and Obsidian notes.
@@ -72,19 +72,19 @@
 
 ---
 
-## `2026-12-08` (`Day 001` — Epistemic Verification Split & Pre-Decision Schema Refinements)
+## `2026-12-08` (`Day 001` - Epistemic Verification Split & Pre-Decision Schema Refinements)
 - **Work Completed:**
   - **Ledger Epistemic Separation (`VERIFIED_LITERATURE_LEDGER.md`):** Replaced the single collapsed status column with four distinct fields (`Metadata Verified`, `Primary Text Accessed`, `Methods & Eqns Reviewed`, `RE:Memorise Relevance Assessed`); added verified `PMLR 306:76116–76135` metadata for `TTT-KV Binding`; kept `GLM-5.4` (`LIT-28`) explicitly **Provisional** pending a primary technical paper; and preserved honest `Abstract Only` equation-audit boundaries for `LaCT` and `CogNGen`.
   - **Methodological Decision Cautions (`p00_synthetic_task_schemas.md`, `RPT-013 §1.6`, `§5.1–§5.3`):** Corrected the `N_nov` rubric by removing class-balance requirements for `AUROC` (since `AUROC` is prevalence-independent) and grounding `N_nov` selection in target novelty distribution, negative-example difficulty, estimator precision, sampling independence, and compute budget (keeping `N_nov` strictly symbolic); added unit-of-analysis statistical-power caveat on the `5 pilot + 10 confirmatory` seed split; and documented the Option B qualification forbidding automatic mapping from `E00.5` to `H6` without explicit unseen/incomplete cues.
 - **Gate Status:** `P00` Gate remains **UNACCEPTED** (`Implementation Scope: FROZEN`, awaiting owner decision steps `1–5`).
 
-## 2026-12-08 (Day 001 — `ADR-010` Owner Decision Reconciliation & Three-Pass Review)
+## 2026-12-08 (Day 001 - `ADR-010` Owner Decision Reconciliation & Three-Pass Review)
 - **Actions Taken:**
   - Recorded **`ADR-010`** (`docs/DECISIONS.md` + Obsidian companion `ADR-010 Day 001 Owner Decision Record.md`): Option B decoupling `E00.3` from `H6` (preserving frozen `HYPOTHESES.md`), authorized `5 pilot (0–4) + 10 confirmatory (5–14)` seed wording alignment across `p00_baseline_and_evaluation_spec.md` and `p00_compute_feasibility.md` (with `ADR-009` unchanged and statistical power caveat retained), strictly symbolic `E00.3 N_nov` deferral, and four explicit preconditions `(a)–(d)` (`unseen_or_incomplete` `split_tag`, `BL-01`/`BL-05` parity, zero adaptation) before `E00.5` yields direct `H6` evidence.
   - Synchronized `p00_synthetic_task_schemas.md`, `E00_3`/`E00_5` protocols, `RQ-05`/`RQ-06` READMEs, `E00_1_to_E00_6_proposals.md`, `RPT-013`, `RPT-008`, `docs/RESEARCH_STATUS.md`, `README.md`, `AGENTS.md`, and Obsidian vault notes.
 - **Gate Status:** `P00` Gate `#12` remains **UNACCEPTED** (`Implementation Scope: FROZEN`, `src/`, `tests/`, `experiments/` free of `.py` code).
 
-## 2026-12-08 (Day 001 — `E00.5` `H6` Probe-Fixture Spec & Gate `#9` / `P01` Boundary Clarification)
+## 2026-12-08 (Day 001 - `E00.5` `H6` Probe-Fixture Spec & Gate `#9` / `P01` Boundary Clarification)
 - **Actions Taken:**
   - Authored `docs/specifications/e00_5_h6_probe_fixture_spec.md` (Draft, Pending Owner Review): specifies deterministic four-regime probe fixtures (`unseen_comb`, `novel_prim_struct` vs. `novel_prim_ood` OOD calibration control, `incomplete_seen`/`incomplete_unseen` with per-slice mask margin >= 0.25, and explicit separation from `H5` `T_shift` / `cov_shift_seen`), Latin-block balanced factorization (`32 P_seen + 32 P_unseen`), `N_adapt = 0` isolated checkpoint-snapshot replay, `verifier_oracle` tag isolation (`split_tag = "unseen_or_incomplete"`, `probe_subregime`), and `BL-01`/`BL-05` parity controls without modifying frozen `HYPOTHESES.md`.
   - Updated `RPT-008`, `docs/RESEARCH_STATUS.md`, `RPT-013`, `p00_synthetic_task_schemas.md`, `E00_5_distribution_shift_protocol.md`, `AGENTS.md`, `docs/AGENTS.md`, and Obsidian Gate notes to distinguish all five Gate `#9` sub-states (`Partial: Not Execution-Ready`) and clarify that `P00` Gate `#12` acceptance authorizes only `P01` transition, keeping `Implementation Scope: FROZEN` until separately authorized.

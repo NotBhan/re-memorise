@@ -1,4 +1,4 @@
-# `RQ-04` — How Can Inference Occur Directly Over Latent Representations?
+# `RQ-04` - How Can Inference Occur Directly Over Latent Representations?
 
 - **Tier:** **Tier 1 (Core 200-Day Deliverable)**
 - **Linked Hypotheses:** `H4` (*Iterative latent inference without step-by-step AR tokens*), `H6` (*Generalization to incomplete/unseen queries*)
@@ -7,7 +7,7 @@
 - **Status:** `P00` Literature & Protocol Drafted
 
 ## Core Problem Statement
-How can $H_\psi(z_t, M_t, q_t)$ compute compositional, relational, or incomplete-cue answers inside latent space—without reconstructing raw historical sequences or emitting intermediate autoregressive reasoning tokens?
+How can $H_\psi(z_t, M_t, q_t)$ compute compositional, relational, or incomplete-cue answers inside latent space, without reconstructing raw historical sequences or emitting intermediate autoregressive reasoning tokens?
 
 ## Child Documents
 1. [`latent_inference_mechanisms.md`](latent_inference_mechanisms.md)

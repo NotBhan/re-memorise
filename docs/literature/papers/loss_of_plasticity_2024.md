@@ -1,4 +1,4 @@
-# Paper Audit — *Loss of plasticity in deep continual learning* (Nature, 2024)
+# Paper Audit - *Loss of plasticity in deep continual learning* (Nature, 2024)
 
 - **Citation:** Shibhansh Dohare, J. Fernando Hernandez-Garcia, Qingfeng Lan, Parash Rahman, A. Rupam Mahmood, Richard S. Sutton. *Loss of plasticity in deep continual learning*. *Nature*, Vol. 632, pp. 768–774, August 2024 (DOI: `10.1038/s41586-024-07711-7`; preprint arXiv:2306.13812).
 - **Verified URLs:** [Nature](https://www.nature.com/articles/s41586-024-07711-7) · [PMC11338828](https://pmc.ncbi.nlm.nih.gov/articles/PMC11338828/) · [arXiv:2306.13812](https://arxiv.org/abs/2306.13812)

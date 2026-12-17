@@ -1,4 +1,4 @@
-# Paper Audit — *Mamba: Linear-Time Sequence Modeling with Selective State Spaces* (2023 / COLM 2024)
+# Paper Audit - *Mamba: Linear-Time Sequence Modeling with Selective State Spaces* (2023 / COLM 2024)
 
 - **Citation:** Albert Gu, Tri Dao. *Mamba: Linear-Time Sequence Modeling with Selective State Spaces*. **COLM 2024** (`arXiv:2312.00752`, v1 Dec 2023; v2 May 2024; initially reviewed at ICLR 2024).
 - **Verified URLs:** [arXiv:2312.00752](https://arxiv.org/abs/2312.00752) · [OpenReview (`ALrtqnmuyA`)](https://openreview.net/forum?id=ALrtqnmuyA)

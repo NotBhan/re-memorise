@@ -1,4 +1,4 @@
-# Paper Audit — *Continual learning: A systematic literature review* (Yang et al., *Neural Networks* 2026)
+# Paper Audit - *Continual learning: A systematic literature review* (Yang et al., *Neural Networks* 2026)
 
 - **Citation:** Qinwen Yang, Liyuan Wang, Joerg Wicker, Gillian Dobbie. *Continual learning: A systematic literature review*. *Neural Networks*, Vol. 195, Article 108226, March 2026 (Epub Oct 20, 2025).
 - **Verified Identifiers:** `PMID: 41183437` · `DOI: 10.1016/j.neunet.2025.108226` · [PubMed](https://pubmed.ncbi.nlm.nih.gov/41183437) · [ScienceDirect](https://www.sciencedirect.com/science/article/pii/S0893608025011074)

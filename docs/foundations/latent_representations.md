@@ -1,4 +1,4 @@
-# P00.3 Foundation — Latent Representations & Mathematical Framework
+# P00.3 Foundation - Latent Representations & Mathematical Framework
 
 > **Work Package:** `P00.3 — Latent Representation Foundations`  
 > **Primary Links:** [Charter §3](../CHARTER.md) · [RQ-01](../../Research%20Questions/RQ-01%20-%20Persistent%20Latent%20State/README.md) · [RQ-04](../../Research%20Questions/RQ-04%20-%20Direct%20Latent-Space%20Inference/README.md) · [Formal Math Models](../../research/mathematical_models/formal_definitions.md)

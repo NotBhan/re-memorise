@@ -43,7 +43,7 @@ Traditional mitigations exhibit clear limitations relative to RE:Memorise:
 - On Continual ImageNet binary classification sequences, performance declined from ~89% early to ~77% by task 2000 (equivalent to a shallow linear model).
 - On class-incremental CIFAR-100, units became inactive (<1% activation rate; "dead units" climbing dramatically under standard SGD/backprop).
 - **Crucial Optimizer Warning:** Popular stationary-training tricks like **Adam** and **Dropout** frequently *accelerate* plasticity loss in continual non-stationary regimes.
-- **Mitigations Tested by Dohare et al.:** $L^2$ regularization, Shrink-and-Perturb, and **Continual Backpropagation (CBP)**—which monitors unit age $a_l > m$ and utility $u_l$, continually reinitializing a small fraction $\rho$ of lowest-utility units.
+- **Mitigations Tested by Dohare et al.:** $L^2$ regularization, Shrink-and-Perturb, and **Continual Backpropagation (CBP)**, which monitors unit age $a_l > m$ and utility $u_l$, continually reinitializing a small fraction $\rho$ of lowest-utility units.
 
 ---
 

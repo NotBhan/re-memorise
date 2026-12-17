@@ -1,4 +1,4 @@
-# Session Log — `2026-12-07` (`Day 000`) — `P00` Initialization
+# Session Log - `2026-12-07` (`Day 000`) - `P00` Initialization
 
 - **Milestone:** `P00.0` (Research Intake & Evidence Recovery)
 - **Actions Completed:**

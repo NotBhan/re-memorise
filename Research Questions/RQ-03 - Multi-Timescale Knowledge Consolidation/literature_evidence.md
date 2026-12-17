@@ -1,4 +1,4 @@
-# `RQ-03` Child Note — Verified Literature Evidence
+# `RQ-03` Child Note - Verified Literature Evidence
 
 - **Nested Learning / Hope (`Behrouz et al., NeurIPS 2025`):** `[VERIFIED SOURCE]` Directly introduces Continuum Memory Systems (CMS) with multi-frequency updates replacing the binary short/long-term view, improving 760M/1.3B language modeling and zero-shot scores over single-memory baselines (`Titans LMM` avg 51.56 vs. `HOPE` 52.26 at 760M).
 - **Fast Weights (`Ba et al., 2016`):** `[VERIFIED SOURCE]` Positioned fast-decaying associative weights explicitly between fast neural activations and slow gradient-trained weights.

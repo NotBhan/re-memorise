@@ -1,4 +1,4 @@
-# P00.3 Foundation — Predictive Representation Learning (JEPA & PSRs)
+# P00.3 Foundation - Predictive Representation Learning (JEPA & PSRs)
 
 > **Work Package:** `P00.3 — Latent Representation Foundations`  
 > **Primary Links:** [RQ-01](../../Research%20Questions/RQ-01%20-%20Persistent%20Latent%20State/README.md) · [RQ-04](../../Research%20Questions/RQ-04%20-%20Direct%20Latent-Space%20Inference/README.md) · [GAP-05](../RESEARCH_GAPS.md)

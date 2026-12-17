@@ -1,4 +1,4 @@
-# RE:Memorise — Formal Research Reports and Documents
+# RE:Memorise - Formal Research Reports and Documents
 
 > **Directory Purpose:** Authoritative formal research deliverables, work-package reports, mathematical foundation treatises, literature audits, execution roadmaps, and phase-gate readiness reviews for **RE:Memorise** (Parent Initiative: *Refined Engine*).
 

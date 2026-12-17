@@ -1,4 +1,4 @@
-# `RQ-01` Child Note — Taxonomy of Persistent Latent State Representations
+# `RQ-01` Child Note - Taxonomy of Persistent Latent State Representations
 
 | Topology | Mathematical Form | Capacity Scaling | Primary Failure Mode | Precedent |
 | :--- | :--- | :--- | :--- | :--- |

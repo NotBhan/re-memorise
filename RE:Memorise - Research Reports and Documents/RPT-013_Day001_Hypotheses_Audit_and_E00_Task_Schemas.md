@@ -12,7 +12,7 @@
 
 Per P00 stabilization governance, each hypothesis is audited independently against **all five continual-state properties** (`State Persistence`, `Plasticity`, `Selective Revision`, `Interference Resistance`, `State Stability`). A property is marked **Tested** only when the hypothesis's linked experiments and controls actually isolate and measure it.
 
-### 1.1 `H1` — *Persistent latent representations can retain useful information across independent interaction sessions* (`RQ-01`, `RQ-07`)
+### 1.1 `H1` - *Persistent latent representations can retain useful information across independent interaction sessions* (`RQ-01`, `RQ-07`)
 
 | Property | Direct Supporting Evidence | Contradictory / Limiting Evidence | Relevant Exp & Baselines | Tested by `H1`? | Remaining Evidence Gap |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -22,7 +22,7 @@ Per P00 stabilization governance, each hypothesis is audited independently again
 | **Interference Resistance** | `E00.1` injects $G$ orthogonal distractor sessions, exposing partial interference from unrelated stream noise | Orthogonal distractors do not impose competing updates on overlapping keys/entities | `E00.1` (`BL-02` vs. candidate) | **Partial (Distractor Only)** | Distractor resistance does not establish resistance against overlapping task/domain shifts (`E00.5`). |
 | **State Stability** | `I-JEPA` (EMA anti-collapse), `Titans` ($\alpha_t$ decay prevents blow-up) | Naive recurrent states collapse to constant vectors or drift under distractors ($C_{\text{state}}$) | `E00.1` ($C_{\text{state}}(G)$ + inter-query variance) | **Yes (Direct)** | Whether contractive/anti-collapse bounds survive hard session resets on CPU-scale streams without offline batch normalization. |
 
-### 1.2 `H2` — *State transitions can incorporate new observations without replaying the complete historical sequence* (`RQ-02`, `RQ-07`)
+### 1.2 `H2` - *State transitions can incorporate new observations without replaying the complete historical sequence* (`RQ-02`, `RQ-07`)
 
 | Property | Direct Supporting Evidence | Contradictory / Limiting Evidence | Relevant Exp & Baselines | Tested by `H2`? | Remaining Evidence Gap |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -32,7 +32,7 @@ Per P00 stabilization governance, each hypothesis is audited independently again
 | **Interference Resistance** | `Titans` Table 4 shows weight decay $\alpha_t$ + momentum $S_t$ mitigate overwriting across long streams | Fixed-size recurrent states (`BL-02`) suffer capacity interference as edge count $T$ grows | `E00.2` (early-edge accuracy vs. $T$) | **Yes (Within-Graph)** | Capacity saturation curve as $T$ increases under fixed persistent byte budget (`RQ-08`). |
 | **State Stability** | `Titans` adaptive decay $\alpha_t \in (0,1)$ bounds weight growth; `Mamba` $\Delta(x_t)$ gates uninformative inputs | Unbounded additive updates (`W_{t-1}+v_t k_t^\top`, Schlag 2021) saturate and destabilize | `E00.2` (Update FLOPs slope + early-edge drift) | **Partial** | Long-horizon stability beyond $T=36$ steps requires `E00.5`. |
 
-### 1.3 `H3` — *Multi-timescale state evolution can improve continual learning* (`RQ-03`)
+### 1.3 `H3` - *Multi-timescale state evolution can improve continual learning* (`RQ-03`)
 
 | Property | Direct Supporting Evidence | Contradictory / Limiting Evidence | Relevant Exp & Baselines | Tested by `H3`? | Remaining Evidence Gap |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -42,7 +42,7 @@ Per P00 stabilization governance, each hypothesis is audited independently again
 | **Interference Resistance** | `Hope` §7 argues slower blocks create a time-dimension loop recovering forgotten fast-block items | Rate-Equalized architectures might explain gains via parameter topology/width rather than timescale separation | `E00.6` vs. Rate-Equalized Control | **Yes (Cross-Band)** | Isolating timescale separation from parameter-layout effects using the Rate-Equalized Control. |
 | **State Stability** | Separating update rates reduces rapid drift in slow invariant weights | Multi-rate loops risk feedback instability if fast errors leak into slow consolidation | `E00.6` (Joint 3-band accuracy stability) | **Partial** | Conditions preventing transient noise from corrupting slow structural bands. |
 
-### 1.4 `H4` — *Inference can be performed through iterative latent-state transformations without requiring autoregressive generation at every reasoning step* (`RQ-04`, `RQ-07`)
+### 1.4 `H4` - *Inference can be performed through iterative latent-state transformations without requiring autoregressive generation at every reasoning step* (`RQ-04`, `RQ-07`)
 
 | Property | Direct Supporting Evidence | Contradictory / Limiting Evidence | Relevant Exp & Baselines | Tested by `H4`? | Remaining Evidence Gap |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -52,7 +52,7 @@ Per P00 stabilization governance, each hypothesis is audited independently again
 | **Interference Resistance** | `Modern Hopfield` (`2008.02217`) achieves exponential pattern capacity with exponentially small retrieval error | Superposition inside compressed states ($\kappa < 0.25$) causes readout crosstalk during multi-hop transitions | `E00.4` ($\Delta_{\text{suff}}$ vs. $\epsilon_{\text{suff}}$) | **Yes (Readout Interference)** | Whether $K_{\text{iter}} > 1$ iterative latent settling resolves multi-hop interference better than width-matched $K_{\text{iter}}=1$. |
 | **State Stability** | Contractive Hopfield energy updates and `Predictive Coding` (`2308.07870`) settle to stable fixed points | Unrolled iterative steps $u^{(0)} \to \dots \to u^{(R)}$ can diverge or collapse off-manifold (`GLM-5.4` "marathon thinking" / activation blow-up) | `E00.4` across $K_{\text{iter}} \in \{1,2,4,8\}$ | **Yes (Inference Stability)** | Ensuring iterative latent loops remain stable without explicit intermediate token projections. |
 
-### 1.5 `H5` — *A native latent-state system can balance retention and adaptation* (`RQ-05`, `RQ-06`)
+### 1.5 `H5` - *A native latent-state system can balance retention and adaptation* (`RQ-05`, `RQ-06`)
 
 | Property | Direct Supporting Evidence | Contradictory / Limiting Evidence | Relevant Exp & Baselines | Tested by `H5`? | Remaining Evidence Gap |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -62,7 +62,7 @@ Per P00 stabilization governance, each hypothesis is audited independently again
 | **Interference Resistance** | `DER++` logit distillation, `A-GEM` orthogonal projection, `Hope` CMS separation | Replay methods (`A-GEM`, `DER++`) store raw samples/logits, conflicting with replay-free `H2` | `E00.3` ($B$ retention) & `E00.5` ($F_T$, $\text{BWT}$) | **Yes (Direct)** | Achieving replay-free interference resistance under strict persistent byte budgets. |
 | **State Stability** | `CBP` keeps unit utility active and prevents rank collapse; `Titans` weight decay bounds parameter norm | Continuous random reinitialization (`CBP`) perturbs representation geometry; `ECE` often degrades under shifts | `E00.3` ($\text{ECE}$) & `E00.5` (Feature rank) | **Yes (Direct)** | Maintaining calibrated uncertainty and low representation drift across $2000$-task horizons. |
 
-### 1.6 `H6` — *Persistent state can support useful generalization to incomplete or previously unseen observations* (`RQ-01`, `RQ-04`, historical `RQ-06` token per frozen `HYPOTHESES.md`)
+### 1.6 `H6` - *Persistent state can support useful generalization to incomplete or previously unseen observations* (`RQ-01`, `RQ-04`, historical `RQ-06` token per frozen `HYPOTHESES.md`)
 
 | Property | Direct Supporting Evidence | Contradictory / Limiting Evidence | Relevant Exp & Baselines | Tested by `H6`? | Remaining Evidence Gap |
 | :--- | :--- | :--- | :--- | :---: | :--- |
