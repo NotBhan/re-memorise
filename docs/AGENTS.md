@@ -15,7 +15,8 @@ This directory holds the **authoritative governance documents, scientific founda
 | [`checklists/`](checklists/) | Documentation-only pre-code acceptance checklists (`p01_gate_g1_pre_code_benchmark_acceptance_checklist.md`) | `RE:Memorise - Obsidian Vault/RE:Memorise/06 - Research Journal/` |
 | [`foundations/`](foundations/) | 7 domain synthesis modules (`P00.1`–`P00.4`) | `RE:Memorise - Research Reports and Documents/RPT-001`..`RPT-004` |
 | [`literature/`](literature/) | `LITERATURE_INDEX.md`, `VERIFIED_LITERATURE_LEDGER.md`, `COMPARATIVE_MATRIX.md`, `ARCHITECTURE_CLASSIFICATION.md`, `papers/` | `RE:Memorise - Obsidian Vault/RE:Memorise/04 - Literature/` |
-| [`specifications/`](specifications/) | P00 specs (`p00_baseline_and_evaluation_spec.md`, `p00_baseline_operational_parity_spec.md`, `p00_metric_operationalization.md`, ratified `p00_synthetic_task_schemas.md`, `e00_5_h6_probe_fixture_spec.md`, `p00_compute_feasibility.md`) + `P01` pre-code interface spec (`p01_software_architecture_and_interface_spec.md`) | `RE:Memorise - Research Reports and Documents/RPT-006`, `RPT-013`..`RPT-020` |
+| [`proposals/`](proposals/) | Non-accepted standalone governance/implementation proposals (`ADR-013_p01_environment_verification_interface_reconciliation.md`, `ADR-014_wave1_implementation_proposal.md`; both `PROPOSED — AWAITING OWNER APPROVAL`) | `RE:Memorise - Obsidian Vault/RE:Memorise/06 - Research Journal/` |
+| [`specifications/`](specifications/) | P00 specs (`p00_baseline_and_evaluation_spec.md`, `p00_baseline_operational_parity_spec.md`, `p00_metric_operationalization.md`, ratified `p00_synthetic_task_schemas.md`, `e00_5_h6_probe_fixture_spec.md`, `p00_compute_feasibility.md`) + `P01` pre-code interface spec (`p01_software_architecture_and_interface_spec.md`) | `RE:Memorise - Research Reports and Documents/RPT-006`, `RPT-013`..`RPT-021` |
 
 ## Maintenance Rules
 

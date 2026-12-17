@@ -1,6 +1,6 @@
 ---
 title: RE:Memorise - Living Research Command Center
-date: 2026-12-16
+date: 2026-12-17
 tags:
   - moc
   - phase/p01
@@ -72,7 +72,7 @@ See [[Tripartite Mechanism Model]] and [[Mathematical Formulation]] for formal e
 ### Literature & Experiments
 - [[Literature Synthesis MOC]] · [[Paper-to-Component Provenance Map]] · [[Comparative Architecture Matrix]]
 - [[E00 Experimental Suite Overview]] · [[Evaluation Metrics Framework]] · [[Baseline Families Control Matrix]]
-- **Latest Journal:** [[2026-12-16 - Day 009 - P01 v1.2.1 Approval and Governance Closure]] (prev: [[2026-12-12 - Day 005 - P01 v1.2 Sign-Off and Gate G1 Checklist]])
+- **Latest Journal:** [[2026-12-17 - Day 010 - Gate G1 Audit and ADR-013 ADR-014 Proposals]] (prev: [[2026-12-16 - Day 009 - P01 v1.2.1 Approval and Governance Closure]])
 
 ---
 

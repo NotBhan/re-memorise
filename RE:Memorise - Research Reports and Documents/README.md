@@ -29,6 +29,7 @@
 | **`RPT-018`** | *`P00` Gate `#12` Accept-or-Hold Owner Decision Packet (`Day 3` + `ADR-011` Outcome)* | Gate Decision | **`ACCEPTED FOR P01 PREP ONLY` (`ADR-011`)** | [RPT-018](RPT-018_P00_Gate12_Owner_Decision_Packet.md) |
 | **`RPT-019`** | *Day 4 Secondary & Baseline Equation Audits (`Criterion #4` Closing Record)* | Literature Audit | Verified (`22 Full+Eqns, 2 Core Eqs, 0 Abstract-Only`) | [RPT-019](RPT-019_Day003_Secondary_Baseline_Equation_Audits.md) |
 | **`RPT-020`** | *Day 4 Baseline Operational Parity Specification (`Criterion #8` Closing Record)* | Parity Spec | `Spec Verified` (`100K +/- 1%`, Joint Byte Packing, FLOPs; Code Unbuilt) | [RPT-020](RPT-020_Day003_Baseline_Operational_Parity_Spec.md) |
+| **`RPT-021`** | *Day 010 `ADR-013` / `ADR-014` Adversarial Audit & Supervision Protocol Decision Dossier* | Audit & Scientific Dossier | **`Revise` Hold (`ADR-013` & `ADR-014` Held Pending Owner Rulings `S1`-`S4`, `E1`)** | [RPT-021](RPT-021_Day010_ADR013_Audit_and_Supervision_Protocol_Dossier.md) |
 
 ---
 

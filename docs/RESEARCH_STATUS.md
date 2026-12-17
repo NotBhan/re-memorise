@@ -1,10 +1,10 @@
 # RE:Memorise - Research Status, Traceability & P00 Completion Gate
 
-> **Last Updated:** 2026-12-16 (`Day 009` / Working Session Day 7: `ADR-012` Renewed Owner Approval of `P01 v1.2.1` Pushed at `7098eda`, Superseding Historical `v1.2` at `f7966fb`; `ADR-013` Deferred; Code Frozen)  
-> **Active Phase:** `P01 Preparation` (`P00` Gate `G0` Accepted for Pre-Code Preparation Only via `ADR-011`; historical `P01 v1.2` at `f7966fb` superseded by `P01 v1.2.1 — ERRATA RECONCILIATION` via `ADR-012` Renewed Approval on `2026-12-16`; `ADR-013` deferred)  
+> **Last Updated:** 2026-12-17 (`Day 010` / Working Session Day 8: `95`-file clean commit `3aba4b3`, Gate `G1` fixes & audit, standalone `ADR-013` & `ADR-014` audited -> `Revise` verdict + Supervision Protocol Decision Dossier [`RPT-021`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-021_Day010_ADR013_Audit_and_Supervision_Protocol_Dossier.md) holding both proposals pending owner scientific rulings `S1`-`S4`, `E1`; Code Frozen)  
+> **Active Phase:** `P01 Preparation` (`P00` Gate `G0` Accepted for Pre-Code Preparation Only via `ADR-011`; historical `P01 v1.2` at `f7966fb` superseded by `P01 v1.2.1 — ERRATA RECONCILIATION` via `ADR-012` Renewed Approval at `7098eda`; `ADR-013` & `ADR-014` held for revision, unaccepted)  
 > **P00 Gate:** **`ACCEPTED FOR P01 PREPARATION ONLY` (`ADR-011`; `12 / 12` Criteria Closed/Ratified)**  
-> **P01 Design & Pre-Code Gate:** **`P01 v1.2.1 — ERRATA RECONCILIATION` Accepted (`DESIGN READY WITH EXPLICIT LIMITATIONS`, superseding historical `v1.2` `f7966fb` via [`ADR-012`](DECISIONS.md); [`p01_gate_g1_pre_code_benchmark_acceptance_checklist.md`](checklists/p01_gate_g1_pre_code_benchmark_acceptance_checklist.md) `A3`/`A4` verified; `A1`/`A2` and `Levels 2–5` blocked/unmeasured; Execution Readiness: `Not established`)**  
-> **Implementation Scope:** **FROZEN (`Path B` selected `2026-12-16`; `ADR-013` deferred; `0` `.py` files in `src/`, `tests/`, `experiments/`)**
+> **P01 Design & Pre-Code Gate:** **`P01 v1.2.1 — ERRATA RECONCILIATION` Active (`DESIGN READY WITH EXPLICIT LIMITATIONS`, [`ADR-012`](DECISIONS.md); [`p01_gate_g1_pre_code_benchmark_acceptance_checklist.md`](checklists/p01_gate_g1_pre_code_benchmark_acceptance_checklist.md) `A3`/`A4` verified and `C5`/`D5` aligned; `A1`/`A2` and `Levels 2-5` blocked/unmeasured; [`ADR-013`](proposals/ADR-013_p01_environment_verification_interface_reconciliation.md) & [`ADR-014`](proposals/ADR-014_wave1_implementation_proposal.md) held for revision per [`RPT-021`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-021_Day010_ADR013_Audit_and_Supervision_Protocol_Dossier.md); Execution Readiness: `Not established`)**  
+> **Implementation Scope:** **FROZEN (`0` `.py` files in `src/`, `tests/`, `experiments/`; `ADR-013` & `ADR-014` held for revision, not accepted)**
 
 ---
 
