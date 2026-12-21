@@ -30,7 +30,7 @@ During Day 4 (`2026-12-10`), exact closed-form layer sizing and arithmetic FLOP 
 | **`BL-04` (`ER`/`DER++`/`A-GEM`/`EWC`/`SI`/`CBP`)** | `100,111` | `+0.11%` | `2,848 B` (`CBP`)..`16,224 B` (`ER`/`DER++`/`EWC`/`SI`); Uncapped `1,173.2 KB` / `1,564.2 KB` | `200,198` | `3,672` (`EWC`/`SI`) .. `~2.40M` (full `ER`) |
 | **`BL-05` (`JEPA` Context+Pred)** | `100,019` | `+0.02%` | `0 B` online | `200,014` | `0` |
 | **`BL-05-UT` (`UT` `K_iter=1..8`)** | `99,320` | `-0.68%` | `0 B` cross-session | `782,488`..`6,023,052` | `0` |
-| **`Hope-CMS` (`C=(1,10,50)`)** | `99,952` | `-0.05%` | `93.38 KB/band` (`280.15 KB` total) | `200,426` | `105,468` (amortized vs `3.00x` `(1,1,1)`) |
+| **`Hope-CMS` (`C=(1,10,50)`)** | `99,952` | `-0.05%` | `93.38 KB/band` (`280.15 KB` total) | `200,426` | `105,468` (amortized; `3.00` single-band updates vs. `1.12` amortized = `2.68x` at `(1,1,1)` = `282,504` FLOPs; unscaled `C=(1,10,50)` rejected on `E00.6` support-step clock per `ADR-013`) |
 
 Every specified configuration lies within **`[-0.68%, +0.11%]`** of `P_target = 100,000`, giving an `8x` tighter margin than the charter `<= +/- 5%` boundary.
 

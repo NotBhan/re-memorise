@@ -31,6 +31,8 @@
 | **`RPT-020`** | *Day 4 Baseline Operational Parity Specification (`Criterion #8` Closing Record)* | Parity Spec | `Spec Verified` (`100K +/- 1%`, Joint Byte Packing, FLOPs; Code Unbuilt) | [RPT-020](RPT-020_Day003_Baseline_Operational_Parity_Spec.md) |
 | **`RPT-021`** | *Day 010 `ADR-013` / `ADR-014` Adversarial Audit & Supervision Protocol Decision Dossier* | Audit & Scientific Dossier | **`Revise` Hold (`ADR-013` & `ADR-014` Held Pending Owner Rulings `S1`-`S4`, `E1`)** | [RPT-021](RPT-021_Day010_ADR013_Audit_and_Supervision_Protocol_Dossier.md) |
 
+> **Registry Note (`2026-12-21`):** Standalone governance and scientific packets `RPT-022` through `RPT-025` currently live in [`../docs/reports/`](../docs/reports/) ([`RPT-022`](../docs/reports/RPT-022_scientific_decision_dossier.md), [`RPT-023`](../docs/reports/RPT-023_scientific_resolution_analysis.md), [`RPT-024`](../docs/reports/RPT-024_e1_identifiability_audit.md), [`RPT-025`](../docs/reports/RPT-025_pre_ratification_technical_specification_packet.md)). Placement consolidation against this folder remains open per [`ADR-013 §F`](../docs/DECISIONS.md). The subsequent scientific rulings are recorded in ratified `ADR-013` (`2026-12-21`); `RPT-021`'s historical row above is kept verbatim.
+
 ---
 
 ## Authoring Standards

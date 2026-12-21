@@ -1,15 +1,15 @@
-# Proposed `ADR-013`: `P01 v1.2.2` Environment-to-Verification Interface and Import DAG Reconciliation (`PROPOSED`)
+# Proposed `ADR-014`: `P01 v1.2.2` Environment-to-Verification Interface and Import DAG Reconciliation (`PROPOSED`)
 
 - **Date:** `2026-12-17` (`Day 010` / Working Session Day 8)
-- **Status:** **`PROPOSED — AWAITING OWNER APPROVAL`** *(Not accepted; NOT added to [`docs/DECISIONS.md`](../DECISIONS.md); **`Implementation Scope: FROZEN`**)*
+- **Status:** **`PROPOSED — AWAITING OWNER APPROVAL`** *(Not accepted; NOT added to [`docs/DECISIONS.md`](../DECISIONS.md); **renumbered from prior `ADR-013` proposal via `R-1` after [`ADR-013`](../DECISIONS.md) ratification (`2026-12-21`)**; **`Implementation Scope: FROZEN`**)*
 - **Supersedes (Targeted Scope Upon Approval Only):** Clarifies and reconciles the module interface and AST DAG rules inside [`P01 v1.2.1 — ERRATA RECONCILIATION`](../specifications/p01_software_architecture_and_interface_spec.md) (`§1 L25–26`, `§1.1`, `§3 L124–125`, `§5` byte-auditor structural tensor contract, and `§9`) accepted under [`ADR-012`](../DECISIONS.md). Historical `ADR-012` (`P01 v1.2` at `f7966fb` and `P01 v1.2.1` at `7098eda`) remains preserved untouched.
-- **Governance Scope Separation:** Corrects `P01` interfaces and module boundaries only. Does **not** modify `P00` scientific foundations, `H1`–`H6`, `E00` protocols, seed derivation, calibration rules, or baseline parity specs, and does **not** authorize `ADR-014` (Wave 1 implementation). Approving `ADR-013` does not imply approval of `ADR-014`.
+- **Governance Scope Separation:** Corrects `P01` interfaces and module boundaries only (must next incorporate ratified [`ADR-013`](../DECISIONS.md) scientific rulings and `I1`/`I2`/`A1`/`E2` before owner vote). Does **not** modify `P00` scientific foundations, `H1`–`H6`, `E00` protocols, seed derivation, calibration rules, or baseline parity specs, and does **not** authorize `ADR-015` (Wave 1 implementation). Approving `ADR-014` does not imply approval of `ADR-015`.
 
 ---
 
 ## 1. Context
 
-Independent architecture review of `P01 v1.2.1` exposed an internal contradiction and two boundary gaps that must be resolved before any Wave 1 implementation proposal (`ADR-014`) can become interface-consistent:
+Independent architecture review of `P01 v1.2.1` exposed an internal contradiction and two boundary gaps that must be resolved before any Wave 1 implementation proposal (`ADR-015`) can become interface-consistent:
 
 1. **Environment-to-Verifier Contradiction inside `P01 v1.2.1`:**
    - `P01 §1` (`L26`) defines `src/envs/e00_1.py .. e00_6.py` as emitting `(ModelInputPacket, VerifierOracleRecord)`.
@@ -71,11 +71,11 @@ Module import restrictions alone do not stop `src/eval/` from leaking privileged
 7. **Evaluation and verification retain access to privileged records only on authorized paths:** `VerifierOracleRecord` is created and validated exclusively inside `src/verification/`, and `QueryEventRecord` / telemetry outputs are write-only logs never read back by `src/baselines/`.
 
 **Static vs. Runtime Test Split (`Wave 1` vs. `Wave 2`):**
-- **Wave 1 (`Static AST + Schema + Generator/Contract Unit Tests`, included in `ADR-014`):**
+- **Wave 1 (`Static AST + Schema + Generator/Contract Unit Tests`, included in `ADR-015`):**
   - Static AST/import checks: `test_import_boundaries.py` (enforces invariants 1 & 5 on `contracts/`, `core/`, `envs/`, plus absence of prohibited Wave 2 directories).
   - Closed schema & generator checks: `test_model_input_schema_closed.py`, `test_e00_task_invariants.py`, `test_partitions_and_run_key.py` (enforces invariants 1 & 7 on generated inputs/truth structures without `VerifierOracleRecord` or `StatefulAgent`).
   - Contract state/serialization accounting checks: `test_state_schema_roundtrip.py`, `test_mutable_state_inventory.py`, `test_frozen_component_integrity.py` (enforces invariant 4 on synthetic/mock bundles).
-- **Wave 2 (`Runtime Agent + Verification + Eval Integration Tests`, deferred until post-Wave-1 `ADR-015`):**
+- **Wave 2 (`Runtime Agent + Verification + Eval Integration Tests`, deferred until post-Wave-1 `ADR-016`):**
   - Runtime invocation & reload isolation checks: **`test_eval_agent_boundary_isolation.py`** (new runtime spy test verifying Invariants 2, 3, 6 inside `src/eval/` -> `StatefulAgent.step()`), `test_h6_t0_chance_sanity.py`, `test_same_env_reload_and_readonly.py`, `test_parameter_and_byte_parity.py`, `test_calibration_manifest_provenance.py`, `test_confirmatory_tuning_prohibition.py`, and `test_failure_isolation.py`.
 
 ---
@@ -116,7 +116,7 @@ To satisfy `P01 §1.1 #2` (`src/core/` imports `contracts/` + stdlib/`numpy` onl
 
 ### D. Exact Proposed Changes Upon Owner Approval (`P01 v1.2.2` & `Gate G1` — NOT Applied Yet)
 
-If the owner approves `ADR-013`, apply strictly these documentation updates (`Implementation Scope` remains **`FROZEN`**):
+If the owner approves `ADR-014`, apply strictly these documentation updates (`Implementation Scope` remains **`FROZEN`**):
 
 1. **`docs/specifications/p01_software_architecture_and_interface_spec.md` (`v1.2.1 -> v1.2.2`):**
    - **`§1` (`L16–26`):** Note `src/contracts/__init__.py` excludes `telemetry.py` re-exports; update `src/envs/common.py` comment to include `EnvStepTruth, TaskMetaTags` and `src/envs/e00_1.py .. e00_6.py` comment to `# Pure deterministic synthetic generators emitting (ModelInputPacket, EnvStepTruth)`.
@@ -130,15 +130,15 @@ If the owner approves `ADR-013`, apply strictly these documentation updates (`Im
    - **`§3 #2` (`L124–125`):** Define both `EnvStepTruth` (`src/envs/common.py`, closed 8 fields grounded in `P00 §2.2/§2.4` and `e00_5_h6` with ordered immutable `symbolic_tuple: tuple[str, ...]`, closed `TaskMetaTags`, `target_class: int | None`, `bayes_optimal_prob: float | None`, and `split_tag: Literal[...] | None`) and `VerifierOracleRecord` (`src/verification/` Only, constructed/validated solely inside `src/verification/` via `src/eval/` handoff; preserves `target_class: int | None`, `bayes_optimal_prob: float | None`, `list[str]` telemetry projection, and `(run_id, item_id)` Phase-2/Phase-3 `E00.3` linkage).
    - **`§5` (`L172, L181–187`):** State `ByteAuditor` enforces the zero-`torch` structural `TensorLike` / `ModuleBufferHolderLike` protocol failing closed on unsupported mutable objects with `UnaccountedStateError`.
    - **`§7.3` (`L244–245`):** Update `test_import_boundaries` requirement to assert `src/contracts/telemetry.py` isolation from `baselines/` and complete 8-package DAG; add Wave 2 runtime boundary check (`test_eval_agent_boundary_isolation`).
-   - **`§9 Revision History`:** Add `v1.2.2` entry linked to `ADR-013`.
+   - **`§9 Revision History`:** Add `v1.2.2` entry linked to `ADR-014`.
 2. **`docs/checklists/p01_gate_g1_pre_code_benchmark_acceptance_checklist.md`:**
    - Update **`A5` (`L15`)**, **`D2` (`L66`)**, and **`D5` (`L69`)** to match `P01 v1.2.2` (`EnvStepTruth` in `envs/`, `VerifierOracleRecord` owned solely by `verification/`, exact `baselines` contract submodule allowlist `packets.py` + `state.py` excluding `telemetry.py`, zero `torch` in `core/`/`envs/`, rules 7–8 for `metrics/` & `calibration/`, plus Wave 2 runtime spy check note).
-3. **`docs/DECISIONS.md`:** Append approved `ADR-013` record without modifying historical `ADR-000`–`ADR-012`.
+3. **`docs/DECISIONS.md`:** Append approved `ADR-014` record without modifying historical `ADR-000`–`ADR-013`.
 
 ---
 
 ## 3. Governance Non-Escalation & Consequences
 
-- **`Implementation Scope: FROZEN`** remains unchanged under `ADR-013`.
+- **`Implementation Scope: FROZEN`** remains unchanged under `ADR-014`.
 - Does **not** modify `CHARTER.md`, `RESEARCH_QUESTIONS.md`, `HYPOTHESES.md`, `p00_metric_operationalization.md`, `p00_synthetic_task_schemas.md`, `e00_5_h6_probe_fixture_spec.md`, `p00_baseline_operational_parity_spec.md`, `E00_1`–`E00_6` protocols, `13` `REM_SEED_V1` golden vectors, or calibration rules.
-- Does **not** approve [`ADR-014_wave1_implementation_proposal.md`](ADR-014_wave1_implementation_proposal.md) (`PROPOSED — AWAITING OWNER APPROVAL`) or authorize Wave 2 (`ADR-015`).
+- Does **not** approve [`ADR-015_wave1_implementation_proposal.md`](ADR-015_wave1_implementation_proposal.md) (`PROPOSED — AWAITING OWNER APPROVAL`) or authorize Wave 2 (`ADR-016`).

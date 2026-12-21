@@ -207,3 +207,73 @@
   3. **`Implementation Scope: FROZEN`** (**Path B selected; `ADR-013` explicitly deferred**). **No software implementation, Wave 1 work, training, benchmark execution, or experimental sweep is authorized** (`0` `.py` files in `src/`, `tests/`, `experiments/`).
   4. **Execution readiness and empirical validation remain not established.** Lifting `Implementation Scope: FROZEN` still requires a separate, explicit project-owner decision recorded in a future approved ADR (`ADR-013`) enumerating exact permitted paths, tests, dependencies, and prohibited scopes.
 - **Affected Documents:** `docs/DECISIONS.md`, `docs/RESEARCH_STATUS.md`, `README.md`, `AGENTS.md`, `docs/AGENTS.md`, `docs/specifications/p01_software_architecture_and_interface_spec.md` (`v1.2.1` accepted engineering spec), `docs/specifications/p00_baseline_and_evaluation_spec.md`, `docs/specifications/p00_baseline_operational_parity_spec.md`, `RE:Memorise - Research Reports and Documents/RPT-008`, `RPT-018`, `RPT-020`, `README.md`, `docs/checklists/p01_gate_g1_pre_code_benchmark_acceptance_checklist.md`, `logs/research_log.md`, `logs/daily_summary.md`, `logs/phase_log.md`, and Obsidian Governance, Baseline, & Day 005/Day 009 Journal notes.
+
+
+---
+
+## ADR-013: Day 014 Scientific Resolution Record (Supervision Channels, E00 Readout/Basis Rules, E00.5/E00.6 Semantics, and ADR Sequence)
+- **Date:** `2026-12-21` (Calendar Day `014` on `2026-12-07 = Day 000` clock; ratified from `2026-12-20` in-session owner rulings)
+- **Status:** Accepted (**Scientific Resolution Record Only; Does NOT Authorize Implementation; `Implementation Scope: FROZEN`**)
+- **Companion Reports:** [`RPT-021`](../RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-021_Day010_ADR013_Audit_and_Supervision_Protocol_Dossier.md), [`RPT-022`](reports/RPT-022_scientific_decision_dossier.md), [`RPT-023`](reports/RPT-023_scientific_resolution_analysis.md), [`RPT-024`](reports/RPT-024_e1_identifiability_audit.md), [`RPT-025`](reports/RPT-025_pre_ratification_technical_specification_packet.md)
+- **Historical Continuity (`ADR-012` Immutable):** `ADR-012` (`P01 v1.2` at `f7966fb` and `P01 v1.2.1 — ERRATA RECONCILIATION` at `7098eda`) remains preserved verbatim without edits, renumbering, or amendment. Under the proposed target ADR sequence in §D below, `ADR-012`'s historical `2026-12-16` deferred implementation-unlock pointer (`"ADR-013"`) maps prospectively to `ADR-015` (Wave 1) and `ADR-016` (Wave 2).
+- **Context:** Adversarial audits (`RPT-021`, `RPT-024`) and resolution packets (`RPT-022`, `RPT-023`, `RPT-025`) established that `P00` and `P01 v1.2.1` lacked an authorized runtime teaching-signal channel for `E00.5`/`E00.6`/`BL-04`, contained conflicting `E00.5` classification vs. regression wording, left `E00.1`-`E00.4` value-basis/readout identifiability under-specified (proving marginal `I(k; v_k^(w)) = 0` alone does not cover full unlabeled streams without `M2` symmetry assumptions), left `E00.1` `E_dist` `value_proj` undefined, and left `E00.6` intra-episode causality and `Hope-CMS` clock units undefined. This ADR records the closed scientific rulings while keeping all unresolved constants and deferred engineering specifications explicitly open.
+
+### A. Approved Scientific Directions
+1. **`S1` (Four-Domain Channel Separation):** Establish four independent information domains: `ModelInputPacket` (five closed observation fields only), `LearningFeedback` (closed, policy-gated teaching signal only), `VerifierOracleRecord` (verifier-only ground truth), and evaluation metadata/telemetry (`RunKey`, `split_tag`, `probe_subregime`, `RunManifestRecord`, `BoundaryAuditRecord`, `QueryEventRecord`). Supervision must never enter `ModelInputPacket`, verifier truth and evaluation metadata must never enter agent inputs or `PersistentStateBundle`, telemetry stays write-only relative to agents, and all non-oracle baselines receive identical supervision delivery. Concrete method signatures remain deferred to `ADR-014` (`I1`).
+2. **`S2-a` (`Scope A` Supervision Scope):** External `LearningFeedback` is delivered **only** in `E00.5` (`T_inv`, `T_shift` `N_adapt`, `Fresh-Init Single-Task`) and `E00.6` (support steps). `E00.1`-`E00.4` remain strictly observation-only (`0` external `y_f32` labels).
+3. **`E1-a` (`Option 3` Verifier-Side Vector Readout):** Across `E00.1`-`E00.4`, learners emit a world-local vector `out[0:d_val]` (`d_out = 24` unchanged) and never receive world codebook `B_w` or global class index `k`. Scoring against `B_w` executes solely inside `src/verification/`.
+4. **`E1` Mathematical Symmetry Contract (`M2`):** Across `E00.1`-`E00.4`, apply Haar rotation `Q_w` plus independent uniform target-index permutation `pi_w` (`target_class` follows `M2`), equal unit prototype norms (`||v_j^(w)||_2 = 1`), uniform class priors `p(k) = 1/V`, shuffled presentation order, and vertex-exchangeable graph generation (`E00.2`, `E00.4`). Do not claim global-index non-identifiability from Haar rotation alone.
+5. **`RPT-003` Target-Space Addendum (`Y`):** In a separate addendum leaving frozen `RPT-003` text intact, type `Y` per protocol: world-local vector in `R^{d_val}` for `E00.1`-`E00.4` and discrete `16`-class index for `E00.5`-`E00.6`.
+6. **`S3` Conceptual Episode Structure:** Use a multi-step support-then-query episode structure in `E00.6` (`tau_fast = 1` causality). `S3.2`: place hard `session_boundary_before` / transient buffer wipes at episode start only (no hard wipe between support and query inside an episode). `S3.5`: advance the `Hope-CMS` clock on support/adapt steps and freeze it on read-only query steps (identical clock for the Rate-Equalized control). Reject unscaled `C = (1, 10, 50)` on the support-step clock (`16.67`-ep slow period collapses below `tau_med = 20`).
+
+### B. Closed Exact Technical Specifications (Pending Post-Ratification Doc Propagation)
+7. **`S4-a` (`Approve A` + `S4-D1` + `S4-D2` mode):** Use one unified `16`-class `CE` objective across `E00.5` (`T_inv`, `T_shift`, `BL-04`, `Fresh-Init`). This is a discrete non-stationary drift adaptation inspired by Dohare et al. (2024), **not** a replication of Dohare's real-valued scalar `MSE` Slowly-Changing Regression benchmark.
+   - `S4-D1` (`S4-C1`): Apply an alternating abrupt/gradual schedule (`S4-D2` mode) where each elementary gradual step **swaps `2` class outputs inside the `16`-class table** (`2/16 = 12.5%` changed per drift event, preserving exact `1/16` balance). **Recorded factorization note:** swapping `2` arbitrary outputs of the `16`-class table departs from strict `4 f_t(u) + g_t(v)` factorizability on `T_shift` gradual steps; `T_inv` retains `4 f_w(u) + g_w(v)` unchanged.
+   - Post-ratification wording amendment queued (not yet applied): update `"gradual bit-flip regression"` in `E00_5 L10`, `p00_baseline_and_evaluation_spec.md L37`, and `RPT-006 L38`.
+8. **`E1-a` Verifier Scoring, Collapse Guard, Vector Loss & `ECE` (`E1a-D1..D4`):**
+   - Cosine similarity `s_j(v_hat) = <v_hat, v_j^(w)> / (||v_hat||_2 * ||v_j^(w)||_2)` over `out[0:d_val]`, scaled as `l_j(tau) = tau * s_j(v_hat)`.
+   - `E1a-D1` (`T1` mode): Fit per-baseline-family scalar temperature `tau_b^*` strictly on pilot `seeds 0-4` / `worlds 100-124` (`ADR-007`), frozen in `pilot_calibration_manifest.json` prior to `worlds 125-149`.
+   - `E1a-D2`: Fail-closed norm-collapse guard at `eps_norm = 1e-6` (`float32`) or `NaN`/`Inf`: emit uniform `p_j = 1/V`, `is_correct = False`, `norm_collapse_flag = True`, and raw `pred_norm_l2` (zero silent denominator `eps`).
+   - `E1a-D3`: Use `MSE` on unit-sphere target vectors (`||v_hat - v_target^(w)||_2^2`) for `E00.1`-`E00.4` meta-training and observation-only updates (`O(d)`-equivariant, anchors `||v_hat||_2 -> 1`).
+   - `E1a-D4` (Acknowledged): Report `Option 3` verifier-calibrated `ECE` (`E00.1`-`E00.4`) separately from `16`-class `CE` `ECE` (`E00.5`-`E00.6`); never pool (`ADR-004`).
+9. **`E1-b` (`E00.1` `E_dist` Rules, `E1b-D1..D2`):** Draw `v_dist` uniformly with replacement from ordinary world `V=16` value codebook `V_w` (same norm/subspace; no zero vector, no disjoint orthogonal subspace; pigeonhole-forced for `G in {20, 50} > 16` and `G = 50 > |E_dist| = 32`) via `distractor_sampling` child RNG.
+   - `E1b-D1` (`D-C2`): Enforce conflict-free unique `(e_dist, a_dist)` pairs matching `S_1` (`128 >= 50`), with `cue_mask` format parity.
+   - `E1b-D2`: Extend `ADR-011 D3-2` `max_{i != j} |<u_i, u_j>| <= 0.35` across `E union E_dist` (`64` vectors in `24d`, Welch bound `0.1627 << 0.35`).
+10. **`E00.3` Explicit `V` & Phase Separation:** Explicitly specify `V = 16` in `E00.3` and preserve separation between Phase 2 relative contradiction (`AUROC_contra`, `U`, `varsigma`, `ECE`, independent of `tau_b^*`) and Phase 3 vector readout.
+11. **`E00.4` `kappa` Denominator & Relation Masking (`E004-D2`, `E004-D3` partial):** Define `bits(X_{1:t})` using `64d` `obs_vec_f32` only (`2,048` bits/step; `kappa < 0.25` requires `> 16 / 64 / 256` raw steps at `1 / 4 / 16 KB`). Keep `rel_hop1..3` unmasked when `partial_flag = 1`.
+12. **`S2-a` `BL-04` Observation-Only Amendments (`S2a-D1..D3`):**
+    - `S2a-D1`: On `E00.1`-`E00.3`, replace `BL-04` external `y_f32(24)` / `Head CE` with observation-only masked-target `MSE` (zeroing `value_proj` / `dst_node_proj` in the replay forward pass and using the stored slice as target) with tuple sizes `128f` (`ER`/`A-GEM`, `512 B`) and `152f` (`DER++`, `608 B` storing dark predicted vector), billing mandatory `4f` (`16 B`) reservoir counters (`ER` `head`: `4/28` items at `4/16 KB`; `ER` `adp+head`: `2/26`; `DER++` `head`: `4/24`; `DER++` `adp+head`: `2/22`; `A-GEM` `head`: `1/25`; `A-GEM` `adp+head`: `Infeasible/20`; `0.25/1 KB` `INFEASIBLE_UNDER_CAP`). `EWC`/`SI`/`CBP` retain existing `P_adapt` footprints while swapping `Head CE` for obs-only `MSE` on `E00.1`-`E00.3`.
+    - `S2a-D2` (`P4-A`): Keep `BL-04 Oracle` mandatory for `Delta_suff` in `E00.4`; exclude byte-capped `BL-04` from `E00.4` (matching `parity §4 L104`).
+    - `S2a-D3`: `BL-04` reservoir on `E00.1` stores `E_dist` packets identically to `S_1` (zero distractor filtering).
+13. **`S3` Encoding Structures (`S3-D2` layout, `S3-D3`):**
+    - `S3-D2` (`QS-B`): Encode `query_selector (7d)` as a `7`-way one-hot over the `7` non-empty subsets of `{fast, med, slow}` (zero target or switch-boundary bits).
+    - `S3-D3` (`BE-B`): Encode verifier-only band attribution as multi-label tuple `band_set` over `{"fast", "med", "slow"}` (`()` for non-`E00.6`; strictly excluded from `ModelInputPacket` and `LearningFeedback`).
+
+### C. Provisional Choices (Not Finalized)
+- **`S3-D1` (`K_sup = 3, K_qry = 1`):** Provisional only pending specification of the exact `E00.6` `factor -> target_class` map (needed to verify `12`-bit Shannon identifiability for `tau_fast = 1`) and post-unlock CPU dry-run (`2,400` steps/episode wall-clock time is `UNMEASURED`).
+
+### D. Target ADR Renumbering Sequence (Proposed; Requires Separate Explicit `R-1` Authorization)
+- `ADR-012`: Historical `P01 v1.2` (`f7966fb`) and `P01 v1.2.1` (`7098eda`) approval (immutable).
+- `ADR-013`: This scientific decision record.
+- `ADR-014`: `P01 v1.2.2` environment-to-verification interface and DAG reconciliation proposal (formerly `ADR-013` proposal; unaccepted).
+- `ADR-015`: Controlled Wave 1 core & synthetic harness proposal (formerly `ADR-014` proposal; unaccepted).
+- `ADR-016`: Future Wave 2 authorization (deferred).
+
+### E. Explicitly Unresolved / Symbolic Parameters (Must Not Be Silently Filled)
+- `S4-D2`: Exact `(K_abrupt, K_grad)` integers (pending pilot `T=200` feasibility check) and abrupt shift redraw rule (`S_16` permutation vs. full `(f_t, g_t)` redraw).
+- `S4-D3`: Exact `N_adapt` integer (identical on `T_shift` and `Fresh-Init`, sized post-unlock inside `< 5 min/seed`).
+- `E1a-D1`: Exact pilot temperature search bracket `[tau_min, tau_max]` and `ECE` bin count `M` (plus tie-break `tie_flag` logging details).
+- `E004-D1`: Exact entity count `E` and relation count `R` (pending `kappa < 0.25` sizing across `1 / 4 / 16 KB`).
+- `E004-D3`: Exact `m_mask^{E00.4}` margin constant (pending post-unlock Haar geometry check across `50` worlds x `200` masks; `20d` variance is `+7.0%` to `+9.2%` above `E00.5` `23d`/`24d`).
+- `S3-D1`: Exact `E00.6` `factor -> target_class in {0..15}` mapping.
+- `S3-D2`: `query_selector (7d)` contents on `is_query = 0` support steps (all zeros vs. matching subset).
+- `S3-D4`: Final `Hope-CMS` `C^(l)` periods on support-step clock (candidate `(1, 30, 150)` noted as episode-period-preserving, not adopted) and Rate-Equalized `C_eq` definition (`(1, 1, 1)` vs. compute-matched uniform `C_eq`).
+
+### F. Explicitly Deferred Outside `ADR-013`
+- `ADR-014` (`P01 v1.2.2`): `I1` (tri-op vs. dual-op vs. single-op API + `SupervisionPolicy`), `I2` (per-protocol `None`/enum/`item_id` schema closure), `A1` (`ByteAuditor` `.nbytes()`/`.storage_offset()`, `Optimizer.state`, `mutable_slots()`, `__slots__`, nested mutation, dtype/`.grad`, canonical JSON), `E2` (`16 -> 17+` test groups, Wave 2 `VerifierOracleRecord`/join/disk-read isolation, stale `Gate G1` refs).
+- `ADR-015` (`Wave 1`, `A2`): Path/test re-verification against `P01 v1.2.2` and read-only `Python 3.14.10` CPU `torch` wheel check under `uv 0.5.9`.
+- `ADR-016` (`Wave 2`): Deferred.
+- Queued doc errata (separate doc pass): `RPT-020 L33` (`2.68x` vs. `"3.00x (1,1,1)"`), `derpp_2020.md L19` pre-joint note, repo/logs/Vault sync from `f91ca16` through `982758b`, and `docs/reports/` vs. `RE:Memorise - Research Reports and Documents/` placement decision.
+
+### G. Non-Escalation & Code Freeze
+Ratifying `ADR-013` does **NOT** edit `P01 v1.2.1`, does **NOT** approve `ADR-014`, `ADR-015`, or `ADR-016`, does **NOT** lift `Implementation Scope: FROZEN` (`0` `.py` files in `src/`, `tests/`, `experiments/`), and establishes **zero** runtime execution readiness, leakage-test passage, or empirical evidence on `H1`-`H6`.

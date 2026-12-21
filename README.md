@@ -1,9 +1,9 @@
 # RE:Memorise - Persistent Intelligence Through Continual Latent-State Evolution
 
 > **Parent Initiative:** Refined Engine (RE)  
-> **Current Phase:** `P01 Preparation` (`P00` Gate `G0` Accepted for Pre-Code Preparation Only via `ADR-011`; `P01 v1.2.1` Accepted `2026-12-16` via `ADR-012` Renewed Approval, superseding historical `v1.2` at `f7966fb`; `ADR-013` deferred)  
+> **Current Phase:** `P01 Preparation` (`P00` Gate `G0` Accepted for Pre-Code Preparation Only via `ADR-011`; `P01 v1.2.1` Accepted `2026-12-16` via `ADR-012` Renewed Approval, superseding historical `v1.2` at `f7966fb`; `ADR-013` ratified `2026-12-21` as scientific record only; `ADR-014` & `ADR-015` proposed/unaccepted; `ADR-016` deferred)  
 > **Research Horizon:** 200 Real-Life Days (`2026-12-07` → `2027-06-25`), target to establish and test **>= 4 of 8 Research Questions**  
-> **P00 Gate:** **`ACCEPTED FOR P01 PREPARATION ONLY` (`ADR-011`)** | **P01 Spec:** **`v1.2.1` Accepted (Supersedes `v1.2` `f7966fb`, `ADR-012`)** | **Implementation Scope:** **FROZEN (`0` `.py` files in `src/`, `tests/`, `experiments/`; separate `ADR-013` required)**  
+> **P00 Gate:** **`ACCEPTED FOR P01 PREPARATION ONLY` (`ADR-011`)** | **P01 Spec:** **`v1.2.1` Accepted (Supersedes `v1.2` `f7966fb`, `ADR-012`)** | **Implementation Scope:** **FROZEN (`0` `.py` files in `src/`, `tests/`, `experiments/`; separate `ADR-015` / `ADR-016` required)**  
 > **Verified Compute Environment:** CPU-first reproducibility (`AMD Ryzen 7 5800H`, 8 cores / 16 threads, 14 GiB RAM, Linux, Python 3.14.10, no discrete NVIDIA GPU).
 
 ---
@@ -61,8 +61,10 @@ re-memorise/
 │   ├── checklists/                                 # Documentation-only pre-code gate checklists (Gate G1)
 │   ├── foundations/                                # 7 scientific foundation domain syntheses
 │   ├── literature/                                 # Literature index, verified ledger, comparative matrix & paper notes
+│   ├── proposals/                                  # Unapproved proposals (ADR-014 P01 v1.2.2 & ADR-015 Wave 1; ADR-016 deferred)
+│   ├── reports/                                    # Standalone audit & scientific decision packets (RPT-022..RPT-025)
 │   └── specifications/                             # P00 specs, ratified E00 schemas/E00.5-H6/parity specs, compute feasibility, P01 interface spec
-├── RE:Memorise - Research Reports and Documents/   # Formal numbered research reports (RPT-000..RPT-020)
+├── RE:Memorise - Research Reports and Documents/   # Formal numbered research reports (RPT-000..RPT-021)
 ├── Research Questions/                             # Dedicated folder per CRQ & RQ-01..RQ-08 with child docs
 ├── RE:Memorise - Obsidian Vault/RE:Memorise/       # Live Obsidian knowledge graph, .base views & canvas
 ├── research/                                       # Hypotheses trackers, BibTeX, math models, proposals
@@ -90,4 +92,4 @@ re-memorise/
 1. **No Fabricated Citations or Claims:** Every referenced paper, DOI, arXiv ID, and equation is verified against primary sources.
 2. **Evidence vs. Interpretation Separation:** Literature audits explicitly separate published empirical results, author claims, and RE:Memorise interpretations.
 3. **Preservation of Negative Results:** Falsified hypotheses and failed baselines are permanently retained and documented.
-4. **Strict Phase Gate:** `P00` Exit Gate `G0` is `ACCEPTED FOR P01 PREPARATION ONLY` ([`RPT-008`](RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-008_P00_Completion_Gate_Assessment.md), `ADR-011`); `P01 v1.2.1 — ERRATA RECONCILIATION` is accepted via `ADR-012` Renewed Approval (`2026-12-16`), superseding historical `v1.2` (`f7966fb`), while `ADR-013` stays deferred and `src/`, `tests/`, and `experiments/` stay empty (`0` `.py` files) under `Implementation Scope: FROZEN` until a separate, explicit owner authorization ADR is approved.
+4. **Strict Phase Gate:** `P00` Exit Gate `G0` is `ACCEPTED FOR P01 PREPARATION ONLY` ([`RPT-008`](RE:Memorise%20-%20Research%20Reports%20and%20Documents/RPT-008_P00_Completion_Gate_Assessment.md), `ADR-011`); `P01 v1.2.1 — ERRATA RECONCILIATION` is accepted via `ADR-012` Renewed Approval (`2026-12-16`), superseding historical `v1.2` (`f7966fb`); `ADR-013` is ratified (`2026-12-21`) as a scientific resolution record only; `ADR-014` (`P01 v1.2.2`) and `ADR-015` (Wave 1) stay unaccepted proposals, `ADR-016` (Wave 2) stays deferred, and `src/`, `tests/`, and `experiments/` stay empty (`0` `.py` files) under `Implementation Scope: FROZEN` until a separate, explicit owner authorization ADR (`ADR-015` / `ADR-016`) is approved.

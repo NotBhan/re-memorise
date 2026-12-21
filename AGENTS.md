@@ -1,6 +1,6 @@
 # RE:Memorise - Root Agent & Researcher Instructions
 
-> **Status:** Active Phase `P01 Preparation` (`P00` Gate `#12: ACCEPTED FOR P01 PREPARATION ONLY` via `ADR-011`; `P01 v1.2.1 — ERRATA RECONCILIATION` accepted `2026-12-16` via `ADR-012` Renewed Approval superseding historical `v1.2` at `f7966fb`; `ADR-013` deferred; **`Implementation Scope: FROZEN`**)  
+> **Status:** Active Phase `P01 Preparation` (`P00` Gate `#12: ACCEPTED FOR P01 PREPARATION ONLY` via `ADR-011`; `P01 v1.2.1 — ERRATA RECONCILIATION` accepted `2026-12-16` via `ADR-012` Renewed Approval superseding historical `v1.2` at `f7966fb`; `ADR-013` ratified `2026-12-21` as Scientific Resolution Record only; `ADR-014` & `ADR-015` proposed/unaccepted; `ADR-016` deferred; **`Implementation Scope: FROZEN`**)  
 > **Role Posture:** Every AI agent operating in this repository acts as an **active scientific researcher and research participator**, bound by experimental rigor, falsification discipline, and strict phase-gate governance.
 
 ---
@@ -19,7 +19,7 @@
 
 ## 2. Phase Gate Discipline (`P01 Preparation` & Continued Code Freeze)
 
-- **Current Phase:** `P01 Preparation` (`P00` Exit Gate `G0` accepted for pre-code preparation only via `ADR-011` on `2026-12-11`; [`p01_software_architecture_and_interface_spec.md`](docs/specifications/p01_software_architecture_and_interface_spec.md) `P01 v1.2.1 — ERRATA RECONCILIATION` accepted on `2026-12-16` via `ADR-012` Renewed Approval superseding historical `v1.2` at `f7966fb`; `ADR-013` explicitly deferred).
+- **Current Phase:** `P01 Preparation` (`P00` Exit Gate `G0` accepted for pre-code preparation only via `ADR-011` on `2026-12-11`; [`p01_software_architecture_and_interface_spec.md`](docs/specifications/p01_software_architecture_and_interface_spec.md) `P01 v1.2.1 — ERRATA RECONCILIATION` accepted on `2026-12-16` via `ADR-012` Renewed Approval superseding historical `v1.2` at `f7966fb`; `ADR-013` ratified on `2026-12-21` as Scientific Resolution Record only; `ADR-014` [`P01 v1.2.2`] and `ADR-015` [Wave 1] unaccepted proposals; `ADR-016` [Wave 2] explicitly deferred).
 - **Hard Rule (`Implementation Scope: FROZEN`, Option B):** **NO software implementation, synthetic generator code, baseline code, neural training, or experimental sweeps are authorized** until a separate, explicit project-owner decision recorded in an approved ADR lifts the code freeze.
 - `src/`, `tests/`, and `experiments/` MUST remain free of `.py` implementation files (`0` `.py` files authorized) until explicit implementation authorization is granted alongside [`docs/checklists/p01_gate_g1_pre_code_benchmark_acceptance_checklist.md`](docs/checklists/p01_gate_g1_pre_code_benchmark_acceptance_checklist.md).
 - Any future experimental code authorized after code unlock must target **small synthetic environments (`E00.1`–`E00.6`)** reproducible on the verified local CPU environment (`AMD Ryzen 7 5800H`, 16 threads, 14 GiB RAM, Python 3.14.10) before scaling, starting strictly with `W = 1` sequential execution until RSS and wall-clock time are measured.
@@ -60,12 +60,13 @@ re-memorise/
 │   ├── RESEARCH_QUESTIONS.md                       # Master index of CRQ & RQ-01..RQ-08
 │   ├── HYPOTHESES.md                               # Operationalized hypotheses H1..H6
 │   ├── RESEARCH_GAPS.md                            # Candidate gaps GAP-01..GAP-05
-│   ├── DECISIONS.md                                # Decision records (ADR-000..ADR-012)
+│   ├── DECISIONS.md                                # Decision records (ADR-000..ADR-013)
 │   ├── RESEARCH_STATUS.md                          # Live P00 status & completion gate checklist
 │   ├── checklists/                                 # Documentation-only pre-code gate checklists (Gate G1)
 │   ├── foundations/                                # 7 core domain syntheses
 │   ├── literature/                                 # LITERATURE_INDEX, VERIFIED_LITERATURE_LEDGER, COMPARATIVE_MATRIX, ARCHITECTURE_CLASSIFICATION & papers/
-│   ├── proposals/                                  # Unapproved standalone proposals (ADR-013 P01 v1.2.2 reconciliation & ADR-014 Wave 1 proposal)
+│   ├── proposals/                                  # Unapproved standalone proposals (ADR-014 P01 v1.2.2 reconciliation & ADR-015 Wave 1 proposal; ADR-016 deferred)
+│   ├── reports/                                    # Standalone governance/audit packets (RPT-022..RPT-025; placement vs. RPT-000..RPT-021 open per ADR-013 §F)
 │   └── specifications/                             # P00 specs, operational-parity/task/E00.5-H6 ratified specs, compute feasibility, P01 pre-code interface spec
 ├── RE:Memorise - Research Reports and Documents/   # Formal research reports (RPT-000..RPT-021)
 ├── Research Questions/                             # Separate folders per CRQ & RQ-01..RQ-08
